@@ -1,0 +1,26 @@
+{
+  "apiKeys": {
+    "ANTHROPIC_API_KEY": "<REDACTED: Anthropic API key for the Haiku compaction calls; see methods.md, Auth>"
+  },
+  "compaction": {
+    "enabled": true,
+    "model": "claude-haiku-5-5",
+    "toolOutputs": {
+      "enabled": false,
+      "minTokens": 4000,
+      "timeoutMs": 20000,
+      "maxRatio": 0.6
+    },
+    "history": {
+      "enabled": true,
+      "policy": "cost"
+    }
+  },
+  "telemetry": {
+    "enabled": false,
+    "askedAt": "2026-11-15T00:00:00.000Z"
+  },
+  "stats": {
+    "enabled": false
+  }
+}
