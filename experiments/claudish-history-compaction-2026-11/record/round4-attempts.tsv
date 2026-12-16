@@ -1,0 +1,77 @@
+# report	attempt	counted	reason	start	load1	build	block	launch_folder	cost	haiku	requests	cc_compactions	swaps	holds	max_input
+k-scoped-opus-baseline-t1	a1	yes	-	2026-11-20 22:31:59	14.96	2e349e91	pre	claudish-plain-launch-20261120T223204-15615
+k-scoped-opus-cost-t1	a1	no	rule 6: paste guard stopped the start (first prompt 3440 of 3381 chars, holds <pasted_content)	2026-11-20 23:18:29	25.52	2e349e91	pre	claudish-compaction-launch-20261120T231840-17788	0.0000	0.0000	3
+k-scoped-opus-cost-t1	a2	no	rule 6: paste guard stopped the start (first prompt 3440 of 3381 chars, holds <pasted_content)	2026-11-20 23:19:34	23.66	2e349e91	pre	claudish-compaction-launch-20261120T231940-27812	0.0000	0.0000	3
+k-scoped-opus-cost-t1	a3	no	rule 6: setup fault, stopped on the manager order (build 2e349e91 sent no compaction effort); no request reached the model	2026-11-20 23:20:31		2e349e91	pre	claudish-compaction-launch-20261120T232031-35461	0.0000	0.0000	0
+k-scoped-opus-cost-t1	a4	yes	-	2026-11-20 23:36:46	19.54	74313efa	pre	claudish-compaction-launch-20261120T233653-371
+k-scoped-opus-baseline-t2	a1	no	rule 6: turn guard TURN-SHORT turn 2 (turn 3 prompt joined to turn 2)	2026-11-21 00:34:45	25.38	74313efa	pre		4.8200	0.0000	102
+k-scoped-opus-baseline-t2	a2	yes	-	2026-11-21 02:18:17	27.61	74313efa	pre	claudish-plain-launch-20261121T021824-68259
+k-scoped-opus-cost-t2	a1	no	rule 6: turn guard TURN-SHORT turn 2 (turn 3 prompt joined to turn 2)	2026-11-21 02:51:03	25.04	74313efa	pre		5.5273	0.0175	134	0	2		99800
+k-scoped-opus-cost-t2	a2	no	rule 6: paste guard stopped the start	2026-11-21 03:19:42	28.39	74313efa	pre		0.0000	0.0000	3
+k-scoped-opus-cost-t2	a3	yes	-	2026-11-21 03:20:47	37.01	74313efa	pre	claudish-compaction-launch-20261121T032052-20527
+k-scoped-opus-baseline-t3	a1	yes	-	2026-11-21 03:58:09	11.83	74313efa	pre	claudish-plain-launch-20261121T035814-75262
+k-scoped-opus-cost-t3	a1	yes	-	2026-11-21 04:28:03	12.47	74313efa	pre	claudish-compaction-launch-20261121T042807-33140
+k-scoped-opus-baseline-t4	a1	yes	-	2026-11-21 04:56:01	11.42	74313efa	pre	claudish-plain-launch-20261121T045607-81270
+k-scoped-opus-only-t1	a1	no	rule 6: never started: launch pane w9:pA7 no longer existed (herdr pane_not_found); madbench never ran	2026-11-22 09:00:41		74313efa	D1B1		0.0000	0.0000	0
+k-scoped-opus-only-t1	a2	yes	-	2026-11-22 09:16:41	5.27	74313efa	D1B1	claudish-compaction-launch-20261122T091646-3689
+k-scoped-opus-cost-t4	a1	yes	-	2026-11-22 09:39:51	6.23	74313efa	D1B1	claudish-compaction-launch-20261122T093955-22005
+k-scoped-opus-baseline-t5	a1	yes	-	2026-11-22 10:04:47	6.73	74313efa	D1B1	claudish-plain-launch-20261122T100451-46458
+k-scoped-opus-only-t2	a1	yes	-	2026-11-22 10:31:01	8.26	74313efa	D1B2	claudish-compaction-launch-20261122T103106-70157
+k-scoped-opus-cost-t5	a1	yes	-	2026-11-22 11:01:56	6.17	74313efa	D1B2	claudish-compaction-launch-20261122T110201-16741
+k-scoped-opus-baseline-t6	a1	yes	-	2026-11-22 11:28:13	5.25	plain	D1B2	claudish-plain-launch-20261122T112817-50149
+k-scoped-opus-only-t3	a1	yes	-	2026-11-23 09:00:56	5.45	74313efa	D2B1	claudish-compaction-launch-20261123T090100-4147
+k-scoped-opus-cost-t6	a1	yes	-	2026-11-23 09:45:25	16.22	74313efa	D2B1	claudish-compaction-launch-20261123T094532-58963
+k-scoped-opus-baseline-t7	a1	yes	-	2026-11-23 10:10:42	21.89	plain	D2B1	claudish-plain-launch-20261123T101053-32617
+k-scoped-opus-only-t4	a1	yes	-	2026-11-23 10:54:07	21.02	74313efa	D2B2	claudish-compaction-launch-20261123T105415-95460
+k-scoped-opus-cost-t7	a1	no	rule 6: paste guard stopped the start	2026-11-23 11:47:03	19.03	74313efa	D2B2	claudish-compaction-launch-20261123T114712-13867	0.0000	0.0000	3
+k-scoped-opus-cost-t7	a2	yes	-	2026-11-23 11:47:52	18.18	74313efa	D2B2	claudish-compaction-launch-20261123T114800-21281
+k-scoped-opus-baseline-t8	a1	yes	-	2026-11-23 12:53:26	19.70	plain	D2B2	claudish-plain-launch-20261123T125335-4289
+k-scoped-opus-only-t5	a1	no	rule 6: madbench could not grade: a Claude Code compaction summary (isCompactSummary, turnOrigin human) mid turn 3; turn 4 never sent	2026-11-24 09:01:23	19.59	74313efa	D3B1	claudish-compaction-launch-20261124T090132-17316	8.6939	0.0151	154	0	3	7	166330
+k-scoped-opus-only-t5	a2	no	rule 6: paste guard stopped the start	2026-11-24 15:10:39	89.07	74313efa	D3B1	claudish-compaction-launch-20261124T151101-19155	0.0102	0.0000	3
+k-scoped-opus-only-t5	a3	no	rule 6: paste guard stopped the start	2026-11-24 15:13:17	64.37	74313efa	D3B1	claudish-compaction-launch-20261124T151331-53346	0.0100	0.0000	3
+k-scoped-opus-only-t5	a4	no	rule 6: paste guard stopped the start	2026-11-24 15:14:17	66.97	74313efa	D3B1	claudish-compaction-launch-20261124T151432-73108	0.0099	0.0000	3
+k-scoped-opus-only-t5	a5	no	rule 6: madbench refused the run, turn 4 holds no Event, cause unknown	2026-11-24 15:15:20	60.70	74313efa	D3B1	claudish-compaction-launch-20261124T151539-87760	7.1028	0.0139	115	1	2	6	167340
+k-scoped-opus-only-t5	a6	no	stop (rule 1, Amendment 13): first shim-guard.sh (SHIM-INACTIVE-STOPPED at 10:50:35, on a Bash call in a5's transcript copy still at the live path), then our start check (start-watch.sh, 60 s from e1-attempt.sh, 10:50:42), while madbench 0.66.0 was still typing prompt 1 piece by piece; madbench: prompt 1 was not delivered, magmux: typing into pane 0: context canceled	2026-12-10 10:49:34	10.89	74313efa	D4B1	claudish-compaction-launch-20261210T104940-57017	0.0000	0.0000	1
+k-scoped-opus-only-t5	a7	no	stop (rule 1, Amendment 13): shim-guard.sh stopped the start (SHIM-INACTIVE-STOPPED) on a Bash call in a5's transcript copy of 2026-11-24, still at the live path transcripts/k-scoped-opus-only-t5.jsonl, while madbench was still typing prompt 1; madbench: prompt 1 was not delivered, magmux: typing into pane 0: context canceled; probe_error none; Claude Code shows "Cross-session messaging is off"	2026-12-10 10:58:14	2.59	74313efa	D4B1	-	0.0000	0.0000	-
+k-scoped-opus-only-t5	a8	no	stop (rule 1, Amendment 13): madbench/magmux fault, no guard fired: "prompt 1 was not delivered — magmux busy/no_input_box: pane 0: claude-code was not ready for the Enter (no_input_box: no input box and no recognised dialog on screen) by the deadline; typing stopped after 12 of 113 writes (deadline); nothing was submitted"; the box top reads "─── ↑ 1 more ───" once the typed text overflows; same pane text as a6; probe_error none	2026-12-10 11:02:58	4.33	74313efa	D4B1	-	0.0000	0.0000	-
+k-scoped-opus-only-t5	a9	yes	-	2026-12-10 13:31:59	22.98	74313efa	D4B1	claudish-compaction-launch-20261210T133211-12429
+k-scoped-opus-cost-t8	a1	yes	-	2026-12-10 14:05:36	4.15	74313efa	D4B1	claudish-compaction-launch-20261210T140541-94988
+k-scoped-opus-baseline-t9	a1	yes	-	2026-12-10 14:26:04	7.73	74313efa	D4B1	claudish-plain-launch-20261210T142608-22858
+k-scoped-opus-only-t6	a1	yes	-	2026-12-10 14:49:15	4.20	74313efa	D4B2	claudish-compaction-launch-20261210T144919-43009
+k-scoped-opus-cost-t9	a1	yes	-	2026-12-10 15:12:13	5.50	74313efa	D4B2	claudish-compaction-launch-20261210T151217-62424
+k-scoped-opus-baseline-t10	a1	yes	-	2026-12-10 15:41:22	2.90	74313efa	D4B2	claudish-plain-launch-20261210T154126-91486
+k-scoped-opus-only-t7	a1	yes	-	2026-12-11 18:48:20	2.71	74313efa	D4B3	claudish-compaction-launch-20261211T184826-82574
+k-scoped-opus-cost-t10	a1	yes	-	2026-12-11 19:15:02	4.10	74313efa	D4B3	claudish-compaction-launch-20261211T191507-21804
+k-scoped-opus-baseline-t11	a1	yes	-	2026-12-11 19:35:12	5.86	74313efa	D4B3	claudish-plain-launch-20261211T193516-13254
+k-scoped-opus-only-t8	a1	yes	-	2026-12-11 19:54:53	11.83	74313efa	D4B4	claudish-compaction-launch-20261211T195501-78725
+k-scoped-opus-cost-t11	a1	yes	-	2026-12-11 20:15:06	2.70	74313efa	D4B4	claudish-compaction-launch-20261211T201510-51394
+k-scoped-opus-baseline-t12	a1	yes	-	2026-12-11 20:37:28	2.40	74313efa	D4B4	claudish-plain-launch-20261211T203732-5015
+k-scoped-opus-only-t9	a1	yes	-	2026-12-11 21:02:34	1.90	74313efa	D4B5	claudish-compaction-launch-20261211T210238-70811
+k-scoped-opus-cost-t12	a1	yes	-	2026-12-11 21:23:03	3.24	74313efa	D4B5	claudish-compaction-launch-20261211T212308-25608
+k-scoped-opus-baseline-t13	a1	yes	-	2026-12-11 21:42:57	4.61	74313efa	D4B5	claudish-plain-launch-20261211T214303-83692
+k-scoped-opus-only-t10	a1	yes	-	2026-12-12 08:57:18	3.42	74313efa	D4B6	claudish-compaction-launch-20261212T085723-41973
+k-scoped-opus-cost-t13	a1	yes	-	2026-12-12 09:18:35	2.47	74313efa	D4B6	claudish-compaction-launch-20261212T091839-93522
+k-scoped-opus-baseline-t14	a1	yes	-	2026-12-12 09:39:34	4.28	74313efa	D4B6	claudish-plain-launch-20261212T093938-45418
+k-scoped-opus-only-t11	a1	yes	-	2026-12-12 10:05:10	5.04	74313efa	D4B7	claudish-compaction-launch-20261212T100514-3361
+k-scoped-opus-cost-t14	a1	yes	-	2026-12-12 10:27:12	2.81	74313efa	D4B7	claudish-compaction-launch-20261212T102716-56472
+k-scoped-opus-baseline-t15	a1	yes	-	2026-12-12 10:46:37	5.15	74313efa	D4B7	claudish-plain-launch-20261212T104641-7008
+k-scoped-opus-only-t12	a1	yes	-	2026-12-12 11:19:43	3.47	74313efa	D4B8	claudish-compaction-launch-20261212T111948-76920
+k-scoped-opus-cost-t15	a1	yes	-	2026-12-12 11:40:55	3.46	74313efa	D4B8	claudish-compaction-launch-20261212T114059-30730
+k-scoped-opus-baseline-t16	a1	yes	-	2026-12-12 11:58:22	2.38	74313efa	D4B8	claudish-plain-launch-20261212T115827-75672
+k-scoped-opus-only-t13	a1	yes	-	2026-12-12 12:23:58	3.83	74313efa	D4B9	claudish-compaction-launch-20261212T122403-32069
+k-scoped-opus-cost-t16	a1	yes	-	2026-12-12 12:42:58	4.07	74313efa	D4B9	claudish-compaction-launch-20261212T124303-78142
+k-scoped-opus-baseline-t17	a1	yes	-	2026-12-12 13:02:09	2.58	74313efa	D4B9	claudish-plain-launch-20261212T130213-28357
+k-scoped-opus-only-t14	a1	yes	-	2026-12-13 08:57:23	3.23	74313efa	D4B10	claudish-compaction-launch-20261213T085728-40274
+k-scoped-opus-cost-t17	a1	yes	-	2026-12-13 09:22:05	4.34	74313efa	D4B10	claudish-compaction-launch-20261213T092209-1972
+k-scoped-opus-baseline-t18	a1	yes	-	2026-12-13 09:42:55	3.82	74313efa	D4B10	claudish-plain-launch-20261213T094259-52764
+k-scoped-opus-only-t15	a1	yes	-	2026-12-13 10:06:37	3.44	74313efa	D4B11	claudish-compaction-launch-20261213T100641-9065
+k-scoped-opus-cost-t18	a1	yes	-	2026-12-13 10:25:15	3.80	74313efa	D4B11	claudish-compaction-launch-20261213T102519-53799
+k-scoped-opus-baseline-t19	a1	yes	-	2026-12-13 10:48:12	7.13	74313efa	D4B11	claudish-plain-launch-20261213T104816-11369
+k-scoped-opus-only-t16	a1	yes	-	2026-12-13 11:16:49	8.42	74313efa	D4B12	claudish-compaction-launch-20261213T111654-73186
+k-scoped-opus-cost-t19	a1	yes	-	2026-12-13 11:37:55	4.64	74313efa	D4B12	claudish-compaction-launch-20261213T113800-23944
+k-scoped-opus-baseline-t20	a1	yes	-	2026-12-13 11:57:05	4.00	74313efa	D4B12	claudish-plain-launch-20261213T115710-72117
+k-scoped-opus-only-t17	a1	yes	-	2026-12-13 12:20:17	4.67	74313efa	D4B13	claudish-compaction-launch-20261213T122021-22917
+k-scoped-opus-cost-t20	a1	yes	-	2026-12-13 12:52:15	4.45	74313efa	D4B13	claudish-compaction-launch-20261213T125220-87242
+k-scoped-opus-only-t18	a1	yes	-	2026-12-13 13:13:14	4.50	74313efa	D4B13	claudish-compaction-launch-20261213T131318-37666
+k-scoped-opus-only-t19	a1	yes	-	2026-12-14 08:57:22	4.84	74313efa	D4B14	claudish-compaction-launch-20261214T085727-29311
+k-scoped-opus-only-t20	a1	yes	-	2026-12-14 09:19:29	4.52	74313efa	D4B14	claudish-compaction-launch-20261214T091934-83045

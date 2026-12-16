@@ -1,0 +1,165 @@
+round 4 analysis: 60 counted trials of 76 attempts; cost = history-readout.ts recomputed (prereg section 6)
+
+=== Primary: pooled, all counted trials (prereg 7, Amendment 13(g)1) ===
+history-baseline  n=20 mean $10.0686 sd 0.6111  pass 17/20
+history-cost      n=20 mean $9.8043 sd 0.9546  pass 16/20
+history-only      n=20 mean $9.8890 sd 0.7364  pass 17/20
+history-cost vs history-baseline: diff $-0.2642 (-2.6%), 95% CI $-0.78..$0.25 (-7.7%..2.5%), t -1.043 df 32.3, Welch p 0.305 Holm 0.915; boot CI -7.2%..2.2%; Fisher p 1.000 Holm 1.000
+history-only vs history-baseline: diff $-0.1796 (-1.8%), 95% CI $-0.61..$0.25 (-6.1%..2.5%), t -0.839 df 36.8, Welch p 0.407 Holm 0.915; boot CI -5.7%..2.3%; Fisher p 1.000 Holm 1.000
+history-cost vs history-only: diff $-0.0847 (-0.9%), 95% CI $-0.63..$0.46 (-6.4%..4.7%), t -0.314 df 35.7, Welch p 0.755 Holm 0.915; boot CI -6.0%..4.4%; Fisher p 1.000 Holm 1.000
+
+Note (Amendment 13(g)3): the madbench blocks are not balanced across the variants (0.66.0 holds 12 history-baseline, 13 history-cost and 16 history-only trials), so a block effect moves the pooled means by different amounts. The madbench 0.66.0 block below is the like-for-like comparison.
+
+=== madbench 0.59 block: the 19 counted trials of 20-23 Nov (Amendment 13(g)2; 7 of them have no madbench reading) ===
+history-baseline  n=8 mean $10.0547 sd 0.6240  pass 6/8
+history-cost      n=7 mean $9.3190 sd 0.7910  pass 4/7
+history-only      n=4 mean $9.8129 sd 0.7403  pass 1/4
+history-cost vs history-baseline: diff $-0.7357 (-7.3%), 95% CI $-1.55..$0.08 (-15.4%..0.8%), t -1.980 df 11.4, Welch p 0.072 Holm 0.217; boot CI -13.7%..-0.8%; Fisher p 0.608 Holm 1.000
+history-only vs history-baseline: diff $-0.2418 (-2.4%), 95% CI $-1.34..$0.85 (-13.3%..8.5%), t -0.561 df 5.2, Welch p 0.598 Holm 0.670; boot CI -9.7%..5.1%; Fisher p 0.222 Holm 0.667
+history-cost vs history-only: diff $-0.4939 (-5.0%), 95% CI $-1.63..$0.64 (-16.6%..6.5%), t -1.038 df 6.8, Welch p 0.335 Holm 0.670; boot CI -12.8%..3.6%; Fisher p 0.545 Holm 1.000
+
+=== madbench 0.66.0 block: the 41 counted trials of 10-14 Dec (Amendment 13(g)2) ===
+history-baseline  n=12 mean $10.0778 sd 0.6301  pass 11/12
+history-cost      n=13 mean $10.0657 sd 0.9584  pass 12/13
+history-only      n=16 mean $9.9080 sd 0.7585  pass 16/16
+history-cost vs history-baseline: diff $-0.0122 (-0.1%), 95% CI $-0.68..$0.66 (-6.8%..6.5%), t -0.038 df 20.9, Welch p 0.970 Holm 1.000; boot CI -5.9%..6.0%; Fisher p 1.000 Holm 1.000
+history-only vs history-baseline: diff $-0.1698 (-1.7%), 95% CI $-0.71..$0.37 (-7.0%..3.7%), t -0.646 df 25.7, Welch p 0.524 Holm 1.000; boot CI -6.5%..3.3%; Fisher p 0.429 Holm 1.000
+history-cost vs history-only: diff $0.1576 (1.6%), 95% CI $-0.52..$0.83 (-5.2%..8.4%), t 0.483 df 22.6, Welch p 0.634 Holm 1.000; boot CI -4.5%..8.0%; Fisher p 0.448 Holm 1.000
+
+=== Block difference (Amendment 13(g)2: reported, not tested) ===
+history-baseline  0.59 n=8 mean $10.0547 sd 0.6240 | 0.66.0 n=12 mean $10.0778 sd 0.6301 | 0.66.0 - 0.59 = $0.0231
+history-cost      0.59 n=7 mean $9.3190 sd 0.7910 | 0.66.0 n=13 mean $10.0657 sd 0.9584 | 0.66.0 - 0.59 = $0.7466
+history-only      0.59 n=4 mean $9.8129 sd 0.7403 | 0.66.0 n=16 mean $9.9080 sd 0.7585 | 0.66.0 - 0.59 = $0.0951
+
+=== Sensitivity, Amendment 1: B1 (history-baseline t1, claudish-2e349e91) excluded; the pairs with history-baseline ===
+history-baseline  n=19 mean $10.0402 sd 0.6142  pass 16/19
+history-cost      n=20 mean $9.8043 sd 0.9546  pass 16/20
+history-only      n=20 mean $9.8890 sd 0.7364  pass 17/20
+history-cost vs history-baseline: diff $-0.2359 (-2.3%), 95% CI $-0.76..$0.28 (-7.5%..2.8%), t -0.922 df 32.6, Welch p 0.363 Holm 0.726; boot CI -7.1%..2.5%; Fisher p 1.000 Holm 1.000
+history-only vs history-baseline: diff $-0.1512 (-1.5%), 95% CI $-0.59..$0.29 (-5.9%..2.9%), t -0.698 df 36.4, Welch p 0.490 Holm 0.726; boot CI -5.5%..2.6%; Fisher p 1.000 Holm 1.000
+
+=== Sensitivity, Amendment 10(d): start load1 under 30 and 30 or more ===
+history-baseline  load1 < 30: n=20 mean $10.0686 pass 17/20 | load1 >= 30: n=0
+history-cost      load1 < 30: n=19 mean $9.7806 pass 16/19 | load1 >= 30: n=1 mean $10.2553 pass 0/1
+history-only      load1 < 30: n=20 mean $9.8890 pass 17/20 | load1 >= 30: n=0
+Trials at load1 >= 30: history-cost t2 (load1 37.01, $10.2553, fail). One group of one cannot be tested; the load1 < 30 subset is tested below.
+
+=== Sensitivity, Amendment 10(d): counted trials with start load1 < 30 ===
+history-baseline  n=20 mean $10.0686 sd 0.6111  pass 17/20
+history-cost      n=19 mean $9.7806 sd 0.9746  pass 16/19
+history-only      n=20 mean $9.8890 sd 0.7364  pass 17/20
+history-cost vs history-baseline: diff $-0.2880 (-2.9%), 95% CI $-0.82..$0.25 (-8.2%..2.5%), t -1.099 df 30.0, Welch p 0.281 Holm 0.842; boot CI -7.6%..2.2%; Fisher p 1.000 Holm 1.000
+history-only vs history-baseline: diff $-0.1796 (-1.8%), 95% CI $-0.61..$0.25 (-6.1%..2.5%), t -0.839 df 36.8, Welch p 0.407 Holm 0.842; boot CI -5.7%..2.3%; Fisher p 1.000 Holm 1.000
+history-cost vs history-only: diff $-0.1084 (-1.1%), 95% CI $-0.67..$0.46 (-6.8%..4.6%), t -0.390 df 33.5, Welch p 0.699 Holm 0.842; boot CI -6.4%..4.4%; Fisher p 1.000 Holm 1.000
+Amendment 10(d) also asks for a view of the trials after Amendment 10 (2026-11-24). No counted trial started on 2026-11-24 after it, so that view is the madbench 0.66.0 block above.
+
+=== Sensitivity, Amendment 12(e), post hoc: the 2 refused history-only runs (t5 a1 $8.6939, t5 a5 $7.1028) kept as failed runs, cost as a lower bound ===
+history-baseline  n=20 mean $10.0686 sd 0.6111  pass 17/20
+history-cost      n=20 mean $9.8043 sd 0.9546  pass 16/20
+history-only      n=22 mean $9.7080 sd 0.9455  pass 17/22
+history-cost vs history-baseline: diff $-0.2642 (-2.6%), 95% CI $-0.78..$0.25 (-7.7%..2.5%), t -1.043 df 32.3, Welch p 0.305 Holm 0.610; boot CI -7.2%..2.2%; Fisher p 1.000 Holm 1.000
+history-only vs history-baseline: diff $-0.3605 (-3.6%), 95% CI $-0.85..$0.13 (-8.5%..1.3%), t -1.480 df 36.3, Welch p 0.147 Holm 0.442; boot CI -8.2%..1.0%; Fisher p 0.700 Holm 1.000
+history-cost vs history-only: diff $0.0963 (1.0%), 95% CI $-0.50..$0.69 (-5.1%..7.1%), t 0.328 df 39.5, Welch p 0.745 Holm 0.745; boot CI -4.6%..7.0%; Fisher p 1.000 Holm 1.000
+
+=== Exclusions per variant (Amendment 9 point 5) ===
+history-baseline  1 excluded, $4.8200
+  t2 a1 2026-11-21 $4.8200  rule 6: turn guard TURN-SHORT turn 2 (turn 3 prompt joined to turn 2)
+history-cost      6 excluded, $5.5273
+  t1 a1 2026-11-20 $0.0000  rule 6: paste guard stopped the start (first prompt 3440 of 3381 chars, holds <pasted_content)
+  t1 a2 2026-11-20 $0.0000  rule 6: paste guard stopped the start (first prompt 3440 of 3381 chars, holds <pasted_content)
+  t1 a3 2026-11-20 $0.0000  rule 6: setup fault, stopped on the manager order (build 2e349e91 sent no compaction effort); no request reach
+  t2 a1 2026-11-21 $5.5273  rule 6: turn guard TURN-SHORT turn 2 (turn 3 prompt joined to turn 2)
+  t2 a2 2026-11-21 $0.0000  rule 6: paste guard stopped the start
+  t7 a1 2026-11-23 $0.0000  rule 6: paste guard stopped the start
+history-only      9 excluded, $15.8268
+  t1 a1 2026-11-22 $0.0000  rule 6: never started: launch pane w9:pA7 no longer existed (herdr pane_not_found); madbench never ran
+  t5 a1 2026-11-24 $8.6939  rule 6: madbench could not grade: a Claude Code compaction summary (isCompactSummary, turnOrigin human) mid tu
+  t5 a2 2026-11-24 $0.0102  rule 6: paste guard stopped the start
+  t5 a3 2026-11-24 $0.0100  rule 6: paste guard stopped the start
+  t5 a4 2026-11-24 $0.0099  rule 6: paste guard stopped the start
+  t5 a5 2026-11-24 $7.1028  rule 6: madbench refused the run, turn 4 holds no Event, cause unknown
+  t5 a6 2026-12-10 $0.0000  stop (rule 1, Amendment 13): first shim-guard.sh (SHIM-INACTIVE-STOPPED at 10:50:35, on a Bash call in a5's tr
+  t5 a7 2026-12-10 $0.0000  stop (rule 1, Amendment 13): shim-guard.sh stopped the start (SHIM-INACTIVE-STOPPED) on a Bash call in a5's tr
+  t5 a8 2026-12-10 $0.0000  stop (rule 1, Amendment 13): madbench/magmux fault, no guard fired: "prompt 1 was not delivered — magmux busy/
+Total excluded spend: $26.1741 (stop at $60, prereg section 8)
+Spend at list prices (pricing.ts), counted: history-baseline $201.3715, history-cost $196.0866, history-only $197.7802, total $595.2383; with excluded attempts $621.4124. Billing was the Claude subscription for the trials' Claude Code and the API key for the Haiku calls; these are list-price equivalents, not invoices.
+
+=== Quality: counted trials that failed the grade (prereg 6 secondary; 114 hidden tests) ===
+history-cost      t1   2026-11-20 pre    passed 113 failed 1: rows per machine > an unloaded copy whose maximum is below the default reports that maximum
+history-cost      t2   2026-11-21 pre    passed 112 failed 2: computeMainThreadContextWindow on lmstudio > the limit caps another local provider | LocalTransport context window on other local providers > vllm keeps its existing default
+history-cost      t3   2026-11-21 pre    passed 113 failed 1: computeMainThreadContextWindow on lmstudio > the limit does not touch a cloud provider
+history-baseline  t5   2026-11-22 D1B1   passed 111 failed 3: ensureLMStudioInstance > a running instance smaller than the request is refused with both sizes | ensureLMStudioInstance > the refusal names the flag that accepts the running size | ensureLMStudioInstance > a load that comes up smaller than requested is refused
+history-only      t2   2026-11-22 D1B2   passed 113 failed 1: computeMainThreadContextWindow on lmstudio > the limit does not touch a cloud provider
+history-only      t3   2026-11-23 D2B1   passed 113 failed 1: computeMainThreadContextWindow on lmstudio > the limit does not touch a cloud provider
+history-only      t4   2026-11-23 D2B2   passed 113 failed 1: computeMainThreadContextWindow on lmstudio > the limit caps another local provider
+history-baseline  t8   2026-11-23 D2B2   passed 113 failed 1: computeMainThreadContextWindow on lmstudio > the limit does not touch a cloud provider
+history-cost      t8   2026-12-10 D4B1   passed 113 failed 1: computeMainThreadContextWindow on lmstudio > the limit caps another local provider
+history-baseline  t10  2026-12-10 D4B2   passed 113 failed 1: computeMainThreadContextWindow on lmstudio > the limit does not touch a cloud provider
+Failing tests, by number of failed trials:
+  5x computeMainThreadContextWindow on lmstudio > the limit does not touch a cloud provider
+  3x computeMainThreadContextWindow on lmstudio > the limit caps another local provider
+  1x rows per machine > an unloaded copy whose maximum is below the default reports that maximum
+  1x LocalTransport context window on other local providers > vllm keeps its existing default
+  1x ensureLMStudioInstance > a running instance smaller than the request is refused with both sizes
+  1x ensureLMStudioInstance > the refusal names the flag that accepts the running size
+  1x ensureLMStudioInstance > a load that comes up smaller than requested is refused
+
+=== Described, not tested (prereg 6), counted trials: mean [min .. max] per variant ===
+-- pooled
+runtime, madbench session (min)  base 25.9 [18.4 .. 32.0]            cost 22.8 [16.6 .. 40.0]            only 22.8 [17.6 .. 43.8]           
+launch to end (min)              base 26.2 [18.7 .. 32.3]            cost 23.1 [16.8 .. 40.5]            only 23.0 [17.7 .. 44.1]           
+requests                         base 158.2 [128.0 .. 188.0]         cost 160.3 [129.0 .. 187.0]         only 156.4 [132.0 .. 201.0]        
+Claude Code compactions          base 3.00 [3.00 .. 3.00]            cost 1.50 [1.00 .. 3.00]            only 1.55 [1.00 .. 2.00]           
+history swaps                    base 0.00 [0.00 .. 0.00]            cost 3.00 [1.00 .. 5.00]            only 2.95 [2.00 .. 5.00]           
+history holds                    base 0.00 [0.00 .. 0.00]            cost 7.10 [1.00 .. 15.00]           only 7.25 [0.00 .. 20.00]          
+compressed tool outputs          base 0.00 [0.00 .. 0.00]            cost 1.30 [0.00 .. 2.00]            only 0.00 [0.00 .. 0.00]           
+max_input (tokens)               base 170083 [158354 .. 176449]      cost 171269 [150476 .. 245977]      only 168799 [150773 .. 202592]     
+fresh input tokens               base 46604 [18098 .. 103803]        cost 40631 [10076 .. 81454]         only 31334 [8595 .. 74775]         
+cache read tokens                base 12597002 [9899194 .. 15945507] cost 9935721 [7337547 .. 12261380]  only 9786627 [7827648 .. 13286353] 
+cache write tokens               base 701188 [639863 .. 806408]      cost 754741 [622892 .. 1022942]     only 780830 [645308 .. 977751]     
+output tokens                    base 120332 [105091 .. 133522]      cost 109829 [91403 .. 131799]       only 107079 [95756 .. 126620]      
+Haiku compaction calls           base 0.0 [0.0 .. 0.0]               cost 9.3 [6.0 .. 13.0]              only 8.8 [7.0 .. 14.0]             
+Haiku cost ($)                   base 0.0000 [0.0000 .. 0.0000]      cost 0.0282 [0.0196 .. 0.0381]      only 0.0273 [0.0199 .. 0.0429]     
+-- madbench 0.59 block
+runtime, madbench session (min)  base 27.9 [22.7 .. 31.8]            cost 28.3 [23.6 .. 40.0]            only 30.6 [21.7 .. 43.8]           
+launch to end (min)              base 28.3 [23.0 .. 32.1]            cost 28.6 [23.9 .. 40.5]            only 30.9 [22.0 .. 44.1]           
+requests                         base 156.6 [128.0 .. 174.0]         cost 163.6 [133.0 .. 187.0]         only 172.8 [154.0 .. 201.0]        
+Claude Code compactions          base 3.00 [3.00 .. 3.00]            cost 1.29 [1.00 .. 2.00]            only 1.00 [1.00 .. 1.00]           
+history swaps                    base 0.00 [0.00 .. 0.00]            cost 2.43 [2.00 .. 3.00]            only 3.25 [3.00 .. 4.00]           
+history holds                    base 0.00 [0.00 .. 0.00]            cost 5.57 [2.00 .. 8.00]            only 6.50 [5.00 .. 8.00]           
+compressed tool outputs          base 0.00 [0.00 .. 0.00]            cost 1.86 [1.00 .. 2.00]            only 0.00 [0.00 .. 0.00]           
+max_input (tokens)               base 171335 [167470 .. 176449]      cost 171811 [165667 .. 184478]      only 166784 [159933 .. 169854]     
+fresh input tokens               base 59305 [27410 .. 103803]        cost 42128 [10076 .. 75739]         only 27236 [18801 .. 47842]        
+cache read tokens                base 12455010 [9953947 .. 14421814] cost 10190437 [7766696 .. 11898629] only 10977292 [9512215 .. 13286353]
+cache write tokens               base 689151 [639863 .. 806408]      cost 676968 [623710 .. 711509]      only 737213 [705605 .. 779476]     
+output tokens                    base 122971 [116834 .. 133522]      cost 112827 [91403 .. 131799]       only 109416 [97995 .. 124732]      
+Haiku compaction calls           base 0.0 [0.0 .. 0.0]               cost 8.4 [8.0 .. 9.0]               only 8.0 [7.0 .. 9.0]              
+Haiku cost ($)                   base 0.0000 [0.0000 .. 0.0000]      cost 0.0263 [0.0224 .. 0.0299]      only 0.0277 [0.0213 .. 0.0336]     
+-- madbench 0.66.0 block
+runtime, madbench session (min)  base 24.5 [18.4 .. 32.0]            cost 19.9 [16.6 .. 28.2]            only 20.8 [17.6 .. 30.8]           
+launch to end (min)              base 24.8 [18.7 .. 32.3]            cost 20.1 [16.8 .. 28.4]            only 21.0 [17.7 .. 31.1]           
+requests                         base 159.3 [137.0 .. 188.0]         cost 158.6 [129.0 .. 185.0]         only 152.4 [132.0 .. 181.0]        
+Claude Code compactions          base 3.00 [3.00 .. 3.00]            cost 1.62 [1.00 .. 3.00]            only 1.69 [1.00 .. 2.00]           
+history swaps                    base 0.00 [0.00 .. 0.00]            cost 3.31 [1.00 .. 5.00]            only 2.88 [2.00 .. 5.00]           
+history holds                    base 0.00 [0.00 .. 0.00]            cost 7.92 [1.00 .. 15.00]           only 7.44 [0.00 .. 20.00]          
+compressed tool outputs          base 0.00 [0.00 .. 0.00]            cost 1.00 [0.00 .. 2.00]            only 0.00 [0.00 .. 0.00]           
+max_input (tokens)               base 169248 [158354 .. 174388]      cost 170977 [150476 .. 245977]      only 169303 [150773 .. 202592]     
+fresh input tokens               base 38137 [18098 .. 65006]         cost 39825 [11905 .. 81454]         only 32358 [8595 .. 74775]         
+cache read tokens                base 12691663 [9899194 .. 15945507] cost 9798566 [7337547 .. 12261380]  only 9488961 [7827648 .. 11703026] 
+cache write tokens               base 709212 [642312 .. 749578]      cost 796620 [622892 .. 1022942]     only 791734 [645308 .. 977751]     
+output tokens                    base 118573 [105091 .. 133153]      cost 108215 [92480 .. 123204]       only 106495 [95756 .. 126620]      
+Haiku compaction calls           base 0.0 [0.0 .. 0.0]               cost 9.7 [6.0 .. 13.0]              only 9.1 [7.0 .. 14.0]             
+Haiku cost ($)                   base 0.0000 [0.0000 .. 0.0000]      cost 0.0293 [0.0196 .. 0.0381]      only 0.0272 [0.0199 .. 0.0429]     
+Trials with a request over 200,000 input tokens: 2 (history-cost max_input 245977; history-only max_input 202592)
+Not computed here: the after-swap write share of cache-write cost (prereg 6); trials.csv holds no per-request cache-write split by swap.
+
+=== Day check (prereg 7: per day and variant n, mean, sd; described, not tested) ===
+2026-11-20  base 1x $10.61 sd -     cost 1x $10.30 sd -     only -                  pre-block trials
+2026-11-21  base 3x $10.32 sd 0.91  cost 2x $9.60 sd 0.93   only -                  pre-block trials
+2026-11-22  base 2x $9.86 sd 0.17   cost 2x $9.47 sd 0.15   only 2x $9.51 sd 0.73   2 blocks
+2026-11-23  base 2x $9.58 sd 0.14   cost 2x $8.40 sd 0.03   only 2x $10.11 sd 0.86  2 blocks
+2026-12-10  base 2x $10.12 sd 0.11  cost 2x $9.51 sd 1.65   only 2x $10.01 sd 0.10  2 blocks
+2026-12-11  base 3x $9.47 sd 0.55   cost 3x $10.27 sd 0.48  only 3x $10.03 sd 0.63  3 blocks (more than 2: Amendment 14)
+2026-12-12  base 4x $10.49 sd 0.37  cost 4x $9.54 sd 0.79   only 4x $10.11 sd 0.54  4 blocks (more than 2: Amendment 14)
+2026-12-13  base 3x $10.12 sd 0.88  cost 4x $10.71 sd 0.90  only 5x $9.50 sd 0.85   4 blocks (more than 2: Amendment 14)
+2026-12-14  base -                  cost -                  only 2x $10.24 sd 1.67  1 block
