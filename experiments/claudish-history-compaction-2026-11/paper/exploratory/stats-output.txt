@@ -1,0 +1,119 @@
+E1. Cost by component, mean $ per session (token counts of trials.csv at the study prices)
+  check: components sum to cost_total in all 60 trials, largest error $0.000087
+  fresh input                  0.1864   0.1625   0.1253  share of baseline 1.9%  cost-base -0.0239 [-0.0883..0.0405]  only-base -0.0611 [-0.1156..-0.0065]
+  cache write, 1-hour TTL      3.8672   4.4164   4.6223  share of baseline 38.4%  cost-base 0.5492 [0.1247..0.9738]  only-base 0.7551 [0.4555..1.0548]
+  cache write, 5-minute TTL    1.0890   1.0135   1.0152  share of baseline 10.8%  cost-base -0.0755 [-0.1478..-0.0032]  only-base -0.0737 [-0.1278..-0.0196]
+  cache read                   2.5194   1.9871   1.9573  share of baseline 25.0%  cost-base -0.5323 [-0.7408..-0.3237]  only-base -0.5621 [-0.7543..-0.3698]
+  output                       2.4066   2.1966   2.1416  share of baseline 23.9%  cost-base -0.2101 [-0.3353..-0.0849]  only-base -0.2651 [-0.3716..-0.1585]
+  Haiku calls                  0.0000   0.0282   0.0273  share of baseline 0.0%  cost-base 0.0282 [0.0257..0.0308]  only-base 0.0273 [0.0243..0.0302]
+  all cache writes             4.9561   5.4299   5.6375  share of baseline 49.2%  cost-base 0.4737 [0.0634..0.8841]  only-base 0.6814 [0.3847..0.9781]
+  total                       10.0686   9.8043   9.8890  share of baseline 100.0%  cost-base -0.2642 [-0.7803..0.2518]  only-base -0.1796 [-0.6132..0.2541]
+  history-baseline: 1-hour share of cache-write tokens 68.9% (mean 1-hour 483394, 5-minute 217793)
+  history-cost: 1-hour share of cache-write tokens 73.1% (mean 1-hour 552048, 5-minute 202693)
+  history-only: 1-hour share of cache-write tokens 74.0% (mean 1-hour 577784, 5-minute 203046)
+
+E2. The events that rewrite the cache, mean $ per session (requests-per-session.csv)
+  swap request: cache-write tokens               0.0000   94354.0500   89262.4500
+  swap request: cache-write cost                 0.0000       0.7504       0.7141
+  Claude Code compaction: summary call           0.5437       0.3618       0.3276
+  Claude Code compaction: cache rebuild          1.1870       0.6798       0.8873
+  all of these plus Haiku calls                  1.7307       1.8203       1.9563
+  history-cost vs history-baseline: n 20 vs 20, diff $0.0896 (5.2%), 95% CI -0.28..0.46 (-16.1%..26.5%), Welch p 0.620, boot -13.7%..25.4%
+  history-only vs history-baseline: n 20 vs 20, diff $0.2256 (13.0%), 95% CI -0.08..0.54 (-4.9%..30.9%), Welch p 0.146, boot -3.3%..30.1%
+  history-baseline: after-swap write share of cache-write cost (prereg 6): pooled 0.0%, mean of sessions 0.0% [0.0%..0.0%]
+  history-cost: after-swap write share of cache-write cost (prereg 6): pooled 13.8%, mean of sessions 13.5% [2.3%..27.7%]
+  history-only: after-swap write share of cache-write cost (prereg 6): pooled 12.7%, mean of sessions 12.3% [5.5%..27.1%]
+  one Claude Code compaction, all variants (n 121): summary $0.2038 + rebuild $0.4552; baseline only: $0.5769
+  one history swap (n 119 requests): cache write $0.2461, 30860 tokens
+
+E3. The policy's break-even point against what happened (swaps.csv)
+  all swaps                                      n 119: reached break-even 67 (56.3%); median n* 13.1, median projected 23.0, median realised 14.0; mean projected 25.2, mean realised 18.4; realised below projected 58
+  swaps that the projection justified            n 84: reached break-even 63 (75.0%); median n* 12.6, median projected 31.5, median realised 26.0; mean projected 35.3, mean realised 23.4; realised below projected 56
+  swaps forced before Claude Code's compaction   n 35: reached break-even 4 (11.4%); median n* 18.7, median projected 1.0, median realised 6.0; mean projected 0.9, mean realised 6.3; realised below projected 2
+  history-cost                                   n 60: reached break-even 34 (56.7%); median n* 13.4, median projected 25.0, median realised 14.0; mean projected 25.9, mean realised 18.6; realised below projected 29
+  history-only                                   n 59: reached break-even 33 (55.9%); median n* 12.9, median projected 23.0, median realised 14.0; mean projected 24.4, mean realised 18.2; realised below projected 29
+  history-cost: saving the break-even model gives at the realised n, per session: mean $-0.0291, 95% CI -0.2139..0.1556
+  history-only: saving the break-even model gives at the realised n, per session: mean $0.0085, 95% CI -0.1996..0.2166
+  median swap: L 9626 S 9730 R 58527; break-even n* = (w - r)/r x (L + S)/R, without the Haiku cost:
+    Opus 5.5, 1-hour write (2x, 0.05x)         w/r  40.0  n* 12.9
+    Opus 5.5, 5-minute write (1.25x, 0.05x)    w/r  25.0  n* 7.9
+    read at 0.1x, 1-hour write                 w/r  20.0  n* 6.3
+    read at 0.1x, 5-minute write               w/r  12.5  n* 3.8
+    read at 0.1x, no write surcharge           w/r  10.0  n* 3.0
+    Fable 5.2, 1-hour write (2x, 0.025x)       w/r  80.0  n* 26.1
+
+E4. The same tokens at other prices (behaviour held fixed; the policy would have decided otherwise)
+  study prices: Opus 5.5, $4/$20, read 0.05x
+    history-cost vs history-baseline: n 20 vs 20, diff $-0.2643 (-2.6%), 95% CI -0.78..0.25 (-7.7%..2.5%), Welch p 0.305, boot -7.2%..2.2%
+    history-only vs history-baseline: n 20 vs 20, diff $-0.1796 (-1.8%), 95% CI -0.61..0.25 (-6.1%..2.5%), Welch p 0.407, boot -5.7%..2.3%
+  Opus 5.5 with every write at the 5-minute price
+    history-cost vs history-baseline: n 20 vs 20, diff $-0.4702 (-5.5%), 95% CI -0.88..-0.06 (-10.2%..-0.8%), Welch p 0.024, boot -9.7%..-1.1%
+    history-only vs history-baseline: n 20 vs 20, diff $-0.4627 (-5.4%), 95% CI -0.82..-0.11 (-9.5%..-1.2%), Welch p 0.013, boot -9.1%..-1.5%
+  read at 0.1x input ($0.40)
+    history-cost vs history-baseline: n 20 vs 20, diff $-0.7965 (-6.3%), 95% CI -1.47..-0.12 (-11.7%..-1.0%), Welch p 0.022, boot -11.1%..-1.3%
+    history-only vs history-baseline: n 20 vs 20, diff $-0.7416 (-5.9%), 95% CI -1.32..-0.16 (-10.5%..-1.3%), Welch p 0.014, boot -10.0%..-1.5%
+  read at 0.1x input, every write at the 5-minute price
+    history-cost vs history-baseline: n 20 vs 20, diff $-1.0025 (-9.0%), 95% CI -1.59..-0.41 (-14.3%..-3.7%), Welch p 0.001, boot -13.7%..-4.1%
+    history-only vs history-baseline: n 20 vs 20, diff $-1.0248 (-9.2%), 95% CI -1.55..-0.50 (-13.9%..-4.5%), Welch p 0.000, boot -13.3%..-4.8%
+  no caching discount or surcharge (read = write = input)
+    history-cost vs history-baseline: n 20 vs 20, diff $-10.6366 (-19.1%), 95% CI -14.92..-6.35 (-26.8%..-11.4%), Welch p 0.000, boot -25.4%..-12.3%
+    history-only vs history-baseline: n 20 vs 20, diff $-11.2218 (-20.1%), 95% CI -15.16..-7.28 (-27.2%..-13.1%), Welch p 0.000, boot -25.5%..-13.9%
+  Opus 5.5 with a 5-minute cache everywhere, and a rewrite after every main-thread pause over 5 minutes
+    history-baseline: pauses over 5 minutes per session 0.15 [0..1], cache-read tokens after them 18407, session cost $8.7068
+    history-cost: pauses over 5 minutes per session 0.15 [0..1], cache-read tokens after them 11311, session cost $8.2025
+    history-only: pauses over 5 minutes per session 0.15 [0..1], cache-read tokens after them 9567, session cost $8.2016
+    history-cost vs history-baseline: n 20 vs 20, diff $-0.5043 (-5.8%), 95% CI -0.95..-0.06 (-10.9%..-0.7%), Welch p 0.028, boot -10.4%..-0.9%
+    history-only vs history-baseline: n 20 vs 20, diff $-0.5052 (-5.8%), 95% CI -0.88..-0.13 (-10.2%..-1.4%), Welch p 0.010, boot -9.6%..-1.7%
+
+E5. Without the 7 trials that ran before the preregistration (block pre)
+  history-baseline: n 16 mean $9.9886 sd 0.5701 pass 13
+  history-cost: n 17 mean $9.7993 sd 1.0036 pass 16
+  history-only: n 20 mean $9.8890 sd 0.7364 pass 17
+  history-cost vs history-baseline: n 17 vs 16, diff $-0.1894 (-1.9%), 95% CI -0.77..0.39 (-7.7%..3.9%), Welch p 0.508, boot -7.1%..3.5%
+  history-only vs history-baseline: n 20 vs 16, diff $-0.0996 (-1.0%), 95% CI -0.54..0.34 (-5.4%..3.4%), Welch p 0.650, boot -5.1%..3.2%
+  history-cost vs history-only: n 17 vs 20, diff $-0.0898 (-0.9%), 95% CI -0.69..0.51 (-7.0%..5.2%), Welch p 0.762, boot -6.4%..4.7%
+
+E6. Adjusted for the madbench block: ordinary least squares, cost = variant + block
+  history-cost vs history-baseline: $-0.2794 (-2.8%), 95% CI -0.77..0.21 (-7.7%..2.1%), p 0.259, df 56
+  history-only vs history-baseline: $-0.2403 (-2.4%), 95% CI -0.74..0.26 (-7.3%..2.6%), p 0.338, df 56
+  block 0.66.0 vs 0.59: $0.3038 (3.0%), 95% CI -0.13..0.74 (-1.3%..7.4%), p 0.170, df 56
+
+E7. Pass rate: difference with Newcombe hybrid-score 95% CI
+  history-baseline: 17/20, Wilson 64.0%..94.8%
+  history-cost: 16/20, Wilson 58.4%..91.9%
+  history-only: 17/20, Wilson 64.0%..94.8%
+  history-cost vs history-baseline: -5.0%, CI -28.7%..19.2%
+  history-only vs history-baseline: 0.0%, CI -23.2%..23.2%
+  history-cost vs history-only: -5.0%, CI -28.7%..19.2%
+  by block, all variants: 0.59 11/19, 0.66.0 39/41, Fisher p 0.0009
+
+E8. Runtime of the madbench session, minutes
+  pooled: history-cost vs history-baseline: n 20 vs 20, diff -3.0650 (-11.8%), 95% CI -6.23..0.10 (-24.0%..0.4%), Welch p 0.057, boot -21.8%..0.3%
+  pooled: history-only vs history-baseline: n 20 vs 20, diff -3.1250 (-12.1%), 95% CI -6.47..0.22 (-25.0%..0.8%), Welch p 0.066, boot -22.5%..0.9%
+  0.59 block: history-cost vs history-baseline: n 7 vs 8, diff 0.3339 (1.2%), 95% CI -5.43..6.10 (-19.4%..21.8%), Welch p 0.899, boot -13.7%..20.0%
+  0.59 block: history-only vs history-baseline: n 4 vs 8, diff 2.6875 (9.6%), 95% CI -11.83..17.20 (-42.3%..61.6%), Welch p 0.614, boot -16.1%..42.4%
+  0.66.0 block: history-cost vs history-baseline: n 13 vs 12, diff -4.6346 (-18.9%), 95% CI -7.44..-1.83 (-30.3%..-7.4%), Welch p 0.003, boot -27.2%..-9.2%
+  0.66.0 block: history-only vs history-baseline: n 16 vs 12, diff -3.7312 (-15.2%), 95% CI -6.57..-0.90 (-26.7%..-3.7%), Welch p 0.012, boot -24.0%..-5.1%
+
+E9. Spread and what it takes to see a saving
+  pooled within-variant sd $0.7804 (7.8% of the baseline mean); minimum detectable difference at n 20, alpha 0.05, power 0.80: 6.9%
+  trials per variant to detect 2.0%: 236
+  trials per variant to detect 3.0%: 105
+  trials per variant to detect 5.0%: 38
+
+E10. Tokens sent against dollars
+  history-baseline: input tokens per session, fresh + cache write + cache read 13344793; cache reads are 94.4% of them
+  history-cost: input tokens per session, fresh + cache write + cache read 10731093; cache reads are 92.6% of them
+  history-only: input tokens per session, fresh + cache write + cache read 10598791; cache reads are 92.3% of them
+  input tokens: history-cost vs history-baseline -19.6%, 95% CI -27.4%..-11.7%, Welch p 0.0000
+  input tokens: history-only vs history-baseline -20.6%, 95% CI -27.8%..-13.4%, Welch p 0.0000
+  cache-read tokens: history-cost vs history-baseline -21.1%, 95% CI -29.4%..-12.8%, Welch p 0.0000
+  cache-read tokens: history-only vs history-baseline -22.3%, 95% CI -29.9%..-14.7%, Welch p 0.0000
+  cache-write tokens: history-cost vs history-baseline 7.6%, 95% CI 0.4%..14.9%, Welch p 0.0403
+  cache-write tokens: history-only vs history-baseline 11.4%, 95% CI 6.0%..16.7%, Welch p 0.0002
+  output tokens: history-cost vs history-baseline -8.7%, 95% CI -13.9%..-3.5%, Welch p 0.0017
+  output tokens: history-only vs history-baseline -11.0%, 95% CI -15.4%..-6.6%, Welch p 0.0000
+  requests: history-cost vs history-baseline 1.4%, 95% CI -6.1%..8.8%, Welch p 0.7123
+  requests: history-only vs history-baseline -1.1%, 95% CI -7.7%..5.5%, Welch p 0.7350
+  tokens written again per swap, as the policy logs them (L + S): median 19496, mean 28744
+  swaps in subagents: 2 of 119

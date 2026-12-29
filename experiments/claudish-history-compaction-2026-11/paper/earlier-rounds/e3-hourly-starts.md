@@ -1,0 +1,6 @@
+- Hourly start 1 (a4): 10:20:03, load1 62.79, gate stop, 3 requests, 3 rate_limit_error, 0 streamed. Log out/claudish-plain-launch-20261119T102014-58613.
+- Hourly start 2 (a5): 11:20:01, load1 6.40, gate stop, 3 requests, 3 rate_limit_error, 0 streamed. Log out/claudish-plain-launch-20261119T112004-32020.
+- Hourly start 3 (a6): 12:20:03, load1 10.46, gate stop, 3 requests, 3 rate_limit_error, 0 streamed. Log out/claudish-plain-launch-20261119T122007-10276.
+- Hourly start 4 (a7-a10): 13:20:00. a7-a9 wrapped (PROMPT-SHORT, option C relaunch; load1 81.40, 109.81, 124.36), a10 gate stop (load1 191.43). Each 3 requests, 3 rate_limit_error, 0 streamed: 12 requests, 12 rate_limit_error.
+- Hourly start 5 (a11): 14:20:09, load1 3.51, gate stop, 3 requests, 3 rate_limit_error, 0 streamed. Log out/claudish-plain-launch-20261119T142013-96135.
+- Hourly start 6 (a12): 15:20:05, load1 26.05, gate stop, 3 requests, 3 rate_limit_error, 0 streamed. Log out/claudish-plain-launch-20261119T152010-64225. 6 hourly starts in a row rate-limited: E3 stopped, reported to the manager.

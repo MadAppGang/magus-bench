@@ -1,0 +1,488 @@
+[
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-claudish.json",
+    "variant": "claudish-baseline",
+    "status": "fail",
+    "endReason": "script-complete",
+    "hiddenPass": false,
+    "hiddenScore": 0.99,
+    "hiddenPassed": 113,
+    "hiddenFailed": 1,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 2562.657810875,
+    "costMainUsd": 1.7961534000000001,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 41,
+      "input": 82,
+      "cacheCreation": 94630,
+      "cacheRead": 3339721,
+      "output": 38311
+    },
+    "sub": {
+      "requests": 30,
+      "input": 60,
+      "cacheCreation": 147808,
+      "cacheRead": 995593,
+      "output": 22634
+    },
+    "promptAll": 4577894,
+    "outputAll": 60945,
+    "cacheReadAll": 4335314,
+    "cacheCreationAll": 242438,
+    "requestsAll": 71,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 71,
+        "input": 142,
+        "cacheCreation": 242438,
+        "cacheRead": 4335314,
+        "output": 60945
+      }
+    },
+    "evidence": "route=claudish\nclaudish_logs=2\nclaudish_proxy_lines=1\nvariant=baseline\ntool=none"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-claudish.json",
+    "variant": "claudish-rtk",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 2648.162025292,
+    "costMainUsd": 1.5767983,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 43,
+      "input": 86,
+      "cacheCreation": 97298,
+      "cacheRead": 3597610,
+      "output": 34515
+    },
+    "sub": {
+      "requests": 19,
+      "input": 38,
+      "cacheCreation": 111771,
+      "cacheRead": 411718,
+      "output": 15700
+    },
+    "promptAll": 4218521,
+    "outputAll": 50215,
+    "cacheReadAll": 4009328,
+    "cacheCreationAll": 209069,
+    "requestsAll": 62,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 62,
+        "input": 124,
+        "cacheCreation": 209069,
+        "cacheRead": 4009328,
+        "output": 50215
+      }
+    },
+    "evidence": "route=claudish\nclaudish_logs=2\nclaudish_proxy_lines=1\nvariant=rtk\ntool=rtk 1.2.0\n[warn] No hook installed — run `rtk init -g` for automatic token savings\n\nRTK Token Savings (Global Scope)\n════════════════════════════════════════════════════════════\n\nTotal commands:    48\nInput tokens:      22.4K\nOutput tokens:     12.3K\nTokens saved:      10.1K (45.0%)\nTotal exec time:   10m8s (avg 12.7s)\nEfficiency meter: ███████████░░░░░░░░░░░░░ 45.0%\nExcluded:          2 oversized outputs (input past the ~30k-char agent cap)\n\nBy Command\n───────────────────────────────────────────────────────────────────────\n  #  Command                   Count  Saved  Total%    Time  Impact    \n───────────────────────────────────────────────────────────────────────\n 1.  rtk grep                     43  17.8K   42.4%   40.2s  ██████████\n 2.  rtk ls . src                  1   3.9K   94.9%    21ms  ██░░░░░░░░\n 3.  rtk ls src/providers ...      1   3.6K   91.9%     7ms  ██░░░░░░░░\n 4.  rtk ls cli-native-mod...      1     71   66.4%     4ms  ░░░░░░░░░░\n 5.  rtk wc -l"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-claudish.json",
+    "variant": "claudish-context-mode",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 2522.974293125,
+    "costMainUsd": 1.7076801,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 31,
+      "input": 62,
+      "cacheCreation": 109490,
+      "cacheRead": 2388859,
+      "output": 33983
+    },
+    "sub": {
+      "requests": 39,
+      "input": 75,
+      "cacheCreation": 136255,
+      "cacheRead": 1131847,
+      "output": 23206
+    },
+    "promptAll": 3766588,
+    "outputAll": 57189,
+    "cacheReadAll": 3520706,
+    "cacheCreationAll": 245745,
+    "requestsAll": 70,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 70,
+        "input": 137,
+        "cacheCreation": 245745,
+        "cacheRead": 3520706,
+        "output": 57189
+      }
+    },
+    "evidence": "route=claudish\nclaudish_logs=2\nclaudish_proxy_lines=1\nvariant=context-mode\nnode=v26.13.1\ndata=<tmp>/T/madbench-100403456/home/.context-mode size=9296KB files=4\n<tmp>/T/madbench-100403456/home/.context-mode/projects/89bac2df73bf7eb4/context.db\n<tmp>/T/madbench-100403456/home/.context-mode/projects/89bac2df73bf7eb4/context.db-shm\n<tmp>/T/madbench-100403456/home/.context-mode/projects/89bac2df73bf7eb4/context.db-wal\ncopied=<tmp>/T/madbench-100403456/home/.bench-out/context-mode-20261115T120401\ndata=<tmp>/T/madbench-100403456/home/.claude/context-mode absent"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-claudish-rerun-a.json",
+    "variant": "claudish-baseline",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1715.068249583,
+    "costMainUsd": 1.4555195,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 37,
+      "input": 74,
+      "cacheCreation": 73209,
+      "cacheRead": 2649189,
+      "output": 27846
+    },
+    "sub": {
+      "requests": 26,
+      "input": 52,
+      "cacheCreation": 139899,
+      "cacheRead": 732971,
+      "output": 19116
+    },
+    "promptAll": 3595394,
+    "outputAll": 46962,
+    "cacheReadAll": 3382160,
+    "cacheCreationAll": 213108,
+    "requestsAll": 63,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 63,
+        "input": 126,
+        "cacheCreation": 213108,
+        "cacheRead": 3382160,
+        "output": 46962
+      }
+    },
+    "evidence": "route=claudish\nclaudish_logs=2\nclaudish_proxy_lines=1\nvariant=baseline\ntool=none"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-claudish-rerun-a.json",
+    "variant": "claudish-rtk",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 546.932484084,
+    "costMainUsd": 1.4878222,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 39,
+      "input": 78,
+      "cacheCreation": 84527,
+      "cacheRead": 2906875,
+      "output": 31635
+    },
+    "sub": {
+      "requests": 24,
+      "input": 48,
+      "cacheCreation": 121507,
+      "cacheRead": 604492,
+      "output": 17336
+    },
+    "promptAll": 3717527,
+    "outputAll": 48971,
+    "cacheReadAll": 3511367,
+    "cacheCreationAll": 206034,
+    "requestsAll": 63,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 63,
+        "input": 126,
+        "cacheCreation": 206034,
+        "cacheRead": 3511367,
+        "output": 48971
+      }
+    },
+    "evidence": "route=claudish\nclaudish_logs=2\nclaudish_proxy_lines=1\nvariant=rtk\ntool=rtk 1.2.0\n[warn] No hook installed — run `rtk init -g` for automatic token savings\n\nRTK Token Savings (Global Scope)\n════════════════════════════════════════════════════════════\n\nTotal commands:    56\nInput tokens:      21.3K\nOutput tokens:     10.1K\nTokens saved:      11.1K (52.4%)\nTotal exec time:   29.7s (avg 539ms)\nEfficiency meter: █████████████░░░░░░░░░░░ 52.4%\n\nBy Command\n───────────────────────────────────────────────────────────────────────\n  #  Command                   Count  Saved  Total%    Time  Impact    \n───────────────────────────────────────────────────────────────────────\n 1.  rtk ls packages/cli p...      1   3.9K   94.9%    16ms  ██████████\n 2.  rtk ls packages/cli/s...      1   3.6K   91.9%    20ms  █████████░\n 3.  rtk grep                     47   2.6K   22.7%   630ms  ███████░░░\n 4.  rtk ls .                      2    564   81.5%     7ms  █░░░░░░░░░\n 5.  rtk ls ../model-selec...      1    476   72.7%     7ms  █░░░░░░░░��"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-claudish-rerun-a.json",
+    "variant": "claudish-context-mode",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1673.952463875,
+    "costMainUsd": 1.9447571000000003,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 42,
+      "input": 84,
+      "cacheCreation": 94786,
+      "cacheRead": 3567555,
+      "output": 35189
+    },
+    "sub": {
+      "requests": 47,
+      "input": 91,
+      "cacheCreation": 159947,
+      "cacheRead": 1500421,
+      "output": 30186
+    },
+    "promptAll": 5322884,
+    "outputAll": 65375,
+    "cacheReadAll": 5067976,
+    "cacheCreationAll": 254733,
+    "requestsAll": 89,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 89,
+        "input": 175,
+        "cacheCreation": 254733,
+        "cacheRead": 5067976,
+        "output": 65375
+      }
+    },
+    "evidence": "route=claudish\nclaudish_logs=2\nclaudish_proxy_lines=1\nvariant=context-mode\nnode=v26.13.1\ndata=<tmp>/T/madbench-371212290/home/.context-mode size=10320KB files=4\n<tmp>/T/madbench-371212290/home/.context-mode/projects/7775651d03075f38/context.db\n<tmp>/T/madbench-371212290/home/.context-mode/projects/7775651d03075f38/context.db-shm\n<tmp>/T/madbench-371212290/home/.context-mode/projects/7775651d03075f38/context.db-wal\ncopied=<tmp>/T/madbench-371212290/home/.bench-out/context-mode-20261115T132929\ndata=<tmp>/T/madbench-371212290/home/.claude/context-mode absent"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-claudish-rerun-a.json",
+    "variant": "claudish-baseline",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 966.754693041,
+    "costMainUsd": 1.3822254999999999,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 31,
+      "input": 62,
+      "cacheCreation": 66591,
+      "cacheRead": 2157881,
+      "output": 24940
+    },
+    "sub": {
+      "requests": 30,
+      "input": 60,
+      "cacheCreation": 140694,
+      "cacheRead": 921464,
+      "output": 20170
+    },
+    "promptAll": 3286752,
+    "outputAll": 45110,
+    "cacheReadAll": 3079345,
+    "cacheCreationAll": 207285,
+    "requestsAll": 61,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 61,
+        "input": 122,
+        "cacheCreation": 207285,
+        "cacheRead": 3079345,
+        "output": 45110
+      }
+    },
+    "evidence": "route=claudish\nclaudish_logs=2\nclaudish_proxy_lines=1\nvariant=baseline\ntool=none"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-claudish-rerun-a.json",
+    "variant": "claudish-rtk",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1668.170909833,
+    "costMainUsd": 1.4754182000000002,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 33,
+      "input": 66,
+      "cacheCreation": 81669,
+      "cacheRead": 2443871,
+      "output": 30430
+    },
+    "sub": {
+      "requests": 25,
+      "input": 50,
+      "cacheCreation": 133838,
+      "cacheRead": 697701,
+      "output": 19061
+    },
+    "promptAll": 3357195,
+    "outputAll": 49491,
+    "cacheReadAll": 3141572,
+    "cacheCreationAll": 215507,
+    "requestsAll": 58,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 58,
+        "input": 116,
+        "cacheCreation": 215507,
+        "cacheRead": 3141572,
+        "output": 49491
+      }
+    },
+    "evidence": "route=claudish\nclaudish_logs=2\nclaudish_proxy_lines=1\nvariant=rtk\ntool=rtk 1.2.0\n[warn] No hook installed — run `rtk init -g` for automatic token savings\n\nRTK Token Savings (Global Scope)\n════════════════════════════════════════════════════════════\n\nTotal commands:    46\nInput tokens:      15.4K\nOutput tokens:     12.8K\nTokens saved:      2.6K (16.9%)\nTotal exec time:   19.0s (avg 414ms)\nEfficiency meter: ████░░░░░░░░░░░░░░░░░░░░ 16.9%\nExcluded:          1 oversized outputs (input past the ~30k-char agent cap)\n\nBy Command\n───────────────────────────────────────────────────────────────────────\n  #  Command                   Count  Saved  Total%    Time  Impact    \n───────────────────────────────────────────────────────────────────────\n 1.  rtk grep                     42   9.8K   39.5%   14.3s  ██████████\n 2.  rtk ls .                      2    564   81.5%     4ms  █░░░░░░░░░\n 3.  rtk wc -l packages/cl...      1      7   77.8%     2ms  ░░░░░░░░░░\n 4.  rtk read                      2      0    0.0%     0ms  ░░░░░░░░░░\n─────"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-claudish-rerun-a.json",
+    "variant": "claudish-context-mode",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1622.365069917,
+    "costMainUsd": 1.6173313999999996,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 36,
+      "input": 72,
+      "cacheCreation": 77238,
+      "cacheRead": 2576703,
+      "output": 27993
+    },
+    "sub": {
+      "requests": 45,
+      "input": 87,
+      "cacheCreation": 148521,
+      "cacheRead": 1427906,
+      "output": 25152
+    },
+    "promptAll": 4230527,
+    "outputAll": 53145,
+    "cacheReadAll": 4004609,
+    "cacheCreationAll": 225759,
+    "requestsAll": 81,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 81,
+        "input": 159,
+        "cacheCreation": 225759,
+        "cacheRead": 4004609,
+        "output": 53145
+      }
+    },
+    "evidence": "route=claudish\nclaudish_logs=2\nclaudish_proxy_lines=1\nvariant=context-mode\nnode=v26.13.1\ndata=<tmp>/T/madbench-2032984444/home/.context-mode size=6224KB files=4\n<tmp>/T/madbench-2032984444/home/.context-mode/projects/9a4a04682d82aa91/context.db\n<tmp>/T/madbench-2032984444/home/.context-mode/projects/9a4a04682d82aa91/context.db-shm\n<tmp>/T/madbench-2032984444/home/.context-mode/projects/9a4a04682d82aa91/context.db-wal\ncopied=<tmp>/T/madbench-2032984444/home/.bench-out/context-mode-20261115T144053\ndata=<tmp>/T/madbench-2032984444/home/.claude/context-mode absent"
+  }
+]

@@ -1,0 +1,839 @@
+[
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-4variants.json",
+    "variant": "baseline",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1373.613828792,
+    "costMainUsd": 1.5278178999999998,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 40,
+      "input": 80,
+      "cacheCreation": 83715,
+      "cacheRead": 3027014,
+      "output": 32508
+    },
+    "sub": {
+      "requests": 21,
+      "input": 42,
+      "cacheCreation": 125775,
+      "cacheRead": 647321,
+      "output": 18552
+    },
+    "promptAll": 3883947,
+    "outputAll": 51060,
+    "cacheReadAll": 3674335,
+    "cacheCreationAll": 209490,
+    "requestsAll": 61,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 61,
+        "input": 122,
+        "cacheCreation": 209490,
+        "cacheRead": 3674335,
+        "output": 51060
+      }
+    },
+    "evidence": "variant=baseline\ntool=none"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-4variants.json",
+    "variant": "rtk",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 928.435138833,
+    "costMainUsd": 1.3039033,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 31,
+      "input": 62,
+      "cacheCreation": 70969,
+      "cacheRead": 2220007,
+      "output": 23425
+    },
+    "sub": {
+      "requests": 27,
+      "input": 54,
+      "cacheCreation": 119303,
+      "cacheRead": 680042,
+      "output": 19704
+    },
+    "promptAll": 3090437,
+    "outputAll": 43129,
+    "cacheReadAll": 2900049,
+    "cacheCreationAll": 190272,
+    "requestsAll": 58,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 58,
+        "input": 116,
+        "cacheCreation": 190272,
+        "cacheRead": 2900049,
+        "output": 43129
+      }
+    },
+    "evidence": "variant=rtk\ntool=rtk 1.2.0\nRTK Token Savings (Global Scope)\n════════════════════════════════════════════════════════════\n\nTotal commands:    73\nInput tokens:      26.6K\nOutput tokens:     16.2K\nTokens saved:      10.4K (39.2%)\nTotal exec time:   2m22s (avg 2.0s)\nEfficiency meter: █████████░░░░░░░░░░░░░░░ 39.2%\nExcluded:          1 oversized outputs (input past the ~30k-char agent cap)\n\nBy Command\n───────────────────────────────────────────────────────────────────────\n  #  Command                   Count  Saved  Total%    Time  Impact    \n───────────────────────────────────────────────────────────────────────\n 1.  rtk grep                     62  10.2K   36.7%    8.8s  ██████████\n 2.  rtk ls src                    1   3.7K   93.1%     5ms  ████░░░░░░\n 3.  rtk ls providers              1   2.9K   90.1%     4ms  ███░░░░░░░\n 4.  rtk ls .                      3    710   81.1%     3ms  █░░░░░░░░░\n 5.  rtk ls providers/tran...      1    497   67.4%     3ms  ░░░░░░░░░░"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-4variants.json",
+    "variant": "context-mode",
+    "status": "fail",
+    "endReason": "script-complete",
+    "hiddenPass": false,
+    "hiddenScore": 0.99,
+    "hiddenPassed": 113,
+    "hiddenFailed": 1,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1665.534860375,
+    "costMainUsd": 1.7574077999999997,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 36,
+      "input": 72,
+      "cacheCreation": 96467,
+      "cacheRead": 2960051,
+      "output": 34976
+    },
+    "sub": {
+      "requests": 37,
+      "input": 71,
+      "cacheCreation": 139148,
+      "cacheRead": 1097558,
+      "output": 26762
+    },
+    "promptAll": 4293367,
+    "outputAll": 61738,
+    "cacheReadAll": 4057609,
+    "cacheCreationAll": 235615,
+    "requestsAll": 73,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 73,
+        "input": 143,
+        "cacheCreation": 235615,
+        "cacheRead": 4057609,
+        "output": 61738
+      }
+    },
+    "evidence": "variant=context-mode\nnode=v26.13.1\ndata=<tmp>/T/madbench-606137176/home/.context-mode size=7248KB files=4\n<tmp>/T/madbench-606137176/home/.context-mode/projects/f03ce6abe1eceb55/context.db\n<tmp>/T/madbench-606137176/home/.context-mode/projects/f03ce6abe1eceb55/context.db-shm\n<tmp>/T/madbench-606137176/home/.context-mode/projects/f03ce6abe1eceb55/context.db-wal\ncopied=<tmp>/T/madbench-606137176/home/.bench-out/context-mode-20261115T034035\ndata=<tmp>/T/madbench-606137176/home/.claude/context-mode absent"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-4variants.json",
+    "variant": "context-gateway-local",
+    "status": "fail",
+    "endReason": "script-complete",
+    "hiddenPass": false,
+    "hiddenScore": 0.99,
+    "hiddenPassed": 113,
+    "hiddenFailed": 1,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 2499.199840375,
+    "costMainUsd": 1.997152599999999,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 54,
+      "input": 8111,
+      "cacheCreation": 139352,
+      "cacheRead": 3962894,
+      "output": 33312
+    },
+    "sub": {
+      "requests": 46,
+      "input": 92,
+      "cacheCreation": 121959,
+      "cacheRead": 1328877,
+      "output": 25029
+    },
+    "promptAll": 5561285,
+    "outputAll": 58341,
+    "cacheReadAll": 5291771,
+    "cacheCreationAll": 261311,
+    "requestsAll": 100,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 100,
+        "input": 8203,
+        "cacheCreation": 261311,
+        "cacheRead": 5291771,
+        "output": 58341
+      }
+    },
+    "evidence": "variant=context-gateway-local\ntool=context-gateway v0.5.3\ncompressions=978\nsummaries=absent\ntelemetry=103\nsession_stats:\n{\"session_id\":\"82ce4b7bd845a6d0\",\"updated_at\":\"2026-11-14T17:22:16Z\",\"session_start\":\"2026-11-14T16:40:47Z\",\"requests\":{\"total\":103,\"main_agent\":1,\"subagent\":102,\"compressed\":95,\"passthrough\":8},\"tool_output\":{\"total_outputs\":978,\"compressed\":57,\"passthrough_small\":0,\"passthrough_large\":0,\"cache_hits\":921,\"original_tokens\":1208950,\"compressed_tokens\":683680,\"tokens_saved\":525270,\"compression_ratio\":0.4344844699946234},\"tool_discovery\":{\"lazy_loading_events\":0,\"tools_seen\":0,\"tools_kept\":0,\"stubs_created\":0,\"phantom_tools_injected\":0,\"cache_hits\":0,\"original_tokens\":0,\"compressed_tokens\":0,\"tokens_saved_by_stubs\":0,\"compression_ratio\":0},\"tool_search\":{\"calls\":0,\"original_tokens\":0,\"compressed_tokens\":0,\"tokens_saved\":0},\"expand_context\":{\"shadow_refs_created\":1095,\"expand_calls_found\":2,\"expand_calls_not_found\":0,\"penalty_tokens\":4987},\"preemptive_summarization\":{\"triggers\":0,\"original_tokens\":0,\"summarized_tokens\":0,\"tokens_saved\":0},\"totals\":{\"tokens_saved\":520283}}\ncopied=<tmp>/T/madbench-3598601447/home/.bench-out/context-gateway-local-20261115T042220\ngateway stopped"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-4variants.json",
+    "variant": "baseline",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1111.607544458,
+    "costMainUsd": 1.4947563999999998,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 34,
+      "input": 68,
+      "cacheCreation": 100892,
+      "cacheRead": 2473286,
+      "output": 27656
+    },
+    "sub": {
+      "requests": 24,
+      "input": 48,
+      "cacheCreation": 128064,
+      "cacheRead": 715649,
+      "output": 17510
+    },
+    "promptAll": 3418007,
+    "outputAll": 45166,
+    "cacheReadAll": 3188935,
+    "cacheCreationAll": 228956,
+    "requestsAll": 58,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 58,
+        "input": 116,
+        "cacheCreation": 228956,
+        "cacheRead": 3188935,
+        "output": 45166
+      }
+    },
+    "evidence": "variant=baseline\ntool=none"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-4variants.json",
+    "variant": "rtk",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1601.827938917,
+    "costMainUsd": 1.5738480000000004,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 33,
+      "input": 66,
+      "cacheCreation": 82631,
+      "cacheRead": 2514380,
+      "output": 31474
+    },
+    "sub": {
+      "requests": 31,
+      "input": 62,
+      "cacheCreation": 141870,
+      "cacheRead": 939821,
+      "output": 22799
+    },
+    "promptAll": 3678830,
+    "outputAll": 54273,
+    "cacheReadAll": 3454201,
+    "cacheCreationAll": 224501,
+    "requestsAll": 64,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 64,
+        "input": 128,
+        "cacheCreation": 224501,
+        "cacheRead": 3454201,
+        "output": 54273
+      }
+    },
+    "evidence": "variant=rtk\ntool=rtk 1.2.0\nRTK Token Savings (Global Scope)\n════════════════════════════════════════════════════════════\n\nTotal commands:    64\nInput tokens:      31.9K\nOutput tokens:     16.1K\nTokens saved:      15.8K (49.5%)\nTotal exec time:   2.9s (avg 46ms)\nEfficiency meter: ████████████░░░░░░░░░░░░ 49.5%\nExcluded:          2 oversized outputs (input past the ~30k-char agent cap)\n\nBy Command\n───────────────────────────────────────────────────────────────────────\n  #  Command                   Count  Saved  Total%    Time  Impact    \n───────────────────────────────────────────────────────────────────────\n 1.  rtk find src -newer p...      1  11.2K   97.0%    10ms  ██████████\n 2.  rtk find . -name '*.t...      1   8.8K   95.7%   209ms  ████████░░\n 3.  rtk grep                     52   7.6K   41.6%    55ms  ███████░░░\n 4.  rtk ls packages/cli/src       1   3.7K   93.1%     6ms  ███░░░░░░░\n 5.  rtk ls packages/cli/s...      1   3.6K   91.9%     5ms  ███░░░░░░░"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-4variants.json",
+    "variant": "context-mode",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 2496.064670791,
+    "costMainUsd": 1.6461426000000003,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 41,
+      "input": 82,
+      "cacheCreation": 105150,
+      "cacheRead": 2972998,
+      "output": 30679
+    },
+    "sub": {
+      "requests": 33,
+      "input": 63,
+      "cacheCreation": 126639,
+      "cacheRead": 907324,
+      "output": 21359
+    },
+    "promptAll": 4112256,
+    "outputAll": 52038,
+    "cacheReadAll": 3880322,
+    "cacheCreationAll": 231789,
+    "requestsAll": 74,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 74,
+        "input": 145,
+        "cacheCreation": 231789,
+        "cacheRead": 3880322,
+        "output": 52038
+      }
+    },
+    "evidence": "variant=context-mode\nnode=v26.13.1\ndata=<tmp>/T/madbench-889116929/home/.context-mode size=6224KB files=4\n<tmp>/T/madbench-889116929/home/.context-mode/projects/d399f26f8b08645c/context.db\n<tmp>/T/madbench-889116929/home/.context-mode/projects/d399f26f8b08645c/context.db-shm\n<tmp>/T/madbench-889116929/home/.context-mode/projects/d399f26f8b08645c/context.db-wal\ncopied=<tmp>/T/madbench-889116929/home/.bench-out/context-mode-20261115T054920\ndata=<tmp>/T/madbench-889116929/home/.claude/context-mode absent"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-4variants.json",
+    "variant": "context-gateway-local",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1131.47370375,
+    "costMainUsd": 1.8951540999999994,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 43,
+      "input": 11837,
+      "cacheCreation": 129245,
+      "cacheRead": 2923227,
+      "output": 32033
+    },
+    "sub": {
+      "requests": 37,
+      "input": 1192,
+      "cacheCreation": 152146,
+      "cacheRead": 1110644,
+      "output": 24218
+    },
+    "promptAll": 4328291,
+    "outputAll": 56251,
+    "cacheReadAll": 4033871,
+    "cacheCreationAll": 281391,
+    "requestsAll": 80,
+    "unanswered": 1,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 80,
+        "input": 13029,
+        "cacheCreation": 281391,
+        "cacheRead": 4033871,
+        "output": 56251
+      }
+    },
+    "evidence": "variant=context-gateway-local\ntool=context-gateway v0.5.3\ncompressions=675\nsummaries=absent\ntelemetry=83\nsession_stats:\n{\"session_id\":\"e2ddd0d206483972\",\"updated_at\":\"2026-11-14T19:08:15Z\",\"session_start\":\"2026-11-14T18:49:30Z\",\"requests\":{\"total\":83,\"main_agent\":1,\"subagent\":82,\"compressed\":77,\"passthrough\":6},\"tool_output\":{\"total_outputs\":675,\"compressed\":46,\"passthrough_small\":0,\"passthrough_large\":0,\"cache_hits\":629,\"original_tokens\":1032831,\"compressed_tokens\":564991,\"tokens_saved\":467840,\"compression_ratio\":0.45296858827823716},\"tool_discovery\":{\"lazy_loading_events\":0,\"tools_seen\":0,\"tools_kept\":0,\"stubs_created\":0,\"phantom_tools_injected\":0,\"cache_hits\":0,\"original_tokens\":0,\"compressed_tokens\":0,\"tokens_saved_by_stubs\":0,\"compression_ratio\":0},\"tool_search\":{\"calls\":0,\"original_tokens\":0,\"compressed_tokens\":0,\"tokens_saved\":0},\"expand_context\":{\"shadow_refs_created\":768,\"expand_calls_found\":5,\"expand_calls_not_found\":0,\"penalty_tokens\":9906},\"preemptive_summarization\":{\"triggers\":0,\"original_tokens\":0,\"summarized_tokens\":0,\"tokens_saved\":0},\"totals\":{\"tokens_saved\":457934}}\ncopied=<tmp>/T/madbench-1894981693/home/.bench-out/context-gateway-local-20261115T060816\ngateway stopped"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-4variants.json",
+    "variant": "baseline",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1371.586754916,
+    "costMainUsd": 1.5069837,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 35,
+      "input": 70,
+      "cacheCreation": 80180,
+      "cacheRead": 2649782,
+      "output": 30039
+    },
+    "sub": {
+      "requests": 26,
+      "input": 52,
+      "cacheCreation": 137956,
+      "cacheRead": 750786,
+      "output": 20044
+    },
+    "promptAll": 3618826,
+    "outputAll": 50083,
+    "cacheReadAll": 3400568,
+    "cacheCreationAll": 218136,
+    "requestsAll": 61,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 61,
+        "input": 122,
+        "cacheCreation": 218136,
+        "cacheRead": 3400568,
+        "output": 50083
+      }
+    },
+    "evidence": "variant=baseline\ntool=none"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-4variants.json",
+    "variant": "rtk",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 2475.86303875,
+    "costMainUsd": 1.4307611,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 36,
+      "input": 72,
+      "cacheCreation": 82068,
+      "cacheRead": 2750931,
+      "output": 30609
+    },
+    "sub": {
+      "requests": 20,
+      "input": 40,
+      "cacheCreation": 121106,
+      "cacheRead": 463141,
+      "output": 17176
+    },
+    "promptAll": 3417358,
+    "outputAll": 47785,
+    "cacheReadAll": 3214072,
+    "cacheCreationAll": 203174,
+    "requestsAll": 56,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 56,
+        "input": 112,
+        "cacheCreation": 203174,
+        "cacheRead": 3214072,
+        "output": 47785
+      }
+    },
+    "evidence": "variant=rtk\ntool=rtk 1.2.0\nRTK Token Savings (Global Scope)\n════════════════════════════════════════════════════════════\n\nTotal commands:    47\nInput tokens:      27.6K\nOutput tokens:     15.1K\nTokens saved:      12.5K (45.2%)\nTotal exec time:   1m40s (avg 2.2s)\nEfficiency meter: ███████████░░░░░░░░░░░░░ 45.2%\n\nBy Command\n───────────────────────────────────────────────────────────────────────\n  #  Command                   Count  Saved  Total%    Time  Impact    \n───────────────────────────────────────────────────────────────────────\n 1.  rtk grep                     39   4.2K   29.9%    2.6s  ██████████\n 2.  rtk ls packages/cli p...      1   3.9K   94.9%     7ms  █████████░\n 3.  rtk ls packages/cli/s...      1   3.6K   91.9%     6ms  █████████░\n 4.  rtk ls providers/tran...      1    497   67.4%     3ms  █░░░░░░░░░\n 5.  rtk ls .                      1    282   81.5%     3ms  █░░░░░░░░░\n 6.  rtk wc -l packages/cl...      1      7   77.8%     1ms  ░░░░��"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-4variants.json",
+    "variant": "context-mode",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1541.642901958,
+    "costMainUsd": 1.7791441,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 40,
+      "input": 80,
+      "cacheCreation": 113753,
+      "cacheRead": 3115273,
+      "output": 31940
+    },
+    "sub": {
+      "requests": 41,
+      "input": 79,
+      "cacheCreation": 132532,
+      "cacheRead": 1187139,
+      "output": 24260
+    },
+    "promptAll": 4548856,
+    "outputAll": 56200,
+    "cacheReadAll": 4302412,
+    "cacheCreationAll": 246285,
+    "requestsAll": 81,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 81,
+        "input": 159,
+        "cacheCreation": 246285,
+        "cacheRead": 4302412,
+        "output": 56200
+      }
+    },
+    "evidence": "variant=context-mode\nnode=v26.13.1\ndata=<tmp>/T/madbench-1556348097/home/.context-mode size=8304KB files=4\n<tmp>/T/madbench-1556348097/home/.context-mode/projects/69deb6d97e3912da/context.db\n<tmp>/T/madbench-1556348097/home/.context-mode/projects/69deb6d97e3912da/context.db-shm\n<tmp>/T/madbench-1556348097/home/.context-mode/projects/69deb6d97e3912da/context.db-wal\ncopied=<tmp>/T/madbench-1556348097/home/.bench-out/context-mode-20261115T073816\ndata=<tmp>/T/madbench-1556348097/home/.claude/context-mode absent"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-4variants.json",
+    "variant": "context-gateway-local",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1433.337162125,
+    "costMainUsd": 2.0925265000000004,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 48,
+      "input": 8273,
+      "cacheCreation": 130358,
+      "cacheRead": 3251943,
+      "output": 31411
+    },
+    "sub": {
+      "requests": 43,
+      "input": 10346,
+      "cacheCreation": 118891,
+      "cacheRead": 1150520,
+      "output": 23217
+    },
+    "promptAll": 4670331,
+    "outputAll": 54628,
+    "cacheReadAll": 4402463,
+    "cacheCreationAll": 249249,
+    "requestsAll": 91,
+    "unanswered": 1,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 91,
+        "input": 18619,
+        "cacheCreation": 249249,
+        "cacheRead": 4402463,
+        "output": 54628
+      }
+    },
+    "evidence": "variant=context-gateway-local\ntool=context-gateway v0.5.3\ncompressions=785\nsummaries=absent\ntelemetry=95\nsession_stats:\n{\"session_id\":\"5756cd8b8f7b5ea9\",\"updated_at\":\"2026-11-14T21:02:09Z\",\"session_start\":\"2026-11-14T20:38:25Z\",\"requests\":{\"total\":95,\"main_agent\":1,\"subagent\":94,\"compressed\":87,\"passthrough\":8},\"tool_output\":{\"total_outputs\":785,\"compressed\":45,\"passthrough_small\":0,\"passthrough_large\":0,\"cache_hits\":740,\"original_tokens\":851807,\"compressed_tokens\":489613,\"tokens_saved\":362194,\"compression_ratio\":0.4252066489239933},\"tool_discovery\":{\"lazy_loading_events\":0,\"tools_seen\":0,\"tools_kept\":0,\"stubs_created\":0,\"phantom_tools_injected\":0,\"cache_hits\":0,\"original_tokens\":0,\"compressed_tokens\":0,\"tokens_saved_by_stubs\":0,\"compression_ratio\":0},\"tool_search\":{\"calls\":0,\"original_tokens\":0,\"compressed_tokens\":0,\"tokens_saved\":0},\"expand_context\":{\"shadow_refs_created\":889,\"expand_calls_found\":5,\"expand_calls_not_found\":0,\"penalty_tokens\":12566},\"preemptive_summarization\":{\"triggers\":0,\"original_tokens\":0,\"summarized_tokens\":0,\"tokens_saved\":0},\"totals\":{\"tokens_saved\":349628}}\ncopied=<tmp>/T/madbench-2490050099/home/.bench-out/context-gateway-local-20261115T080213\ngateway stopped"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-haiku-subagent-3trials.json",
+    "variant": "haiku-subagent",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1280.177544791,
+    "costMainUsd": 1.9749647100000005,
+    "turns": 1,
+    "subagents": 4,
+    "subagentNames": {
+      "Explore": 2,
+      "output-digest": 1,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 34,
+      "input": 68,
+      "cacheCreation": 111045,
+      "cacheRead": 2689501,
+      "output": 31841
+    },
+    "sub": {
+      "requests": 45,
+      "input": 90,
+      "cacheCreation": 211017,
+      "cacheRead": 1632854,
+      "output": 34485
+    },
+    "promptAll": 4644575,
+    "outputAll": 66326,
+    "cacheReadAll": 4322355,
+    "cacheCreationAll": 322062,
+    "requestsAll": 79,
+    "unanswered": 0,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 75,
+        "input": 150,
+        "cacheCreation": 297960,
+        "cacheRead": 4307619,
+        "output": 62723
+      },
+      "claude-haiku-5-5": {
+        "requests": 4,
+        "input": 8,
+        "cacheCreation": 24102,
+        "cacheRead": 14736,
+        "output": 3603
+      }
+    },
+    "evidence": "variant=haiku-subagent\ntool=output-digest on claude-haiku-5-5\nsubagent Haiku calls by model:\n  11 \"model\":\"claude-haiku-5-5\"\npinned=11 other=0"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-haiku-subagent-3trials.json",
+    "variant": "haiku-subagent",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1340.466757625,
+    "costMainUsd": 1.5325496099999998,
+    "turns": 1,
+    "subagents": 4,
+    "subagentNames": {
+      "Explore": 2,
+      "output-digest": 1,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 36,
+      "input": 72,
+      "cacheCreation": 78422,
+      "cacheRead": 2621349,
+      "output": 32821
+    },
+    "sub": {
+      "requests": 29,
+      "input": 58,
+      "cacheCreation": 157888,
+      "cacheRead": 546294,
+      "output": 23638
+    },
+    "promptAll": 3404083,
+    "outputAll": 56459,
+    "cacheReadAll": 3167643,
+    "cacheCreationAll": 236310,
+    "requestsAll": 65,
+    "unanswered": 0,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 58,
+        "input": 116,
+        "cacheCreation": 217768,
+        "cacheRead": 3123126,
+        "output": 52519
+      },
+      "claude-haiku-5-5": {
+        "requests": 7,
+        "input": 14,
+        "cacheCreation": 18542,
+        "cacheRead": 44517,
+        "output": 3940
+      }
+    },
+    "evidence": "variant=haiku-subagent\ntool=output-digest on claude-haiku-5-5\nsubagent Haiku calls by model:\n  69 \"model\":\"claude-haiku-5-5\"\npinned=69 other=0"
+  },
+  {
+    "file": "ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-haiku-subagent-3trials.json",
+    "variant": "haiku-subagent",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1411.570631375,
+    "costMainUsd": 1.346755155000001,
+    "turns": 1,
+    "subagents": 8,
+    "subagentNames": {
+      "Explore": 2,
+      "output-digest": 5,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 22,
+      "input": 44,
+      "cacheCreation": 68421,
+      "cacheRead": 1517656,
+      "output": 25184
+    },
+    "sub": {
+      "requests": 48,
+      "input": 96,
+      "cacheCreation": 187004,
+      "cacheRead": 990495,
+      "output": 34920
+    },
+    "promptAll": 2763716,
+    "outputAll": 60104,
+    "cacheReadAll": 2508151,
+    "cacheCreationAll": 255425,
+    "requestsAll": 70,
+    "unanswered": 0,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 50,
+        "input": 100,
+        "cacheCreation": 208047,
+        "cacheRead": 2399993,
+        "output": 46683
+      },
+      "claude-haiku-5-5": {
+        "requests": 20,
+        "input": 40,
+        "cacheCreation": 47378,
+        "cacheRead": 108158,
+        "output": 13421
+      }
+    },
+    "evidence": "variant=haiku-subagent\ntool=output-digest on claude-haiku-5-5\nsubagent Haiku calls by model:\n  49 \"model\":\"claude-haiku-5-5\"\npinned=49 other=0"
+  }
+]

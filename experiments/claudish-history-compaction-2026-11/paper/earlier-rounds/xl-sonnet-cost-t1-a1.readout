@@ -1,0 +1,24 @@
+== xl-sonnet-cost-t1.json history-cost long-session-xl status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:1
+cost madbench=$5.1068 recomputed=$5.1293 (requests $5.1068 + haiku $0.0226) requests=151 without_usage=2
+cc_compactions=1 [2026-11-18T01:52:41.819Z pre=173230 post=21509]
+swaps=5 decisions=7 (swap 5, hold 2) haiku_calls=7 120198 in / 21065 out
+summaries=7 used=5 never_ready=1 ready_after_the_request_that_needed_them=n/a (cost: no fixed swap point)
+claude_code=2.1.326 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+  swap 1 2026-11-18T01:51:52.314Z history swap in session c952e3d6-210e-4e3c-8ee7-4c7962bf35de: messages 0..59 replaced by a summary of 6117 characters
+    decision: cost 2026-11-18T01:51:52.311Z L=46154 S=2463 R=74502 nStar=26.1 projected=1 reason=the
+    n=6 (until next_swap) haiku=$0.0052 write_ttl=1h predicted_logged=$-0.1501 Rm=67309 Cm=60740 predicted_measured=$-0.2017 n_vs_nStar=6/26.1
+  swap 2 2026-11-18T01:52:07.241Z history swap in session c952e3d6-210e-4e3c-8ee7-4c7962bf35de mid-turn, after a complete tool round: messages 0..70 replaced by a summary of 7432 characters
+    decision: cost 2026-11-18T01:52:07.238Z L=77574 S=3136 R=126590 nStar=25.1 projected=1 reason=the
+    n=0 (until cc_compaction) haiku=$0.0024 write_ttl=5m predicted_logged=$-0.1961 Rm=58261 Cm=59208 predicted_measured=$-0.1445 n_vs_nStar=0/25.1
+  swap 3 2026-11-18T01:56:04.952Z history swap in session c952e3d6-210e-4e3c-8ee7-4c7962bf35de mid-turn, after a complete tool round: messages 0..18 replaced by a summary of 8582 characters
+    decision: cost 2026-11-18T01:56:04.951Z L=1594 S=3332 R=78392 nStar=2.8 projected=17 reason=projected
+    n=43 (until next_swap) haiku=$0.0062 write_ttl=1h predicted_logged=$0.3117 Rm=81826 Cm=5376 predicted_measured=$0.3247 n_vs_nStar=43/2.8
+  swap 4 2026-11-18T02:04:44.727Z history swap in session c952e3d6-210e-4e3c-8ee7-4c7962bf35de mid-turn, after a complete tool round: messages 0..64 replaced by a summary of 8998 characters
+    decision: cost 2026-11-18T02:04:44.725Z L=64582 S=3787 R=141609 nStar=19.1 projected=1 reason=the
+    n=3 (until next_swap) haiku=$0.0044 write_ttl=1h predicted_logged=$-0.2285 Rm=55322 Cm=76605 predicted_measured=$-0.2865 n_vs_nStar=3/19.1
+  swap 5 2026-11-18T02:05:02.335Z history swap in session c952e3d6-210e-4e3c-8ee7-4c7962bf35de mid-turn, after a complete tool round: messages 0..75 replaced by a summary of 8382 characters
+    decision: cost 2026-11-18T02:05:02.333Z L=13134 S=3586 R=201603 nStar=3.4 projected=50 reason=projected
+    n=25 (until end) haiku=$0.0026 write_ttl=1h predicted_logged=$0.4362 Rm=65870 Cm=15495 predicted_measured=$0.1016 n_vs_nStar=25/3.4
+== variants
+history-cost: n=1 pass=1/1 madbench=$5.1068 [$5.1068 .. $5.1068] recomputed=$5.1293 [$5.1293 .. $5.1293]

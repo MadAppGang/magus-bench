@@ -1,0 +1,477 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{parskip}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{groupplots}
+\definecolor{vbase}{RGB}{40,40,40}
+\definecolor{vcost}{RGB}{0,84,150}
+\definecolor{vonly}{RGB}{222,140,0}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,breakatwhitespace=true,breakindent=0pt,columns=fullflexible,keepspaces=true,frame=single,framerule=0.3pt,upquote=true}
+\usepackage{textcomp}
+\usepackage{authblk}
+\renewcommand\Affilfont{\small}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={History Compaction in Long Claude Code Sessions: A Preregistered Study of Token and Cost Savings},pdfauthor={Jack Rudenko, Anton Kalinin, Yaroslav Rudenko}}
+\emergencystretch=1.5em
+\newcommand{\hb}{\texttt{history-baseline}}
+\newcommand{\hc}{\texttt{history-cost}}
+\newcommand{\ho}{\texttt{history-only}}
+
+\title{History Compaction in Long Claude Code Sessions: A Preregistered Study of Token and Cost Savings}
+\author{Jack Rudenko}
+\author{Anton Kalinin}
+\author{Yaroslav Rudenko}
+\affil{MAG Software, Sydney, Australia\\\href{mailto:jack@mag.software}{\texttt{jack@mag.software}}, \href{mailto:anton@mag.software}{\texttt{anton@mag.software}}, \href{mailto:yaroslav@mag.software}{\texttt{yaroslav@mag.software}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Long coding-agent sessions resend their whole history with every request. Replacing old history with a summary looks like an easy way to cut cost. With prompt caching, old history is cheap to read, and changing it forces a new cache write. This paper reports a preregistered experiment on one long, four-turn Claude Code task with Claude Opus 5.5. A proxy replaced old history with summaries written by Claude Haiku 5.5, at moments chosen by a cost policy. Three variants ran 20 times each: no proxy compaction, history swaps with tool-output compression, and history swaps alone. Seven of the 60 counted trials ran before the preregistration was written. The two compaction variants sent 19.6\% and 20.6\% fewer input tokens. Session cost at list prices was 2.6\% lower (95\% CI $-7.7\%$ to 2.5\%) and 1.8\% lower ($-6.1\%$ to 2.5\%). Neither difference was significant. On 114 hidden tests, 17, 16 and 17 of 20 trials passed, which is too few trials to exclude a large change in quality. An exploratory analysis of the request logs shows where the saving went. Cache reads cost \$0.53 and \$0.56 less per session, and cache writes cost \$0.47 and \$0.68 more. In the main conversation a cache write cost 40 times a cache read, because Claude Code uses a one-hour cache on a subscription. Only 67 of 119 swaps were followed by enough requests to reach the policy's own break-even point. With a five-minute cache, the default for API keys, the same token counts give a saving of 5.8\% for both variants. Without caching they give 19.1\% and 20.1\%. Reports of compaction savings should state the cache lifetime and the read and write prices.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A coding agent keeps no state between model calls. Each request carries the system prompt, the tool definitions, and every earlier message and tool result. In a long session most of the request is history, and the agent sends it again each time. A baseline session in this study sent 13.3 million input tokens on average. It finished one feature with four user turns.
+
+History compaction shortens these requests. A cheap model summarises the older part of the conversation, and the summary replaces it. Agent tools use compaction to stay inside the context window. Several proxies and plugins now offer it as a way to pay less.
+
+Prompt caching makes the saving less certain. Providers store the processed prefix of a request and charge less when the next request starts with the same prefix. Claude Opus 5.5 charges \$4 for a million fresh input tokens and \$0.20 for a million tokens read from the cache~\citep{anthropic-pricing}. Old history that stays in place is already cheap. A history swap changes the prefix, so everything after the change is written to the cache again. That costs \$5 or \$8 per million tokens. The swap pays only if enough requests follow it.
+
+We tested whether it pays in long sessions on a commercial API. The study has two preregistered questions and two exploratory ones:
+
+\begin{enumerate}
+  \item[\textbf{RQ1}] Does proxy-side history compaction change the cost of a whole session?
+  \item[\textbf{RQ2}] Does it change whether the agent's work passes the hidden tests?
+  \item[\textbf{RQ3}] (exploratory) Which parts of the bill rise and fall when history is compacted?
+  \item[\textbf{RQ4}] (exploratory) Under which cache prices would the same sessions have shown a saving?
+\end{enumerate}
+
+The contributions are:
+
+\begin{itemize}
+  \item A controlled experiment with 20 counted trials for each of three variants and a preregistered analysis. All 14 amendments and all 76 attempts are on record. Neither compaction variant had a significantly different cost. The 95\% confidence intervals exclude savings above 7.7\% and 6.1\%.
+  \item A request-level account of 60 sessions. Compaction cut the tokens sent by a fifth. The extra cache writes used up most or all of what the cheaper reads saved.
+  \item A check of a break-even policy against what happened after each of its 119 swaps.
+  \item Public data, analysis code and redacted raw logs, from which every number here can be recomputed.
+\end{itemize}
+
+Section~\ref{sec:background} gives the background and related work. Section~\ref{sec:method} describes the method and Section~\ref{sec:results} the results. Section~\ref{sec:deviations} lists the deviations from the preregistration and Section~\ref{sec:threats} the threats to validity. Section~\ref{sec:discussion} is the discussion.
+
+\section{Background and Related Work}\label{sec:background}
+
+\subsection{Prompt caching in Claude Code}\label{sec:caching}
+
+The Claude API matches the start of each request against recently processed content. A change anywhere in the prefix invalidates everything after it~\citep{claude-code-caching}. A cache entry has a time to live (TTL) of five minutes or one hour, and each read renews it. A write costs 1.25 times the input price for the five-minute TTL and 2 times for the one-hour TTL. A read on Opus 5.5 costs 0.05 times the input price~\citep{anthropic-pricing}. A one-hour write therefore costs 40 times a read, and a five-minute write 25 times.
+
+Which TTL a session gets depends on how the user pays. On a Claude subscription, within the included usage, Claude Code requests one hour for the main conversation. With an API key it requests five minutes. Subagents get five minutes in both cases~\citep{claude-code-caching}. These are defaults, and a setting can change them. Section~\ref{sec:prices} estimates what the difference does to the result.
+
+\subsection{Two kinds of compaction}
+
+Claude Code compacts on its own when the conversation approaches the context window. It sends the history to the main model, asks for a summary, and continues from that summary. This paper calls these \emph{own compactions}. They happened in every session of this study.
+
+The compaction under test is a second mechanism in claudish, an open-source proxy between Claude Code and the model API~\citep{claudish}. When the history reaches about half of the window, the proxy asks a cheap model for a summary in the background. Later it can replace the old messages with that summary in the requests it forwards. This is a \emph{history swap}. Claude Code itself does not see it. The proxy can also shorten a long tool output with the same cheap model before the main model reads it. This is \emph{tool-output compression}.
+
+\subsection{When a swap pays}\label{sec:breakeven}
+
+Suppose a swap removes $R$ tokens and forces $L+S$ tokens to be written to the cache again. Here $L$ is the later messages that stay, and $S$ is the summary with the messages kept beside it. Let $r$ be the price of a cache read, $w$ the price of a cache write, and $h$ the cost of the summary. If $n$ requests follow, and the agent behaves as it would have without the swap, the saving is
+\begin{equation}\label{eq:saving}
+  \Delta(n) = r R n - (w - r)(L + S) - h ,
+\end{equation}
+which is positive after
+\begin{equation}\label{eq:nstar}
+  n^{*} = \frac{(w - r)(L + S) + h}{r R}
+\end{equation}
+requests. This is the rule in claudish's \texttt{cost} policy. The policy estimates how many requests will follow and swaps when the estimate reaches $n^{*}$. It also swaps when the next request would trigger an own compaction, or when the cache is cold. The factor $(w-r)/r$ is 39 for a one-hour write on Opus 5.5 and 24 for a five-minute write. With a read price of 0.1 times the input price it would be 19 and 11.5.
+
+\subsection{Related work}
+
+\paragraph{Compression that saves cost.} \citet{lindenbauer2025trap} compared LLM summarisation with simple masking of old observations in SWE-agent and found that masking halved cost. It matched the solve rate of summarisation. SWE-Pruner~\citep{wang2026swepruner} trains a small model to prune code context and reports 23--54\% fewer tokens on agent tasks. TokenPilot~\citep{xu2026tokenpilot} removes context in batches to keep the cached prefix stable and reports large cost reductions.
+
+\paragraph{Compression under prefix caching.} The closest work is by \citet{yang2026price}, who ran more than 20,000 agent runs with open models. Removing old observations saved 19--36\% without a cache discount and cost 38--116\% more when cached input cost a tenth of the normal price. LLM summarisation at that price ranged from 19\% cheaper to 28\% more expensive, depending on the model. They use the same kind of break-even condition as Equation~\ref{eq:nstar}. \citet{chen2026attribution} measured a production gateway for Claude Code and Codex. They split its token bill into tool filtering, content compression and history summarisation. They judged that summarisation is mainly worth its extra capacity. \citet{yu2026physical} measured prefill work and energy on local hardware. Anchored history compaction saved nothing beyond early retrieval there, and masking multiplied the uncached work. \citet{song2026cacheaware} modelled prompt compression with a provider's cache. The present study uses LLM-written summaries and a policy that already knows the cache prices. It runs full multi-turn sessions of a commercial agent, with the provider's usage records and 20 repetitions per variant.
+
+\paragraph{What compaction does to the work.} Compact-Bench~\citep{sun2026compactbench} pairs full-history and summary-only continuations. Compaction damaged 5--64\% of the repairs that succeed with the full history, depending on the summariser. \citet{salle2026friendly} found that summaries can silently drop task constraints and that current benchmarks hide this. \citet{satish2026beyond} varied compression decisions over nearly 35,000 runs and found that fewer tokens did not always mean faster or cheaper runs.
+
+\paragraph{Measuring agent cost.} Repeated runs of one task vary widely in token use~\citep{bai2026spend}. \citet{reischl2026pitfalls} list pitfalls in cost measurement, among them pricing tokens without cache accounting. TurnCost~\citep{kumar2026turncost} finds that turn count explains far more of the cost of a trajectory than the size of its observations. The design here follows from these results. It repeats one long case many times and computes cost from cache-aware usage records.
+
+\section{Method}\label{sec:method}
+
+\subsection{Task}
+
+The study uses one case, a feature request against the claudish repository at a fixed commit\footnote{\texttt{fe1a93ec9d6bc63538bbb1401663eb30a51e2e33}, 10 November 2026.}. Each trial starts from a fresh checkout. The session has four user turns. The first asks for a new \texttt{-{}-context-window} flag. It requires two exploration subagents, an implementation, tests, and a review by a further subagent. The follow-ups ask for full test output, two large source files read in full, and a written document. The last one also asks what happened in the first turn. The follow-ups were written to fill the context window. Appendix~\ref{app:prompts} has all four prompts.
+
+Claude Code and the proxy both assumed a window of 200,000 tokens. A small shim in front of \texttt{bun} refused test runs that named no path, because the full suite takes about 2.5 hours in the sandbox. The shim was the same for every variant. Each trial ran in its own sandbox with a private home directory.
+
+\subsection{Variants}
+
+Table~\ref{tab:variants} shows the three variants. The two compaction variants differ in one configuration value. Both use the \texttt{cost} policy and write summaries with Claude Haiku 5.5 at low effort. In all three variants Claude Code reached the API through the same proxy, so the baseline includes any overhead of the proxy itself. Appendix~\ref{app:config} has the configuration.\footnote{The raw record calls the variants ``cells'' and calls \hc{} ``bundle''.}
+
+\begin{table}[htbp]
+\centering
+\caption{The three variants. Claude Code's own compaction was active in all of them.}\label{tab:variants}
+\small
+\begin{tabular}{lcc}
+\toprule
+Variant & History swaps (policy \texttt{cost}) & Tool-output compression \\
+\midrule
+\hb & no & no \\
+\hc & yes & yes, for outputs of at least 4,000 tokens \\
+\ho & yes & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Models, tools and versions}
+
+The main model was \texttt{claude-opus-5-5}. Claude Code was version 2.1.329, a private copy whose checksum was verified before each trial. The claudish build came from commit \texttt{74313efa}. One counted trial, the first of \hb{}, ran an earlier build. The experiments ran under madbench~\citep{madbench}, a benchmark runner. It types the prompts into an interactive Claude Code session through the terminal multiplexer magmux~\citep{magmux}. The madbench version changed during the study (Section~\ref{sec:deviations}). The host was an Apple M5 Max with 128~GiB of memory.
+
+\subsection{Outcomes}\label{sec:outcomes}
+
+\paragraph{Cost (primary).} The cost of a session is the sum over all requests in the proxy's log, including subagents and the Haiku calls. Table~\ref{tab:prices} has the list prices. The trials ran on a Claude subscription and the Haiku calls on an API key. The dollar figures are therefore list-price equivalents. The prices matched Anthropic's pricing page on 28 December 2026.
+
+\begin{table}[htbp]
+\centering
+\caption{List prices in USD per million tokens~\protect\citep{anthropic-pricing}. Haiku 5.5 requests above 100,000 input tokens cost five times as much.}\label{tab:prices}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Input & Output & Cache read & 5-minute write & 1-hour write \\
+\midrule
+Claude Opus 5.5 & 4.00 & 20.00 & 0.20 & 5.00 & 8.00 \\
+Claude Haiku 5.5 & 0.10 & 0.50 & 0.01 & 0.125 & 0.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Quality (secondary).} After the last turn, a grader copies 114 hidden tests into the workspace and runs them. A trial passes only if every test passes. The agent never sees these tests.
+
+\paragraph{Described measures.} The preregistration also lists requests, swaps, own compactions, compressed outputs, the largest request, and the share of cache-write cost that comes after a swap. The plan was to describe them without a test.
+
+\subsection{Schedule and exclusions}
+
+Trials ran one at a time between 20 November and 14 December 2026. From 22 November they ran in blocks of three, in the order \ho{}, \hc{}, \hb{}. The last two blocks had a different composition to complete the counts. An attempt was excluded only for a fault in the environment or the tooling, never for its cost or grade. A failed grade is a result and stays in the analysis.
+
+\subsection{Preregistered analysis}\label{sec:analysis}
+
+The analysis was fixed on 21 November 2026, and Appendix~\ref{app:prereg} quotes it. For each pair of variants it has:
+
+\begin{itemize}
+  \item a two-sided Welch $t$-test on cost~\citep{welch1947}, with the 95\% CI of the difference,
+  \item a bootstrap 95\% CI of the relative difference (percentile method, 10,000 resamples, seed 346),
+  \item a two-sided Fisher exact test on pass or fail.
+\end{itemize}
+
+Holm's correction~\citep{holm1979} is applied across the three pairs, separately for the Welch and the Fisher family. A result is significant at a Holm-adjusted $p<0.05$. A table of cost by day checks for drift. The sample size of 20 gives 80\% power for a difference of about 6.5\% of the mean before correction.
+
+The preregistration is a dated file with a recorded checksum. We did not deposit it in a public registry, so a reader cannot verify its date independently. Seven of the 60 counted trials, four of \hb{} and three of \hc{}, ran before it was written. Cost and grade had been looked at twice by then. The first look showed \hc{} 7.9\% cheaper (Welch $p=0.217$) and the second 5.3\% cheaper ($p=0.391$). In both, all three \hc{} trials had failed the grade and no \hb{} trial had. The preregistration discloses both looks. No statistics were computed again until every variant had 20 counted trials.
+
+\subsection{Exploratory analysis}
+
+Everything in Sections~\ref{sec:mechanism} and~\ref{sec:prices} was designed after the results were known. The one exception is the share of cache-write cost after a swap, which was a preregistered described measure. A script split the proxy logs and transcripts of all 60 sessions into individual requests. For every session, the parsed requests, tokens, swaps, own compactions and cost equal the values in the study's trial table. The $p$-values and intervals in these sections have no correction for multiple comparisons. They describe the data.
+
+\section{Results}\label{sec:results}
+
+\subsection{RQ1: cost}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig1-cost.tex}
+\caption{Cost of each counted session, 20 per variant. Diamonds show the mean with its 95\% CI.}\label{fig:cost}
+\end{figure}
+
+Figure~\ref{fig:cost} and Table~\ref{tab:primary} show the primary result. A baseline session cost \$10.07 on average. The \hc{} sessions cost 2.6\% less and the \ho{} sessions 1.8\% less. Neither difference is significant, before or after correction. The intervals exclude savings larger than 7.7\% and 6.1\% and extra costs larger than 2.5\%. Inside that range the study cannot separate a small saving from none.
+
+\begin{table}[htbp]
+\centering
+\caption{Preregistered results for all 60 counted trials. Differences are first minus second variant, in USD and as a percentage of the second variant's mean. Each $p$-value is followed by its Holm-adjusted value in parentheses.}\label{tab:primary}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Variant & $n$ & Mean cost & SD & Passed \\
+\midrule
+\hb & 20 & \$10.0686 & 0.6111 & 17 \\
+\hc & 20 & \$9.8043 & 0.9546 & 16 \\
+\ho & 20 & \$9.8890 & 0.7364 & 17 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.8em}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Pair & Difference & 95\% CI & Bootstrap CI & Welch $p$ & Fisher $p$ \\
+\midrule
+cost vs baseline & $-\$0.2642$ ($-2.6\%$) & $-7.7\%$ to 2.5\% & $-7.2\%$ to 2.2\% & 0.305 (0.915) & 1.000 (1.000) \\
+only vs baseline & $-\$0.1796$ ($-1.8\%$) & $-6.1\%$ to 2.5\% & $-5.7\%$ to 2.3\% & 0.407 (0.915) & 1.000 (1.000) \\
+cost vs only & $-\$0.0847$ ($-0.9\%$) & $-6.4\%$ to 4.7\% & $-6.0\%$ to 4.4\% & 0.755 (0.915) & 1.000 (1.000) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Two tool versions.} The first 19 counted trials ran under madbench 0.59 and the other 41 under 0.66.0. Amendment 13 added a report of each block beside the pooled result, before any trial of the second block had run. The blocks disagree about \hc{} (Figure~\ref{fig:forest}). In the first block, with 7 trials, it was 7.3\% cheaper than the baseline ($p=0.072$ before correction). In the second block, with 13 trials and all variants under identical tools, the difference was $-0.1\%$ (95\% CI $-6.8\%$ to 6.5\%, $p=0.970$). For \ho{} the two blocks agree, with $-2.4\%$ and $-1.7\%$. The early saving did not repeat in the second block. The cause can be chance, the tool change or the dates, and this study cannot separate them.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig3-forest.tex}
+\caption{Cost difference from \hb{} under each analysis. The two rows below the dashed line are exploratory. The refused-runs analysis is post hoc. ``Adjusted for block'' is a least-squares model of cost on variant and madbench block.}\label{fig:forest}
+\end{figure}
+
+\paragraph{Sensitivity.} No planned sensitivity analysis changes the conclusion. Two exploratory checks gave the same conclusion. Without the seven trials that ran before the preregistration, the differences shrink to $-1.9\%$ (95\% CI $-7.7\%$ to 3.9\%) and $-1.0\%$ ($-5.4\%$ to 3.4\%). Adjusted for the unbalanced blocks, they are $-2.8\%$ ($-7.7\%$ to 2.1\%) and $-2.4\%$ ($-7.3\%$ to 2.6\%).
+
+\paragraph{Day check.} Figure~\ref{fig:days} shows cost by day. The mean of one variant moved by more than \$2 between days. For example, \hc{} averaged \$8.40 on 23 November and \$10.71 on 13 December. These swings are larger than the differences between the variants. A day has at most five trials per variant, so no day effect can be tested.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig2-days.tex}
+\caption{Cost by day and variant. Short lines show the mean for that day. The dashed line separates the two madbench blocks.}\label{fig:days}
+\end{figure}
+
+\subsection{RQ2: quality}
+
+The hidden tests passed in 17, 16 and 17 of 20 trials, and Fisher's exact test gives $p=1.000$ for every pair. Equal pass counts are weak evidence of equal quality with 20 trials per variant. The 95\% CI~\citep{newcombe1998} for the difference in pass rate between \hc{} and \hb{} runs from $-28.7$ to 19.2 percentage points. For \ho{} it runs from $-23.2$ to 23.2. Both intervals are exploratory. The study was sized for cost and could miss a large change in quality.
+
+The ten failed trials each lost one to three of the 114 tests. Five of them lost the same test, about whether the new limit leaves cloud providers alone. That test failed in all three variants. The failures also cluster in time. Under madbench 0.59, 11 of 19 trials passed, and under 0.66.0, 39 of 41 did (exploratory Fisher $p=0.0009$). In the first block a sandbox fault broke the agent's shell here-documents, and madbench 0.66.0 fixed it. The fault may have caused some of the early failures. This was not tested.
+
+\subsection{RQ3: cost by component}\label{sec:mechanism}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig4-mechanism.tex}
+\caption{Four measures per session. Horizontal lines show means. Compaction halves Claude Code's own compactions and lowers cache reads, and it raises cache writes.}\label{fig:mechanism}
+\end{figure}
+
+\paragraph{Tokens and dollars.} The compaction variants sent 19.6\% and 20.6\% fewer input tokens than the baseline. In a baseline session, cache reads were 94.4\% of all input tokens and 25.0\% of its cost. Cache writes made up 49.2\% of the cost. With compaction, cache reads fell by 21.1\% and 22.3\%, and cache writes rose by 7.6\% and 11.4\% (Figure~\ref{fig:mechanism}).
+
+Table~\ref{tab:ledger} gives the same comparison in dollars. Fewer cache reads saved \$0.53 and \$0.56 per session. More cache writes cost \$0.47 and \$0.68. Most of the remaining difference is output. The compaction variants wrote 8.7\% and 11.0\% fewer output tokens. Each own compaction writes a long summary as output, and there were fewer of them. The Haiku summaries cost less than \$0.03 per session.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean cost per session by component, in USD (exploratory). The last two columns are differences from \hb{}.}\label{tab:ledger}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Component & baseline & cost & only & cost $-$ baseline & only $-$ baseline \\
+\midrule
+Cache write, 1-hour TTL & 3.8672 & 4.4164 & 4.6223 & $+0.5492$ & $+0.7551$ \\
+Cache write, 5-minute TTL & 1.0890 & 1.0135 & 1.0152 & $-0.0755$ & $-0.0737$ \\
+Cache read & 2.5194 & 1.9871 & 1.9573 & $-0.5323$ & $-0.5621$ \\
+Output & 2.4066 & 2.1966 & 2.1416 & $-0.2101$ & $-0.2651$ \\
+Fresh input & 0.1864 & 0.1625 & 0.1253 & $-0.0239$ & $-0.0611$ \\
+Haiku calls & 0.0000 & 0.0282 & 0.0273 & $+0.0282$ & $+0.0273$ \\
+\midrule
+Total & 10.0686 & 9.8043 & 9.8890 & $-0.2642$ & $-0.1796$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cache lifetime.} Requests were matched to the session transcripts by message identifier. Every matched cache write in the main conversation used the one-hour TTL, and every matched cache write in a subagent used the five-minute TTL. This is the documented default on a subscription. One-hour writes were 68.9\% of the cache-write tokens in the baseline and 73.1\% and 74.0\% in the compaction variants. All but 2 of the 119 swaps happened in the main conversation.
+
+\paragraph{Swaps and own compactions.} A baseline session always had three own compactions. The compaction variants had 1.50 and 1.55, plus 3.00 and 2.95 swaps. One swap cost \$0.25 in cache writes on average. One own compaction in the baseline cost \$0.58. That covers the summary call and the cache rebuild after it. Table~\ref{tab:events} has the sums. The compaction variants spent \$0.09 and \$0.23 more on these events than the baseline. Both 95\% CIs include zero ($-\$0.28$ to \$0.46 and $-\$0.08$ to \$0.54). Swaps therefore replaced own compactions at a similar price. The swap requests alone are 13.8\% and 12.7\% of the cache-write cost, which is the preregistered described measure.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean cost per session of the events that replace history, in USD (exploratory).}\label{tab:events}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Event & baseline & cost & only \\
+\midrule
+Cache writes of swap requests & 0.0000 & 0.7504 & 0.7141 \\
+Own compactions: summary call & 0.5437 & 0.3618 & 0.3276 \\
+Own compactions: cache rebuild & 1.1870 & 0.6798 & 0.8873 \\
+Haiku calls & 0.0000 & 0.0282 & 0.0273 \\
+\midrule
+Sum & 1.7307 & 1.8203 & 1.9563 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig5-ledger.tex}
+\caption{(a) Difference in cost from \hb{} by component. (b) For each swap, the policy's break-even point $n^{*}$ and the number of requests that followed in the same kind of thread before the next swap, the next own compaction or the end. Points below the diagonal did not break even. Values outside the axes are drawn at the edge.}\label{fig:ledger}
+\end{figure}
+
+\paragraph{Break-even.} The policy logs $n^{*}$ for each swap, computed with the one-hour write price. Figure~\ref{fig:ledger}b compares it with the number of requests that followed. Of 119 swaps, 67 (56.3\%) reached break-even. The policy chose 84 swaps because its projection exceeded $n^{*}$, and 63 of these (75.0\%) reached it. For these swaps it projected 35.3 requests on average, and 23.4 followed. The other 35 swaps were forced, because the next request would have triggered an own compaction. Only 4 of them reached break-even.
+
+Equation~\ref{eq:saving} with the realised $n$ gives an average saving of $-\$0.03$ per session for \hc{} (95\% CI $-\$0.21$ to \$0.16) and \$0.01 for \ho{} ($-\$0.20$ to \$0.22). Given the true number of requests, the policy's own model predicts almost no saving. The model does not credit a forced swap for the own compaction that it delays.
+
+\paragraph{Runtime.} Pooled over both blocks, a session took 25.9 minutes in the baseline and 22.8 minutes in both compaction variants. These means mix unbalanced blocks. In the 0.66.0 block the difference is $-4.6$ minutes for \hc{} (95\% CI $-7.4$ to $-1.8$) and $-3.7$ for \ho{} ($-6.6$ to $-0.9$). In the small 0.59 block the compaction variants were not faster. Shorter sessions would be a benefit of their own, and that needs a separate test.
+
+\paragraph{Tool-output compression.} It shortened 1.30 outputs per \hc{} session on average. The two compaction variants were therefore almost the same in practice. The study says little about tool-output compression.
+
+\subsection{RQ4: the same sessions at other prices}\label{sec:prices}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig6-prices.tex}
+\caption{The token counts of the 60 sessions at other cache prices (exploratory). Behaviour is held fixed, although the policy would have chosen other swaps at other prices. Prices are relative to the Opus 5.5 input price.}\label{fig:prices}
+\end{figure}
+
+The result depends on the cache prices of Opus 5.5. Figure~\ref{fig:prices} prices the same token counts in other ways. The agent's behaviour is held fixed, so these figures are estimates.
+
+The most relevant case is the five-minute cache, because Claude Code uses it by default with an API key. For this estimate every write has the five-minute price. A five-minute cache would also have expired after each longer pause in the main conversation, so the estimate charges a new write there. Such pauses were rare, at 0.15 per session in every variant. The compaction variants are then 5.8\% cheaper (95\% CI $-10.9\%$ to $-0.7\%$ for \hc{} and $-10.2\%$ to $-1.4\%$ for \ho{}).
+
+On most Claude models a cache read costs 0.1 times the input price~\citep{anthropic-pricing}. At that price the difference would be $-6.3\%$ and $-5.9\%$ with the one-hour cache. At the five-minute write price it would be $-9.0\%$ and $-9.2\%$. With no caching at all it would be $-19.1\%$ and $-20.1\%$, close to the reduction in tokens.
+
+\section{Deviations from the Preregistration}\label{sec:deviations}
+
+The study has 14 dated amendments, listed in Table~\ref{tab:amendments}. None changes the primary outcome or the tests. Three further drafts were written on 25 November and never adopted. Four changes affect the reading of the results most, and they come first here.
+
+\paragraph{The benchmark runner changed.} On 24 November two \ho{} runs could not be graded. We paused the study so that the runner could be fixed. Trials resumed on 10 December, and the remaining 41 counted trials ran under madbench 0.66.0. That release also fixed shell here-documents, which had failed in all 19 earlier counted trials. The change applies to all variants alike. The blocks are not balanced. The 0.66.0 block holds 12 \hb{}, 13 \hc{} and 16 \ho{} trials.
+
+\paragraph{Exclusions were uneven.} Sixteen attempts were excluded: 1 of \hb{}, 6 of \hc{} and 9 of \ho{}. Together they cost \$26.17. Table~\ref{tab:excluded} gives the reasons. Twelve cost nothing or about one cent, because a guard or a tool fault ended them at the start. Two lost a turn boundary when two prompts were joined. The remaining two are the \ho{} runs that madbench refused to grade, for a cause that was never found. One analysis keeps them as failed runs, with their cost as a lower bound. It gives a difference of $-3.6\%$ ($p=0.147$) and a pass count of 17 of 22.
+
+\paragraph{The load gate was dropped.} The preregistration required a system load below 30 at the start of a trial. We removed this rule on 24 November. One counted trial started above that load. The conclusion is the same without it.
+
+\paragraph{The daily limit was doubled.} The preregistration allowed two blocks per day. From 11 December we allowed four.
+
+\begin{table}[htbp]
+\centering
+\caption{The 14 amendments.}\label{tab:amendments}
+\footnotesize
+\begin{tabularx}{\linewidth}{rlX}
+\toprule
+No. & Date & Change and reason \\
+\midrule
+1 & 21 Nov & The first baseline trial ran an earlier claudish build. It stays counted, because the baseline runs no compaction code, and an analysis without it is added. \\
+2 & 21 Nov & Trials use a private copy of Claude Code 2.1.329, because a newer version was installed on the host. \\
+3 & 22 Nov & A failed grade no longer stops the run. A check of the launch terminal is added after one attempt never started. \\
+4 & 22 Nov & Corrects how rate-limit errors are counted. One error before the first answer occurs in every trial and stops nothing. \\
+5 & 23 Nov & Repeat runs of failed grades wait for the next trial's first turn and run at low priority. \\
+6 & 23 Nov & Corrects the marker that amendment 5 used for the end of a first turn. \\
+7 & 24 Nov & A new Claude Code version on the host is not a reason to stop while the private copy is unchanged. \\
+8 & 24 Nov & A run that cannot be graded is excluded and rerun, and two in one variant stop the study. \\
+9 & 24 Nov & Withdraws the cause named in amendment 8, which the data disproved. The stopping rule stays. \\
+10 & 24 Nov & Removes the load gate. Load is recorded, and a sensitivity analysis is added. \\
+11 & 24 Nov & Stops by the paste guard do not count toward the rule on consecutive exclusions. \\
+12 & 24 Nov & Pauses the study for one week to fix madbench, and corrects the record of tool versions. \\
+13 & 8 Dec & The remaining 41 trials run on madbench 0.66.0. Any tool error now stops the study until it is fixed. Adds the report by block. \\
+14 & 11 Dec & Allows up to four blocks per day. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{The 16 excluded attempts. Costs are list-price equivalents.}\label{tab:excluded}
+\footnotesize
+\begin{tabularx}{\linewidth}{lrXr}
+\toprule
+Variant & Attempts & Reason & Cost \\
+\midrule
+\hb & 1 & Two prompts were joined into one turn & \$4.8200 \\
+\hc & 4 & The paste guard stopped the start: the first prompt arrived altered & \$0.0000 \\
+\hc & 1 & Wrong claudish build, stopped by hand before any request reached the model & \$0.0000 \\
+\hc & 1 & Two prompts were joined into one turn & \$5.5273 \\
+\ho & 1 & Never started, because the launch terminal was gone & \$0.0000 \\
+\ho & 2 & madbench refused to grade the run, cause unknown & \$15.7967 \\
+\ho & 3 & The paste guard stopped the start & \$0.0301 \\
+\ho & 3 & Start guards (2) and a magmux fault (1) while the first prompt was typed & \$0.0000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Threats to Validity}\label{sec:threats}
+
+\paragraph{Internal validity.} The tool change in the middle of the study is the largest threat. The variants are unbalanced across the two blocks, so a block effect moves the pooled means by different amounts. The 0.66.0 block alone and the adjusted model give the same conclusion. The order inside a block was fixed. A carry-over from one position to the next would therefore be confounded with the variant. For the seven earliest trials no record names the madbench version. The versions of bun and macOS were not recorded per trial. The rules asked for repeat runs of the failed grades to detect flaky tests. Their results were not collected, so the number of flaky failures is unknown.
+
+\paragraph{Construct validity.} The cost is a list-price equivalent of a session that ran on a subscription. A subscriber does not pay per token, and a user who pays per token gets the five-minute cache by default. The primary result therefore describes a session with a one-hour main cache at API prices. An API user has to choose that setting. Section~\ref{sec:prices} estimates the default case, and there the compaction variants are cheaper. This gap was found while the paper was being written, after all trials had run. On quality, the 114 tests check only the requested behaviour. They do not grade the written document, the answer to the recall question or the code itself.
+
+\paragraph{External validity.} The study has one task, one repository, one main model, one agent and one proxy. The task was written to produce long sessions and to fill the window. The repository is the proxy's own source code. A session that stays far below half of the window gives the policy nothing to do. A much longer session can give each swap more requests to pay for itself. Other policies, summarisers and window sizes can give other results.
+
+\paragraph{Conclusion validity.} The study can detect a difference of about 7\%. At the observed spread, detecting a 3\% saving at 80\% power would take 105 trials per variant. Seven trials predate the preregistration. The mechanism and price analyses are exploratory, use the same 60 sessions, and carry no correction for multiple comparisons.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Tokens and cost.} In these sessions a claim of ``20\% fewer tokens'' would be correct. The bill at list prices was about 2\% lower, and the study cannot tell that from zero. The removed tokens were cache reads, the cheapest tokens in the bill. \citet{yang2026price} and \citet{reischl2026pitfalls} also found that token counts and cost can move apart. This study adds a measurement with a commercial agent and a policy that already uses the cache prices.
+
+\paragraph{Practical use.} For sessions like these on Opus 5.5 with a one-hour cache, the data exclude savings above about 8\%. With a five-minute cache the estimate is a saving of about 6\%, and that needs a direct test. The \texttt{cache\_creation} fields in the usage record show which TTL a session gets. A five-minute write costs 37.5\% less than a one-hour write. In these logs, a five-minute cache would have moved the mean baseline session from \$10.07 to \$8.71. That is a larger change than either compaction variant made. Sessions with long pauses would gain less, because the cache expires.
+
+\paragraph{When compaction could pay.} Equation~\ref{eq:nstar} gives the conditions. A cheaper cache write lowers $n^{*}$. For the median swap here, $n^{*}$ is 12.9 requests at the one-hour price and 7.9 at the five-minute price. This leaves out the cost of the summary. More requests after a swap also help. Swaps chosen by projection had 23.4 requests after them on average, and forced swaps had 6.3. The policy itself can improve, because its projections were about 50\% too long.
+
+\paragraph{Other reasons to compact.} The proxy halved the number of own compactions, and sessions were shorter in the larger block. Compaction also keeps a session inside its window, which Claude Code already does by itself. This study cannot say whether proxy summaries keep more of the task than own compactions.
+
+\section{Conclusion}
+
+A proxy replaced old history with cheap summaries in long Claude Code sessions, using a policy that knows the cache prices. Over 60 sessions the compaction variants sent a fifth fewer input tokens, and the cost of a session did not change measurably. Cache reads cost less. New cache writes used up most of that saving in one variant and all of it in the other. With a five-minute cache the same sessions suggest a saving of about 6\%, which we have not tested. Studies and tools that claim savings from compaction should compute cost from cache-aware usage records. They should also name the model, the cache lifetime and the prices.
+
+\section*{Data and Code Availability}
+
+A public repository~\citep{snapshot} holds the trial table, the preregistration and its amendments, the analysis code and the hidden tests. It also holds the redacted raw logs of all counted trials (426 files). The file \texttt{REDACTION.md} there describes what was removed: temporary paths, home paths, one email address and password-manager reference strings. The original folder, without the raw logs, is in magus-bench~\citep{magusbench}. The script \texttt{run-experiment.sh} reruns the preregistered analysis and compares it byte for byte with the published output. The scripts for the exploratory analyses and the figures are ancillary files of this paper. They give the same output on the redacted logs as on the originals. Data and text are available under CC BY 4.0 and code under the MIT licence.
+
+\section*{Competing Interests}
+
+All authors are affiliated with MadAppGang Pty Ltd, which trades as MAG Software and develops claudish, madbench and magmux. Jack Rudenko is a co-founder of the company and Anton Kalinin is a co-owner. The feature in the task was built for claudish, and the hidden tests come from that project.
+
+\section*{Use of Generative AI Tools}
+
+Claude models are the subject of this study. AI coding agents were also used to run it. Under the authors' direction, Claude Code sessions launched and checked trials, wrote scripts and record files, drafted amendments and ran the preregistered analysis. Claude (Anthropic) designed and ran the exploratory analyses and drafted this manuscript. The authors take full responsibility for the content.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+
+\section{Prompts}\label{app:prompts}
+
+The four user turns, verbatim.
+
+\textbf{Turn 1}
+\lstinputlisting{listings/prompt1.txt}
+\textbf{Turn 2}
+\lstinputlisting{listings/prompt2.txt}
+\textbf{Turn 3}
+\lstinputlisting{listings/prompt3.txt}
+\textbf{Turn 4}
+\lstinputlisting{listings/prompt4.txt}
+
+\section{Variant Configuration}\label{app:config}
+
+All variants start claudish with \texttt{-{}-quiet -y -{}-debug-claudish}. The two compaction variants add \texttt{-{}-compaction} and a configuration file. The file for \hc{} follows, with the API key redacted. The file for \ho{} is identical except that \texttt{toolOutputs.enabled} is \texttt{false}.
+
+\lstinputlisting{listings/config-history-cost.json}
+
+\section{Preregistered Analysis}\label{app:prereg}
+
+Section 7 of the preregistration, verbatim. ``Bundle'' is \hc{} and a ``cell'' is a variant.
+
+\lstinputlisting{listings/prereg-section7.txt}
+
+\clearpage
+\section{Counted Trials}\label{app:trials}
+
+Dates are month and day in 2026. ``Block'' is the block name in the record, where \texttt{pre} marks the trials that ran before the preregistration. Failed grades give the number of failed tests out of 114. Cache reads are in millions of tokens, and cache writes and output in thousands. ``Own'' counts Claude Code's own compactions.
+
+{\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{longtable}{lrllrlrrrrrrrr}
+\toprule
+Variant & No. & Date & Block & Cost & Grade & Min. & Requests & Read & Write 1h & Write 5m & Output & Own & Swaps \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{tables/trials.tex}
+\end{longtable}
+}
+
+\end{document}

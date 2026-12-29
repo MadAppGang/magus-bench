@@ -1,0 +1,18 @@
+== xl-sonnet-threshold-t1.json history-threshold long-session-xl status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:1
+cost madbench=$5.5905 recomputed=$5.6164 (requests $5.5905 + haiku $0.0259) requests=144 without_usage=4
+cc_compactions=2 [2026-11-18T00:46:00.444Z pre=178683 post=23384] [2026-11-18T00:57:59.635Z pre=175595 post=10908]
+swaps=3 decisions=3 (swap 3, hold 0) haiku_calls=8 175964 in / 16662 out
+summaries=6 used=3 never_ready=0 ready_after_the_request_that_needed_them=3 of 6 (swap point 0.75)
+claude_code=2.1.326 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+  swap 1 2026-11-18T00:44:44.110Z history swap in session cdf8b57a-b208-4fb2-91cb-289c159c0339 mid-turn, after a complete tool round: messages 0..84 replaced by a summary of 5615 characters
+    decision: threshold 2026-11-18T00:44:44.108Z L=43753 S=2168 R=86558 nStar=21.4 projected=1 reason=count
+    n=8 (until cc_compaction) haiku=$0.0061 write_ttl=1h predicted_logged=$-0.1160 Rm=76820 Cm=59956 predicted_measured=$-0.1785 n_vs_nStar=8/21.4
+  swap 2 2026-11-18T00:50:16.167Z history swap in session cdf8b57a-b208-4fb2-91cb-289c159c0339 mid-turn, after a complete tool round: messages 0..18 replaced by a summary of 6458 characters
+    decision: threshold 2026-11-18T00:50:16.164Z L=45278 S=2508 R=83610 nStar=22.8 projected=2 reason=count
+    n=30 (until cc_compaction) haiku=$0.0081 write_ttl=1h predicted_logged=$0.0564 Rm=73903 Cm=61964 predicted_measured=$-0.0280 n_vs_nStar=30/22.8
+  swap 3 2026-11-18T01:02:49.693Z history swap in session cdf8b57a-b208-4fb2-91cb-289c159c0339 mid-turn, after a complete tool round: messages 0..33 replaced by a summary of 5277 characters
+    decision: threshold 2026-11-18T01:02:49.691Z L=46210 S=2160 R=71851 nStar=26.8 projected=1 reason=count
+    n=0 (until end) haiku=$0.0087 write_ttl=1h predicted_logged=$-0.1973 Rm=67452 Cm=59300 predicted_measured=$-0.2400 n_vs_nStar=0/26.8
+== variants
+history-threshold: n=1 pass=1/1 madbench=$5.5905 [$5.5905 .. $5.5905] recomputed=$5.6164 [$5.6164 .. $5.6164]

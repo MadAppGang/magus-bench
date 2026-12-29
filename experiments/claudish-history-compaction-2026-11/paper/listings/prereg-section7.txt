@@ -1,0 +1,19 @@
+## 7. Analysis
+
+For each of the three pairs (bundle vs baseline, history-only vs baseline,
+bundle vs history-only):
+
+1. Welch t-test on cost, two-sided, with the 95% CI of the difference in
+   dollars and in percent of the second cell's mean.
+2. Bootstrap 95% CI of the relative difference mean(A)/mean(B) - 1:
+   percentile method, 10,000 resamples, each cell resampled with replacement
+   on its own, seed 346.
+3. Fisher exact test, two-sided, on pass/fail.
+
+Holm correction across the 3 pairwise comparisons, done separately for the
+Welch family and for the Fisher family. A result is significant at a
+Holm-adjusted p < 0.05.
+
+Day check: a cost-by-day table (per day and per cell: n, mean, sd) and the
+cell means by day. It is a covariate check, described, not tested. A day whose
+means differ from the others by more than the cell differences is reported.

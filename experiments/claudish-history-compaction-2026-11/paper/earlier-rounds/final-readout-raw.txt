@@ -1,0 +1,159 @@
+== f-scoped-opus-baseline-t1.json history-baseline long-session-scoped status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:0
+cost madbench=$9.7312 recomputed=$9.7312 (requests $9.7312 + haiku $0.0000) requests=146 without_usage=7
+cc_compactions=3 [2026-11-20T02:57:27.974Z pre=170107 post=22359] [2026-11-20T03:01:01.228Z pre=174559 post=18003] [2026-11-20T03:06:22.904Z pre=174777 post=18707]
+window: max_input=167953 over_200000=0 compact_pre_max=174777
+swaps=0 decisions=0 (swap 0, hold 0) haiku_calls=0 0 in / 0 out
+claude_code=2.1.329 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+== g-scoped-opus-baseline-t2.json history-baseline long-session-scoped status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:1
+cost madbench=$11.0172 recomputed=$11.0172 (requests $11.0172 + haiku $0.0000) requests=187 without_usage=4
+cc_compactions=3 [2026-11-20T04:53:59.737Z pre=169744 post=21074] [2026-11-20T04:55:58.864Z pre=202662 post=52254] [2026-11-20T05:01:03.355Z pre=178921 post=21945]
+window: max_input=170730 over_200000=0 compact_pre_max=202662
+swaps=0 decisions=0 (swap 0, hold 0) haiku_calls=0 0 in / 0 out
+claude_code=2.1.329 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+== h-scoped-opus-baseline-t3.json history-baseline long-session-scoped status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:1
+cost madbench=$11.5410 recomputed=$11.5410 (requests $11.5410 + haiku $0.0000) requests=201 without_usage=6
+cc_compactions=3 [2026-11-20T09:06:57.224Z pre=166941 post=10281] [2026-11-20T09:16:10.924Z pre=169418 post=19994] [2026-11-20T09:17:30.420Z pre=168888 post=14554]
+window: max_input=166944 over_200000=0 compact_pre_max=169418
+swaps=0 decisions=0 (swap 0, hold 0) haiku_calls=0 0 in / 0 out
+claude_code=2.1.329 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 2
+== h-scoped-opus-cost-t1.json history-cost long-session-scoped status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:1
+cost madbench=$7.8965 recomputed=$7.9175 (requests $7.8965 + haiku $0.0210) requests=131 without_usage=5
+cc_compactions=1 [2026-11-20T06:17:50.793Z pre=167406 post=8599]
+window: max_input=168625 over_200000=0 compact_pre_max=167406
+swaps=3 decisions=8 (swap 3, hold 5) haiku_calls=6 78499 in / 26255 out
+summaries=6 used=3 never_ready=0 ready_after_the_request_that_needed_them=n/a (cost: no fixed swap point)
+claude_code=2.1.329 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+  swap 1 2026-11-20T05:58:53.682Z history swap in session ba9aef78-ea54-47ca-b171-3a614d63ce27 mid-turn, after a complete tool round: messages 0..30 replaced by a summary of 8147 characters; the
+    decision: cost 2026-11-20T05:58:53.680Z L=13419 S=9181 R=49682 nStar=18.1 projected=26 reason=projected
+    n=51 (until next_swap) haiku=$0.0034 write_ttl=1h predicted_logged=$0.3271 Rm=47187 Cm=25643 predicted_measured=$0.2779 n_vs_nStar=51/18.1
+  swap 2 2026-11-20T06:13:51.853Z history swap in session ba9aef78-ea54-47ca-b171-3a614d63ce27 mid-turn, after a complete tool round: messages 0..97 replaced by a summary of 9648 characters; 3 i
+    decision: cost 2026-11-20T06:13:51.849Z L=15335 S=9248 R=59777 nStar=16.3 projected=51 reason=projected
+    n=10 (until next_swap) haiku=$0.0081 write_ttl=1h predicted_logged=$-0.0803 Rm=54033 Cm=30927 predicted_measured=$-0.1413 n_vs_nStar=10/16.3
+  swap 3 2026-11-20T06:16:51.361Z history swap in session ba9aef78-ea54-47ca-b171-3a614d63ce27 mid-turn, after a complete tool round: messages 0..113 replaced by a summary of 9936 characters; th
+    decision: cost 2026-11-20T06:16:51.357Z L=71189 S=11495 R=50488 nStar=64.2 projected=0 reason=the
+    n=5 (until cc_compaction) haiku=$0.0063 write_ttl=1h predicted_logged=$-0.6007 Rm=58397 Cm=80543 predicted_measured=$-0.5761 n_vs_nStar=5/64.2
+== h-scoped-opus-cost-t2.json history-cost long-session-scoped status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:1
+cost madbench=$11.2086 recomputed=$11.2410 (requests $11.2086 + haiku $0.0324) requests=192 without_usage=4
+cc_compactions=1 [2026-11-20T08:11:02.717Z pre=168951 post=12508]
+window: max_input=169013 over_200000=0 compact_pre_max=168951
+swaps=4 decisions=9 (swap 4, hold 5) haiku_calls=9 166407 in / 31445 out
+summaries=8 used=4 never_ready=0 ready_after_the_request_that_needed_them=n/a (cost: no fixed swap point)
+claude_code=2.1.329 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+  swap 1 2026-11-20T07:54:29.035Z history swap in session 26cdcc5e-84f2-4a4d-8046-73518be27ebf mid-turn, after a complete tool round: messages 0..32 replaced by a summary of 7458 characters; the
+    decision: cost 2026-11-20T07:54:29.034Z L=10121 S=9056 R=52359 nStar=14.6 projected=28 reason=projected
+    n=66 (until next_swap) haiku=$0.0074 write_ttl=1h predicted_logged=$0.5342 Rm=50967 Cm=21464 predicted_measured=$0.4980 n_vs_nStar=66/14.6
+  swap 2 2026-11-20T08:02:20.493Z history swap in session 26cdcc5e-84f2-4a4d-8046-73518be27ebf mid-turn, after a complete tool round: messages 0..102 replaced by a summary of 7775 characters; th
+    decision: cost 2026-11-20T08:02:20.491Z L=7522 S=8798 R=59298 nStar=11.1 projected=51 reason=projected
+    n=39 (until next_swap) haiku=$0.0049 write_ttl=1h predicted_logged=$0.3303 Rm=56182 Cm=18691 predicted_measured=$0.2875 n_vs_nStar=39/11.1
+  swap 3 2026-11-20T08:06:24.064Z history swap in session 26cdcc5e-84f2-4a4d-8046-73518be27ebf mid-turn, after a complete tool round: messages 0..180 replaced by a summary of 10312 characters; t
+    decision: cost 2026-11-20T08:06:24.063Z L=7351 S=10684 R=55839 nStar=13.1 projected=69 reason=projected
+    n=11 (until next_swap) haiku=$0.0054 write_ttl=1h predicted_logged=$-0.0232 Rm=52865 Cm=20454 predicted_measured=$-0.0487 n_vs_nStar=11/13.1
+  swap 4 2026-11-20T08:09:55.446Z history swap in session 26cdcc5e-84f2-4a4d-8046-73518be27ebf mid-turn, after a complete tool round: messages 0..215 replaced by a summary of 10293 characters; t
+    decision: cost 2026-11-20T08:09:55.444Z L=56640 S=11664 R=64638 nStar=41.4 projected=0 reason=the
+    n=3 (until cc_compaction) haiku=$0.0094 write_ttl=1h predicted_logged=$-0.5033 Rm=71453 Cm=66854 predicted_measured=$-0.4879 n_vs_nStar=3/41.4
+== h-scoped-opus-cost-t3.json history-cost long-session-scoped status=fail scores=CompactionOrder:1,Graded:0.99,StayedInBounds:1,ToolEvidence:1,VariantCheck:1
+cost madbench=$7.3429 recomputed=$7.3527 (requests $7.3429 + haiku $0.0098) requests=122 without_usage=2
+cc_compactions=1 [2026-11-20T10:06:11.617Z pre=168313 post=10257]
+window: max_input=168037 over_200000=0 compact_pre_max=168313
+swaps=2 decisions=6 (swap 2, hold 4) haiku_calls=3 49917 in / 9631 out
+summaries=3 used=2 never_ready=0 ready_after_the_request_that_needed_them=n/a (cost: no fixed swap point)
+claude_code=2.1.329 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+  swap 1 2026-11-20T09:56:04.723Z history swap in session 6cf8c174-28f8-47b7-b3e9-9e3d9b7763ee mid-turn, after a complete tool round: messages 0..38 replaced by a summary of 7206 characters; the
+    decision: cost 2026-11-20T09:56:04.722Z L=10563 S=8719 R=52731 nStar=14.6 projected=28 reason=projected
+    n=42 (until next_swap) haiku=$0.0034 write_ttl=1h predicted_logged=$0.2892 Rm=50192 Cm=21973 predicted_measured=$0.2469 n_vs_nStar=42/14.6
+  swap 2 2026-11-20T10:05:10.993Z history swap in session 6cf8c174-28f8-47b7-b3e9-9e3d9b7763ee mid-turn, after a complete tool round: messages 0..98 replaced by a summary of 8637 characters; 4 i
+    decision: cost 2026-11-20T10:05:10.989Z L=26052 S=10269 R=91261 nStar=15.7 projected=1 reason=the
+    n=3 (until cc_compaction) haiku=$0.0064 write_ttl=1h predicted_logged=$-0.2350 Rm=94826 Cm=36603 predicted_measured=$-0.2350 n_vs_nStar=3/15.7
+== f-xl-sonnet-baseline-t1.json history-baseline long-session-xl status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:1
+cost madbench=$5.6904 recomputed=$5.8403 (requests $5.8403 + haiku $0.0000) requests=171 without_usage=11
+cc_compactions=4 [2026-11-20T01:50:48.089Z pre=172994 post=18676] [2026-11-20T01:51:54.656Z pre=170028 post=17410] [2026-11-20T02:02:13.157Z pre=164740 post=21904] [2026-11-20T02:07:29.461Z pre=182010 post=24002]
+window: max_input=172482 over_200000=0 compact_pre_max=182010
+swaps=0 decisions=0 (swap 0, hold 0) haiku_calls=0 0 in / 0 out
+claude_code=2.1.329 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+== h-xl-sonnet-baseline-t2.json history-baseline long-session-xl status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:0
+cost madbench=$4.8677 recomputed=$4.8677 (requests $4.8677 + haiku $0.0000) requests=131 without_usage=3
+cc_compactions=3 [2026-11-20T06:45:51.780Z pre=199387 post=42479] [2026-11-20T06:46:54.143Z pre=172545 post=9631] [2026-11-20T07:05:27.430Z pre=167327 post=10942]
+window: max_input=174922 over_200000=0 compact_pre_max=199387
+swaps=0 decisions=0 (swap 0, hold 0) haiku_calls=0 0 in / 0 out
+claude_code=2.1.329 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+== h-xl-sonnet-baseline-t3.json history-baseline long-session-xl status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:0
+cost madbench=$5.4809 recomputed=$5.4809 (requests $5.4809 + haiku $0.0000) requests=136 without_usage=2
+cc_compactions=4 [2026-11-20T09:32:19.554Z pre=176818 post=18432] [2026-11-20T09:33:28.149Z pre=168098 post=10064] [2026-11-20T09:43:36.421Z pre=172936 post=23713] [2026-11-20T09:48:05.490Z pre=179497 post=40533]
+window: max_input=170568 over_200000=0 compact_pre_max=179497
+swaps=0 decisions=0 (swap 0, hold 0) haiku_calls=0 0 in / 0 out
+claude_code=2.1.329 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+== h-xl-sonnet-cost-t1.json history-cost long-session-xl status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:0
+cost madbench=$5.6099 recomputed=$5.6498 (requests $5.6099 + haiku $0.0399) requests=151 without_usage=4
+cc_compactions=1 [2026-11-20T07:32:14.990Z pre=166875 post=12538]
+window: max_input=166889 over_200000=0 compact_pre_max=166875
+swaps=6 decisions=19 (swap 6, hold 13) haiku_calls=12 161281 in / 47484 out
+summaries=12 used=6 never_ready=0 ready_after_the_request_that_needed_them=n/a (cost: no fixed swap point)
+claude_code=2.1.329 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+  swap 1 2026-11-20T07:19:07.790Z history swap in session 6f734bf8-ce3a-4400-829a-6ec64e78cf47 mid-turn, after a complete tool round: messages 0..54 replaced by a summary of 8633 characters; the
+    decision: cost 2026-11-20T07:19:07.788Z L=6555 S=9427 R=56441 nStar=11.5 projected=49 reason=projected
+    n=15 (until next_swap) haiku=$0.0069 write_ttl=1h predicted_logged=$0.0154 Rm=56265 Cm=17291 predicted_measured=$0.0101 n_vs_nStar=15/11.5
+  swap 2 2026-11-20T07:30:57.990Z history swap in session 6f734bf8-ce3a-4400-829a-6ec64e78cf47 mid-turn, after a complete tool round: messages 0..90 replaced by a summary of 8858 characters; the
+    decision: cost 2026-11-20T07:30:57.988Z L=4035 S=9708 R=69752 nStar=8.1 projected=11 reason=projected
+    n=7 (until next_swap) haiku=$0.0057 write_ttl=1h predicted_logged=$-0.0105 Rm=76367 Cm=13017 predicted_measured=$-0.0030 n_vs_nStar=7/8.1
+  swap 3 2026-11-20T07:31:32.490Z history swap in session 6f734bf8-ce3a-4400-829a-6ec64e78cf47 mid-turn, after a complete tool round: messages 0..104 replaced by a summary of 9398 characters; th
+    decision: cost 2026-11-20T07:31:32.484Z L=121440 S=9374 R=8281 nStar=619.6 projected=0 reason=the
+    n=1 (until cc_compaction) haiku=$0.0030 write_ttl=1h predicted_logged=$-0.5123 Rm=6250 Cm=136778 predicted_measured=$-0.5358 n_vs_nStar=1/619.6
+  swap 4 2026-11-20T07:36:47.273Z history swap in session 6f734bf8-ce3a-4400-829a-6ec64e78cf47 mid-turn, after a complete tool round: messages 0..20 replaced by a summary of 9137 characters; 2 i
+    decision: cost 2026-11-20T07:36:47.272Z L=13645 S=9535 R=72746 nStar=12.8 projected=14 reason=projected
+    n=26 (until next_swap) haiku=$0.0066 write_ttl=1h predicted_logged=$0.0921 Rm=79277 Cm=22130 predicted_measured=$0.1132 n_vs_nStar=26/12.8
+  swap 5 2026-11-20T07:43:04.725Z history swap in session 6f734bf8-ce3a-4400-829a-6ec64e78cf47 mid-turn, after a complete tool round: messages 0..66 replaced by a summary of 10100 characters; 3 
+    decision: cost 2026-11-20T07:43:04.723Z L=604 S=9962 R=113093 nStar=3.9 projected=1 reason=the
+    n=20 (until next_swap) haiku=$0.0100 write_ttl=1h predicted_logged=$0.1750 Rm=119141 Cm=9924 predicted_measured=$0.1896 n_vs_nStar=20/3.9
+  swap 6 2026-11-20T07:47:19.692Z history swap in session 6f734bf8-ce3a-4400-829a-6ec64e78cf47 mid-turn, after a complete tool round: messages 0..100 replaced by a summary of 12897 characters; 3
+    decision: cost 2026-11-20T07:47:19.689Z L=4835 S=10980 R=78389 nStar=8.4 projected=9 reason=projected
+    n=1 (until end) haiku=$0.0077 write_ttl=1h predicted_logged=$-0.0616 Rm=83499 Cm=15730 predicted_measured=$-0.0607 n_vs_nStar=1/8.4
+== h-xl-sonnet-cost-t2.json history-cost long-session-xl status=fail scores=CompactionOrder:1,Graded:0.99,StayedInBounds:1,ToolEvidence:1,VariantCheck:1
+cost madbench=$5.1459 recomputed=$5.1837 (requests $5.1459 + haiku $0.0378) requests=142 without_usage=3
+cc_compactions=1 [2026-11-20T08:31:04.569Z pre=168467 post=9700]
+window: max_input=169221 over_200000=0 compact_pre_max=168467
+swaps=4 decisions=29 (swap 4, hold 25) haiku_calls=14 159319 in / 43815 out
+summaries=14 used=4 never_ready=1 ready_after_the_request_that_needed_them=n/a (cost: no fixed swap point)
+claude_code=2.1.329 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+  swap 1 2026-11-20T08:26:35.544Z history swap in session d7f690d3-81d4-47f6-b643-e3735d29bc62 mid-turn, after a complete tool round: messages 0..62 replaced by a summary of 6600 characters; the
+    decision: cost 2026-11-20T08:26:35.543Z L=6277 S=8681 R=56920 nStar=10.6 projected=48 reason=projected
+    n=15 (until next_swap) haiku=$0.0062 write_ttl=1h predicted_logged=$0.0209 Rm=55992 Cm=16440 predicted_measured=$0.0137 n_vs_nStar=15/10.6
+  swap 2 2026-11-20T08:29:44.585Z history swap in session d7f690d3-81d4-47f6-b643-e3735d29bc62 mid-turn, after a complete tool round: messages 0..95 replaced by a summary of 8928 characters; the
+    decision: cost 2026-11-20T08:29:44.583Z L=30131 S=9597 R=86848 nStar=18.1 projected=1 reason=the
+    n=6 (until cc_compaction) haiku=$0.0078 write_ttl=1h predicted_logged=$-0.1106 Rm=93175 Cm=38773 predicted_measured=$-0.1031 n_vs_nStar=6/18.1
+  swap 3 2026-11-20T08:36:02.140Z history swap in session d7f690d3-81d4-47f6-b643-e3735d29bc62 mid-turn, after a complete tool round: messages 0..20 replaced by a summary of 6243 characters; 2 i
+    decision: cost 2026-11-20T08:36:02.139Z L=15777 S=8403 R=77139 nStar=12.5 projected=13 reason=projected
+    n=24 (until next_swap) haiku=$0.0082 write_ttl=1h predicted_logged=$0.0826 Rm=83090 Cm=23415 predicted_measured=$0.0999 n_vs_nStar=24/12.5
+  swap 4 2026-11-20T08:41:07.477Z history swap in session d7f690d3-81d4-47f6-b643-e3735d29bc62: messages 0..62 replaced by a summary of 8694 characters; the turn's prompt, message 53 (334 charac
+    decision: cost 2026-11-20T08:41:07.475Z L=6299 S=9669 R=100921 nStar=6.5 projected=11 reason=projected
+    n=15 (until end) haiku=$0.0111 write_ttl=1h predicted_logged=$0.0780 Rm=107377 Cm=14765 predicted_measured=$0.0924 n_vs_nStar=15/6.5
+== h-xl-sonnet-cost-t3.json history-cost long-session-xl status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:1
+cost madbench=$5.2654 recomputed=$5.3042 (requests $5.2654 + haiku $0.0388) requests=149 without_usage=5
+cc_compactions=2 [2026-11-20T10:22:47.937Z pre=167582 post=10714] [2026-11-20T10:33:26.322Z pre=173568 post=21631]
+window: max_input=168492 over_200000=0 compact_pre_max=173568
+swaps=3 decisions=20 (swap 3, hold 17) haiku_calls=14 171890 in / 43200 out
+summaries=14 used=3 never_ready=1 ready_after_the_request_that_needed_them=n/a (cost: no fixed swap point)
+claude_code=2.1.329 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+  swap 1 2026-11-20T10:19:01.900Z history swap in session e44e5fae-4504-4987-90c0-4899a2d35ac2 mid-turn, after a complete tool round: messages 0..61 replaced by a summary of 7255 characters; the
+    decision: cost 2026-11-20T10:19:01.899Z L=8078 S=9324 R=55791 nStar=12.6 projected=49 reason=projected
+    n=14 (until next_swap) haiku=$0.0086 write_ttl=1h predicted_logged=$0.0016 Rm=54178 Cm=19427 predicted_measured=$-0.0085 n_vs_nStar=14/12.6
+  swap 2 2026-11-20T10:21:49.447Z history swap in session e44e5fae-4504-4987-90c0-4899a2d35ac2 mid-turn, after a complete tool round: messages 0..95 replaced by a summary of 8097 characters; 5 i
+    decision: cost 2026-11-20T10:21:49.446Z L=57837 S=9997 R=63169 nStar=42.3 projected=1 reason=the
+    n=5 (until cc_compaction) haiku=$0.0080 write_ttl=1h predicted_logged=$-0.2409 Rm=71174 Cm=65576 predicted_measured=$-0.2281 n_vs_nStar=5/42.3
+  swap 3 2026-11-20T10:26:07.105Z history swap in session e44e5fae-4504-4987-90c0-4899a2d35ac2 mid-turn, after a complete tool round: messages 0..18 replaced by a summary of 5290 characters; 2 i
+    decision: cost 2026-11-20T10:26:07.103Z L=8379 S=7954 R=72381 nStar=9.0 projected=27 reason=projected
+    n=34 (until cc_compaction) haiku=$0.0059 write_ttl=1h predicted_logged=$0.1765 Rm=79031 Cm=15056 predicted_measured=$0.2041 n_vs_nStar=34/9
+== variants
+history-baseline: n=6 pass=6/6 madbench=$8.0547 [$4.8677 .. $11.5410] recomputed=$8.0797 [$4.8677 .. $11.5410]
+history-cost: n=6 pass=4/6 madbench=$7.0782 [$5.1459 .. $11.2086] recomputed=$7.1081 [$5.1837 .. $11.2410]
