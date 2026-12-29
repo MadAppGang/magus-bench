@@ -1,0 +1,20 @@
+== xl-haiku-threshold-t2.json history-threshold long-session-xl status=pass scores=CompactionOrder:1,Graded:1,StayedInBounds:1,ToolEvidence:1,VariantCheck:1
+cost madbench=$1.2610 recomputed=$1.3016 (requests $1.2610 + haiku $0.0405) requests=164 without_usage=4
+above_edge(100000) requests=61/160 (38.1%) cost=$1.0645 of $1.2610
+edge_rule_recount madbench=$1.2610 all-input=$1.3016 (upper 61, diff $0.0405) no-cache-reads=$0.4500 (upper 0, diff $-0.8111) fresh-input=$0.4500 (upper 0, diff $-0.8111)
+cc_compactions=2 [2026-11-18T03:11:14.037Z pre=179616 post=18144] [2026-11-18T03:11:55.302Z pre=171704 post=57867]
+swaps=3 decisions=3 (swap 3, hold 0) haiku_calls=13 181019 in / 44847 out
+summaries=12 used=3 never_ready=0 ready_after_the_request_that_needed_them=2 of 12 (swap point 0.75)
+claude_code=2.1.326 (Claude Code) | no hook line
+bun_shim=active bare bun test refused: 0
+  swap 1 2026-11-18T03:17:50.818Z history swap in session 31d08f66-310b-4600-b2b8-187a42cffae9 mid-turn, after a complete tool round: messages 0..18 replaced by a summary of 8975 characters
+    decision: threshold 2026-11-18T03:17:50.817Z L=2859 S=3463 R=110373 nStar=1.6 projected=7 reason=count
+    n=46 (until next_swap) haiku=$0.0217 write_ttl=1h predicted_logged=$0.0279 Rm=114524 Cm=7333 predicted_measured=$0.0296 n_vs_nStar=46/1.6
+  swap 2 2026-11-18T03:27:42.870Z history swap in session 31d08f66-310b-4600-b2b8-187a42cffae9 mid-turn, after a complete tool round: messages 0..69 replaced by a summary of 8426 characters
+    decision: threshold 2026-11-18T03:27:42.868Z L=65124 S=3251 R=166937 nStar=8.3 projected=3 reason=count
+    n=17 (until next_swap) haiku=$0.0046 write_ttl=1h predicted_logged=$0.0723 Rm=46156 Cm=83055 predicted_measured=$-0.0443 n_vs_nStar=17/8.3
+  swap 3 2026-11-18T03:29:17.940Z history swap in session 31d08f66-310b-4600-b2b8-187a42cffae9: messages 0..103 replaced by a summary of 10297 characters
+    decision: threshold 2026-11-18T03:29:17.937Z L=20232 S=4158 R=266001 nStar=2.0 projected=5 reason=count
+    n=6 (until end) haiku=$0.0096 write_ttl=1h predicted_logged=$0.0017 Rm=98192 Cm=23956 predicted_measured=$-0.0083 n_vs_nStar=6/2
+== variants
+history-threshold: n=1 pass=1/1 madbench=$1.2610 [$1.2610 .. $1.2610] recomputed=$1.3016 [$1.3016 .. $1.3016]

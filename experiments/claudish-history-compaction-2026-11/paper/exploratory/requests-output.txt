@@ -1,0 +1,3 @@
+Requests with cache writes, matched to a transcript: main thread 1-hour 5405, 5-minute 0; subagents 1-hour 0, 5-minute 3494
+Claude Code compactions 121: summary call found 121, rebuild request found 121
+CHECK OK: requests, tokens, swaps, compactions and cost equal trials.csv for 60 counted trials

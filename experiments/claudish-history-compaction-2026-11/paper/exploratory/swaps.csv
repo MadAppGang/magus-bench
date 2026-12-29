@@ -1,0 +1,120 @@
+variant,trial,swap,thread,nstar,projected,realised_n,L,S,R,reason
+history-cost,1,1,main,9.5,21,36,5465,10368,66912,projected # >= nStar #
+history-cost,1,2,main,8.6,76,47,1914,10544,59838,projected # >= nStar #
+history-cost,1,3,main,8.7,1,4,12248,10190,101507,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,2,1,main,16.3,19,33,12419,10050,54961,projected # >= nStar #
+history-cost,2,2,main,12.5,34,36,7020,10508,56766,projected # >= nStar #
+history-cost,3,1,main,13.4,19,37,9329,9043,54883,projected # >= nStar #
+history-cost,3,2,main,12.8,1,7,22637,9771,99671,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,1,1,main,12.2,46,30,7418,9613,56257,projected # >= nStar #
+history-only,1,2,main,11.5,30,14,6058,9896,56306,projected # >= nStar #
+history-only,1,3,main,7.3,23,9,3613,10255,76352,projected # >= nStar #
+history-only,1,4,main,7.7,18,11,5517,12848,94299,projected # >= nStar #
+history-cost,4,1,main,10.4,38,36,4814,10279,58185,projected # >= nStar #
+history-cost,4,2,main,11.7,25,23,6092,10170,56511,projected # >= nStar #
+history-only,2,1,main,9.6,53,35,4199,9871,58128,projected # >= nStar #
+history-only,2,2,main,11.2,49,12,5367,10377,57061,projected # >= nStar #
+history-only,2,3,main,42.0,1,4,57796,9969,63152,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,5,1,main,12.7,20,32,8606,9564,57688,projected # >= nStar #
+history-cost,5,2,main,13.1,50,28,7793,9937,54730,projected # >= nStar #
+history-cost,5,3,main,24.6,1,5,39369,11038,80627,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,3,1,main,10.5,36,39,5635,9551,57535,projected # >= nStar #
+history-only,3,2,main,10.9,47,54,4151,11159,57937,projected # >= nStar #
+history-only,3,3,main,13.3,1,6,22863,10211,98394,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,6,1,main,10.9,17,35,7991,9629,64267,projected # >= nStar #
+history-cost,6,2,main,13.4,0,3,26180,8802,103031,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,4,1,main,13.2,23,30,9520,9512,57594,projected # >= nStar #
+history-only,4,2,main,12.8,32,26,6540,11110,55533,projected # >= nStar #
+history-only,4,3,main,18.3,1,6,26372,11936,82361,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,7,1,main,14.2,24,36,10194,9131,54586,projected # >= nStar #
+history-cost,7,2,main,11.1,58,13,6505,9069,56934,projected # >= nStar #
+history-cost,7,3,main,39.8,1,1,56784,9470,65150,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,5,1,main,12.2,49,30,8421,9060,57261,projected # >= nStar #
+history-only,5,2,main,13.6,1,7,26326,8395,100642,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,8,1,main,7.5,51,30,2154,9357,61852,projected # >= nStar #
+history-only,6,1,main,16.6,19,31,13001,9238,53393,projected # >= nStar #
+history-only,6,2,main,22.9,60,11,19514,10721,52390,projected # >= nStar #
+history-only,6,3,main,18.7,1,14,30971,9747,85550,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,6,4,main,8.6,1,14,14528,9556,110927,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,9,1,main,17.1,21,22,14287,8431,52641,projected # >= nStar #
+history-cost,9,2,sub,5.1,34,16,4274,9296,67503,projected # >= nStar #
+history-cost,9,3,main,11.2,33,19,6973,9316,58318,projected # >= nStar #
+history-cost,9,4,main,7.1,30,8,4072,9363,75872,projected # >= nStar #
+history-cost,9,5,main,8.5,15,16,5974,12985,88803,projected # >= nStar #
+history-only,7,1,main,12.6,34,43,9047,9058,56854,projected # >= nStar #
+history-only,7,2,main,8.2,1,4,12020,9730,104473,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,10,1,main,12.7,25,26,8412,9435,56297,projected # >= nStar #
+history-cost,10,2,main,14.4,55,10,14873,8306,63523,projected # >= nStar #
+history-cost,10,3,main,43.6,1,8,58554,11307,62835,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,10,4,main,12.1,23,6,17861,6529,79783,projected # >= nStar #
+history-only,8,1,main,13.1,49,35,9215,8963,55497,projected # >= nStar #
+history-only,8,2,main,14.5,1,6,25505,10300,97371,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,11,1,main,31.8,51,19,23662,9242,40715,projected # >= nStar #
+history-cost,11,2,sub,4.4,71,14,3156,8664,70792,projected # >= nStar #
+history-cost,11,3,main,16.3,29,14,10531,10895,52823,projected # >= nStar #
+history-only,9,1,main,11.1,31,26,7318,9189,59153,projected # >= nStar #
+history-only,9,2,main,34.7,1,4,49610,8455,65850,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,9,3,main,11.0,49,13,5079,9917,54281,projected # >= nStar #
+history-only,9,4,main,112.7,1,8,85030,8785,32567,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,9,5,main,12.6,74,11,5456,12728,57380,projected # >= nStar #
+history-cost,12,1,main,14.3,26,33,9533,9846,54310,projected # >= nStar #
+history-cost,12,2,main,28.7,1,9,42371,14393,77806,the next request crosses Claude Code's compaction point; the swap leaves # requests# Claude Code's compaction #
+history-only,10,1,main,16.0,30,27,12754,8646,53165,projected # >= nStar #
+history-only,10,2,main,11.6,38,9,7601,9038,57771,projected # >= nStar #
+history-only,10,3,main,367.5,1,0,105586,10730,12374,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,10,4,main,14.7,16,9,16017,12314,76114,projected # >= nStar #
+history-cost,13,1,main,14.9,17,27,11968,9439,57034,projected # >= nStar #
+history-cost,13,2,main,11.9,36,25,7236,9949,58024,projected # >= nStar #
+history-cost,13,3,main,17.1,1,6,26641,10555,85571,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,11,1,main,11.9,17,31,7769,9403,57560,projected # >= nStar #
+history-only,11,2,main,14.3,0,6,25410,11711,102480,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,14,1,main,12.2,29,29,8175,9130,56723,projected # >= nStar #
+history-cost,14,2,main,14.2,30,14,9291,10174,55045,projected # >= nStar #
+history-cost,14,3,main,182.5,0,0,102460,9916,24099,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,12,1,main,10.8,51,24,6359,9405,58527,projected # >= nStar #
+history-only,12,2,main,13.1,37,30,8377,10803,58919,projected # >= nStar #
+history-only,12,3,main,20.1,1,3,35570,10106,89347,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,12,4,main,11.5,1,15,21821,8084,102492,the next request crosses Claude Code's compaction point; the swap leaves # requests# Claude Code's compaction #
+history-only,12,5,main,17.1,53,2,18140,8152,60591,projected # >= nStar #
+history-cost,15,1,main,13.2,28,22,8727,9640,55820,projected # >= nStar #
+history-cost,15,2,main,13.8,40,10,8915,9964,55099,projected # >= nStar #
+history-cost,15,3,main,243.0,1,0,103990,10737,18461,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,15,4,main,11.3,13,13,12328,10410,79736,projected # >= nStar #
+history-only,13,1,main,14.2,28,26,9093,10131,54042,projected # >= nStar #
+history-only,13,2,main,14.4,15,14,13580,13803,75295,projected # >= nStar #
+history-cost,16,1,main,13.1,66,34,8344,9832,55729,projected # >= nStar #
+history-cost,16,2,main,15.2,52,11,14844,8243,60911,projected # >= nStar #
+history-cost,16,3,main,62.9,1,5,71084,10491,50776,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,16,4,main,17.5,19,11,22508,6717,65864,projected # >= nStar #
+history-cost,16,5,main,8.6,28,14,4318,14369,87034,projected # >= nStar #
+history-only,14,1,main,11.9,56,28,8228,9462,59347,projected # >= nStar #
+history-only,14,2,main,14.0,39,29,9789,9707,55804,projected # >= nStar #
+history-only,14,3,main,4.1,1,12,1957,9552,112380,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,14,4,main,10.5,16,10,7657,13480,80338,projected # >= nStar #
+history-cost,17,1,main,11.1,25,38,6633,9410,57953,projected # >= nStar #
+history-cost,17,2,main,16.1,41,11,15040,8344,58279,projected # >= nStar #
+history-cost,17,3,main,44.5,1,9,59577,10977,62219,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,17,4,main,8.4,1,8,12964,10661,111442,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,15,1,main,13.2,22,29,9626,9806,59090,projected # >= nStar #
+history-only,15,2,main,14.0,0,7,26229,10038,101455,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,18,1,main,16.3,41,26,12975,9152,54329,projected # >= nStar #
+history-cost,18,2,main,12.4,37,24,7817,9810,56624,projected # >= nStar #
+history-only,16,1,main,9.9,23,44,5824,9243,60711,projected # >= nStar #
+history-only,16,2,main,8.6,28,2,3470,9412,60493,projected # >= nStar #
+history-cost,19,1,main,16.0,19,27,11852,9468,53036,projected # >= nStar #
+history-cost,19,2,main,16.1,57,13,15523,7848,58049,projected # >= nStar #
+history-cost,19,3,main,19.6,1,10,32639,10013,85548,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,17,1,main,10.9,33,33,7198,9239,60010,projected # >= nStar #
+history-only,17,2,main,16.2,19,9,16849,13525,74132,projected # >= nStar #
+history-cost,20,1,main,15.0,33,35,11081,9294,54190,projected # >= nStar #
+history-cost,20,2,main,15.0,47,13,14782,8905,62425,projected # >= nStar #
+history-cost,20,3,main,58.0,1,5,68432,11425,54006,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-cost,20,4,main,8.8,19,13,4769,12648,78312,projected # >= nStar #
+history-only,18,1,main,12.9,43,34,8617,9269,55658,projected # >= nStar #
+history-only,18,2,main,9.9,1,7,17925,8384,105305,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,19,1,main,13.3,18,31,9367,9481,56698,projected # >= nStar #
+history-only,19,2,main,34.8,1,5,48502,10101,66345,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,19,3,main,15.5,95,14,8017,11870,50838,projected # >= nStar #
+history-only,19,4,main,113.6,1,3,84141,9671,32337,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet
+history-only,20,1,main,12.0,23,36,9596,8985,62101,projected # >= nStar #
+history-only,20,2,main,7.3,1,10,12141,8142,109912,the next request crosses Claude Code's compaction point; no Claude Code compaction measured yet

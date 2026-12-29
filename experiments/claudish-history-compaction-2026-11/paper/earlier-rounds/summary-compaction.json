@@ -1,0 +1,2247 @@
+[
+  {
+    "file": "<claudish>/ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-claudish-compaction-n1.json",
+    "variant": "claudish-compaction",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 2009.055573917,
+    "costMainUsd": 1.6504772,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 38,
+      "input": 76,
+      "cacheCreation": 92381,
+      "cacheRead": 3122162,
+      "output": 33130
+    },
+    "sub": {
+      "requests": 29,
+      "input": 58,
+      "cacheCreation": 129620,
+      "cacheRead": 807910,
+      "output": 22748
+    },
+    "promptAll": 4152207,
+    "outputAll": 55878,
+    "cacheReadAll": 3930072,
+    "cacheCreationAll": 222001,
+    "requestsAll": 67,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 67,
+        "input": 134,
+        "cacheCreation": 222001,
+        "cacheRead": 3930072,
+        "output": 55878
+      }
+    },
+    "evidence": "route=claudish\nclaudish_logs=1\nclaudish_proxy_lines=1\nvariant=claudish-compaction\nlaunch_dir=<tmp>/T/madbench-1007365249/home/.bench-out/claudish-compaction-launch-20261116T004237-16682\nlaunch: ANTHROPIC_API_KEY entries in the launcher environment: 0\nlaunch: 10 arguments, the first: --session-id\nlaunch: build <tmp>/T/madbench-1007365249/home/.bench-compaction/build sha256 04cbb471e9578072c0b9c8d601b9af64bfd851587b939cf64035a5aefb88d170\nlaunch: cwd <tmp>/T/madbench-1007365249/work\nlaunch: ./logs -> <tmp>/T/madbench-1007365249/home/.bench-out/claudish-compaction-launch-20261116T004237-16682/debug\nagent-env: pid 16919 AGENT_ENV_KEY_UNSET CLAUDISH_CONFIG_present=0\ndebug_logs=<tmp>/T/madbench-1007365249/home/.bench-out/claudish-compaction-launch-20261116T004237-16682/debug/claudish_2026-11-15_13-42-39_16682.log\ncompaction_store=<tmp>/T/madbench-1007365249/home/.bench-out/claudish-live-20261116T004236/compaction\nsession_folder=732de5f9-eea4-4424-9518-141fbfe55df5\ncalls=3\ncalls_x_api_key=3\ncalls_by_purpose_model:\nanswers_by_status:\nhaiku_tokens=3 answers, 26331 in / 3924 out\nsent_by_form:\n  20 sent=compressed\nchild_auth:\ncompaction_warnings:\ncompaction_on:\n   1 [compaction] on: model claude-haiku-5-5 (from \"claude-haiku-5-5\"), key from config, store <tmp>/T/madbench-1007365249/home/.claudish/compaction\ntranscripts=6\ntool_results=142 large_tool_outputs=5 largest_chars=23505\nconfig_reads=0",
+    "sessionIds": [
+      "732de5f9-eea4-4424-9518-141fbfe55df5"
+    ],
+    "breaks": [],
+    "threads": [
+      {
+        "thread": "main",
+        "requests": [
+          {
+            "seq": 114,
+            "broke": false
+          },
+          {
+            "seq": 202,
+            "broke": false
+          },
+          {
+            "seq": 207,
+            "broke": false
+          },
+          {
+            "seq": 210,
+            "broke": false
+          },
+          {
+            "seq": 213,
+            "broke": false
+          },
+          {
+            "seq": 217,
+            "broke": false
+          },
+          {
+            "seq": 222,
+            "broke": false
+          },
+          {
+            "seq": 225,
+            "broke": false
+          },
+          {
+            "seq": 231,
+            "broke": false
+          },
+          {
+            "seq": 235,
+            "broke": false
+          },
+          {
+            "seq": 248,
+            "broke": false
+          },
+          {
+            "seq": 254,
+            "broke": false
+          },
+          {
+            "seq": 258,
+            "broke": false
+          },
+          {
+            "seq": 262,
+            "broke": false
+          },
+          {
+            "seq": 265,
+            "broke": false
+          },
+          {
+            "seq": 268,
+            "broke": false
+          },
+          {
+            "seq": 271,
+            "broke": false
+          },
+          {
+            "seq": 274,
+            "broke": false
+          },
+          {
+            "seq": 278,
+            "broke": false
+          },
+          {
+            "seq": 282,
+            "broke": false
+          },
+          {
+            "seq": 285,
+            "broke": false
+          },
+          {
+            "seq": 295,
+            "broke": false
+          },
+          {
+            "seq": 298,
+            "broke": false
+          },
+          {
+            "seq": 302,
+            "broke": false
+          },
+          {
+            "seq": 314,
+            "broke": false
+          },
+          {
+            "seq": 324,
+            "broke": false
+          },
+          {
+            "seq": 328,
+            "broke": false
+          },
+          {
+            "seq": 335,
+            "broke": false
+          },
+          {
+            "seq": 339,
+            "broke": false
+          },
+          {
+            "seq": 397,
+            "broke": false
+          },
+          {
+            "seq": 401,
+            "broke": false
+          },
+          {
+            "seq": 405,
+            "broke": false
+          },
+          {
+            "seq": 415,
+            "broke": false
+          },
+          {
+            "seq": 426,
+            "broke": false
+          },
+          {
+            "seq": 434,
+            "broke": false
+          },
+          {
+            "seq": 442,
+            "broke": false
+          },
+          {
+            "seq": 446,
+            "broke": false
+          },
+          {
+            "seq": 449,
+            "broke": false
+          }
+        ]
+      },
+      {
+        "thread": "a6574bb03fd76c498",
+        "requests": [
+          {
+            "seq": 126,
+            "broke": false
+          },
+          {
+            "seq": 141,
+            "broke": false
+          },
+          {
+            "seq": 148,
+            "broke": false
+          },
+          {
+            "seq": 161,
+            "broke": false
+          },
+          {
+            "seq": 167,
+            "broke": false
+          },
+          {
+            "seq": 178,
+            "broke": false
+          },
+          {
+            "seq": 181,
+            "broke": false
+          },
+          {
+            "seq": 187,
+            "broke": false
+          },
+          {
+            "seq": 190,
+            "broke": false
+          },
+          {
+            "seq": 193,
+            "broke": false
+          }
+        ]
+      },
+      {
+        "thread": "a99faa3b8429446c9",
+        "requests": [
+          {
+            "seq": 144,
+            "broke": false
+          },
+          {
+            "seq": 151,
+            "broke": false
+          },
+          {
+            "seq": 156,
+            "broke": false
+          },
+          {
+            "seq": 164,
+            "broke": false
+          },
+          {
+            "seq": 172,
+            "broke": false
+          },
+          {
+            "seq": 198,
+            "broke": false
+          }
+        ]
+      },
+      {
+        "thread": "a7d2e23b82b2fc4d1",
+        "requests": [
+          {
+            "seq": 352,
+            "broke": false
+          },
+          {
+            "seq": 357,
+            "broke": false
+          },
+          {
+            "seq": 360,
+            "broke": false
+          },
+          {
+            "seq": 364,
+            "broke": false
+          },
+          {
+            "seq": 367,
+            "broke": false
+          },
+          {
+            "seq": 372,
+            "broke": false
+          },
+          {
+            "seq": 375,
+            "broke": false
+          },
+          {
+            "seq": 378,
+            "broke": false
+          },
+          {
+            "seq": 381,
+            "broke": false
+          },
+          {
+            "seq": 384,
+            "broke": false
+          },
+          {
+            "seq": 387,
+            "broke": false
+          },
+          {
+            "seq": 390,
+            "broke": false
+          },
+          {
+            "seq": 393,
+            "broke": false
+          }
+        ]
+      }
+    ],
+    "toolResults": {
+      "toolu_01SpomJmhhEPJqryiAVjReJw": {
+        "thread": "a6574bb03fd76c498",
+        "seq": 128
+      },
+      "toolu_01EjNcnzXzweYKqZ9c9WDAg1": {
+        "thread": "a6574bb03fd76c498",
+        "seq": 143
+      },
+      "toolu_014zJRFmYXsDkmGubVEM8Dt5": {
+        "thread": "a99faa3b8429446c9",
+        "seq": 146
+      },
+      "toolu_015sekEjs9XDJQBVihgkQaed": {
+        "thread": "a6574bb03fd76c498",
+        "seq": 150
+      },
+      "toolu_01FiFV2PnJWCHsFg5D4W2ii4": {
+        "thread": "a6574bb03fd76c498",
+        "seq": 154
+      },
+      "toolu_01RpoXFw4NXN7RKEXfDqXWFk": {
+        "thread": "a99faa3b8429446c9",
+        "seq": 155
+      },
+      "toolu_019LqLm76CdWeR85TpMwdQbt": {
+        "thread": "a99faa3b8429446c9",
+        "seq": 158
+      },
+      "toolu_01AcEKggLvGTGbpUgSLtSqNA": {
+        "thread": "a99faa3b8429446c9",
+        "seq": 160
+      },
+      "toolu_01P9fHmDNEGxjigqb8tM2HLF": {
+        "thread": "a6574bb03fd76c498",
+        "seq": 163
+      },
+      "toolu_016vWUwYA5frR8ibkBmJi8mA": {
+        "thread": "a99faa3b8429446c9",
+        "seq": 166
+      },
+      "toolu_01FuYCniCWDyAnZ4asXZHimW": {
+        "thread": "a6574bb03fd76c498",
+        "seq": 169
+      },
+      "toolu_017T2yYNkaUQF1seqC8rUisa": {
+        "thread": "a99faa3b8429446c9",
+        "seq": 171
+      },
+      "toolu_01Gzhz7pARpcLPN9H184AAFM": {
+        "thread": "a6574bb03fd76c498",
+        "seq": 175
+      },
+      "toolu_01EFQG5DWdJd9QT1LKYu8Wpo": {
+        "thread": "a99faa3b8429446c9",
+        "seq": 177
+      },
+      "toolu_01M7Z1YUMJw5LJR4Z5heshBs": {
+        "thread": "a6574bb03fd76c498",
+        "seq": 180
+      },
+      "toolu_0142ydMwXXxCD55s7VVSF5D1": {
+        "thread": "a6574bb03fd76c498",
+        "seq": 184
+      },
+      "toolu_01S962mTBWUXrsYH8qCL1aSk": {
+        "thread": "a6574bb03fd76c498",
+        "seq": 186
+      },
+      "toolu_01Vanew8JiVtg9VgfFz7QopD": {
+        "thread": "a6574bb03fd76c498",
+        "seq": 189
+      },
+      "toolu_017EihXDHbxGF2Jupv7AzS49": {
+        "thread": "a6574bb03fd76c498",
+        "seq": 192
+      },
+      "toolu_0117ThXWtGYLBUPJrVKdPmKc": {
+        "thread": "main",
+        "seq": 204
+      },
+      "toolu_01EAj6fc77d59S7hfZUribgj": {
+        "thread": "main",
+        "seq": 206
+      },
+      "toolu_011btkgCpZyWnJk8ncfRCXHH": {
+        "thread": "main",
+        "seq": 209
+      },
+      "toolu_01XkGYJ9Y5uioTCJJTgwWDKW": {
+        "thread": "main",
+        "seq": 212
+      },
+      "toolu_017atGE7yjfpoPb9e1g2BrbP": {
+        "thread": "main",
+        "seq": 215
+      },
+      "toolu_01KKueiNrYGNHdUCZaY18BVc": {
+        "thread": "main",
+        "seq": 221
+      },
+      "toolu_01P6wUsF2nmc8riXaqAbJQwu": {
+        "thread": "main",
+        "seq": 224
+      },
+      "toolu_01GJzSxJgJ8gRGhNqu2PEwVx": {
+        "thread": "main",
+        "seq": 228
+      },
+      "toolu_0134KFKrTvMfd3bEDkT4H9NS": {
+        "thread": "main",
+        "seq": 230
+      },
+      "toolu_01CsqsKxqjfpfXqSUQEDUYKY": {
+        "thread": "main",
+        "seq": 234
+      },
+      "toolu_01PaKG38X5UxFp5SUd6xyJkq": {
+        "thread": "main",
+        "seq": 238
+      },
+      "toolu_011PLZzR9ibcxiQLVxXVz6Cr": {
+        "thread": "main",
+        "seq": 241
+      },
+      "toolu_015Tb3EXEtUbG9DawCJm37oL": {
+        "thread": "main",
+        "seq": 244
+      },
+      "toolu_01WDSTVodPziLsduxxLxe6A1": {
+        "thread": "main",
+        "seq": 246
+      },
+      "toolu_018UAgkH5VUJLbuUebcSLqoz": {
+        "thread": "main",
+        "seq": 250
+      },
+      "toolu_01LXjQjw2SWGiT7s1N7H51dk": {
+        "thread": "main",
+        "seq": 252
+      },
+      "toolu_01GfihxPY5jSDD529UE5rDpY": {
+        "thread": "main",
+        "seq": 257
+      },
+      "toolu_01HWLLgfBs7uNR3KFJPogMmt": {
+        "thread": "main",
+        "seq": 261
+      },
+      "toolu_01JFGBh3vGYUHdfwYQWxCGcr": {
+        "thread": "main",
+        "seq": 264
+      },
+      "toolu_01U4BkzptnzAHiTEiBxYDzWF": {
+        "thread": "main",
+        "seq": 267
+      },
+      "toolu_014W2M5X8vqdUzaZxb95kMjo": {
+        "thread": "main",
+        "seq": 270
+      },
+      "toolu_01WobvQU2zyCbKpc8epU3GFx": {
+        "thread": "main",
+        "seq": 273
+      },
+      "toolu_015UdiHNVTmRQFz4yMEh73g8": {
+        "thread": "main",
+        "seq": 276
+      },
+      "toolu_01DjAxiv9KX7BZcqXp7SaQbV": {
+        "thread": "main",
+        "seq": 281
+      },
+      "toolu_01AR8wJ4xLqszQzUQa86u6ij": {
+        "thread": "main",
+        "seq": 284
+      },
+      "toolu_01PkLmjW3J8UW27k1J7PDSQ2": {
+        "thread": "main",
+        "seq": 289
+      },
+      "toolu_019zp8kANR9cF2dDp3LM4yqC": {
+        "thread": "main",
+        "seq": 292
+      },
+      "toolu_015rCwS8sXKjgJvEfCSZLDxh": {
+        "thread": "main",
+        "seq": 294
+      },
+      "toolu_015B86WQVkUBeRbSatUz3fVj": {
+        "thread": "main",
+        "seq": 297
+      },
+      "toolu_014tQBVDoRzFXTjjKZUKkCDm": {
+        "thread": "main",
+        "seq": 300
+      },
+      "toolu_012AUA75JEa93D3UVyUoGpTo": {
+        "thread": "main",
+        "seq": 304
+      },
+      "toolu_01C2Kq7rGEUVHSXPWKAgF9Kq": {
+        "thread": "main",
+        "seq": 307
+      },
+      "toolu_01BPt4cHp8fZ7WG52HfdrKop": {
+        "thread": "main",
+        "seq": 310
+      },
+      "toolu_01PLrPYncsLjevKgNPGDAzsJ": {
+        "thread": "main",
+        "seq": 312
+      },
+      "toolu_01Cm7tYEH8droUDA3V8HDKJL": {
+        "thread": "main",
+        "seq": 317
+      },
+      "toolu_018xrTn1W3jw24tHAqjv2mV9": {
+        "thread": "main",
+        "seq": 319
+      },
+      "toolu_01317aqSY19cUfqkvfTeLTfw": {
+        "thread": "main",
+        "seq": 322
+      },
+      "toolu_01J4safJyrRMnEw2QoL7uf3S": {
+        "thread": "main",
+        "seq": 326
+      },
+      "toolu_01Nx7TmMYFcSykcB9H9eiscP": {
+        "thread": "main",
+        "seq": 331
+      },
+      "toolu_015CVXiDncJAKezgf1xkYWBa": {
+        "thread": "main",
+        "seq": 333
+      },
+      "toolu_01Mm8yCKWBNABDsiqRmSLpNi": {
+        "thread": "main",
+        "seq": 337
+      },
+      "toolu_01VxsNfs8ymnbA3XGLr7tGAe": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 354
+      },
+      "toolu_01T6DGQ5hSYj6GEb8iEfZvgC": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 359
+      },
+      "toolu_019qjjsriraPzerWfB7tyDCK": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 363
+      },
+      "toolu_01K5X9njmzaduMEW7WbDdhbs": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 366
+      },
+      "toolu_01NFEzHyJ3TNXDs5cKapqPMC": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 369
+      },
+      "toolu_01BExtzLQsnGuoGkr4XiS84i": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 371
+      },
+      "toolu_016ZYGAVBGuBGrtq7vc517v3": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 374
+      },
+      "toolu_01SFtBnKRFqxVuK5yCeC71wy": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 377
+      },
+      "toolu_01HUEp9k3VNjdHwuWYkmr4wS": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 380
+      },
+      "toolu_01RYTFPCSweKxEWpkVwaiyN4": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 383
+      },
+      "toolu_01D8qa6fFMbBssWBgN6Ge9ce": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 386
+      },
+      "toolu_01B5LMJrto4mmjYphDyyzzcJ": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 389
+      },
+      "toolu_013wrdvuvmt78hMYKGexr5yQ": {
+        "thread": "a7d2e23b82b2fc4d1",
+        "seq": 392
+      },
+      "toolu_01KUEmsqcyYgoK28XQRt9PXB": {
+        "thread": "main",
+        "seq": 400
+      },
+      "toolu_01Mk1mN5wU4U7gSUnpfHWq4y": {
+        "thread": "main",
+        "seq": 403
+      },
+      "toolu_01VCtuwVSrKVqQ3wHibddRuh": {
+        "thread": "main",
+        "seq": 408
+      },
+      "toolu_01EfaLg9WLvzwT49M2zXpC3L": {
+        "thread": "main",
+        "seq": 411
+      },
+      "toolu_01NfLeczvE7kauWaY3GGH4V5": {
+        "thread": "main",
+        "seq": 413
+      },
+      "toolu_01EPZBUWtj4QqigtFtEi8j5h": {
+        "thread": "main",
+        "seq": 417
+      },
+      "toolu_011TJYpT1rZGfVciT9vbrPv2": {
+        "thread": "main",
+        "seq": 419
+      },
+      "toolu_01EXmSYJaz92hSGYi2qDBdVe": {
+        "thread": "main",
+        "seq": 422
+      },
+      "toolu_01EwmxwVytxXkqAxRpDY2Luq": {
+        "thread": "main",
+        "seq": 424
+      },
+      "toolu_01UXYAT8b1nRYE5ZNHsJNj8a": {
+        "thread": "main",
+        "seq": 428
+      },
+      "toolu_01Wqy2bNXuovxhiRviep8Uxt": {
+        "thread": "main",
+        "seq": 430
+      },
+      "toolu_0184z41jd17eEME5C5gyHPJA": {
+        "thread": "main",
+        "seq": 432
+      },
+      "toolu_01TRpqAAyJNVRLf8QtovTuaG": {
+        "thread": "main",
+        "seq": 436
+      },
+      "toolu_015p3GizUiy1M7iWXgYMfBFt": {
+        "thread": "main",
+        "seq": 438
+      },
+      "toolu_01Lb3JyUXcHQ7kjqAopeoU2L": {
+        "thread": "main",
+        "seq": 440
+      },
+      "toolu_013S1Zk1eWHXKA6bHCA2qRkd": {
+        "thread": "main",
+        "seq": 445
+      },
+      "toolu_01XEyLN7aVXTo8QVsvh6CeFW": {
+        "thread": "main",
+        "seq": 448
+      }
+    },
+    "toolNames": {
+      "toolu_01SpomJmhhEPJqryiAVjReJw": "Bash",
+      "toolu_01EjNcnzXzweYKqZ9c9WDAg1": "Bash",
+      "toolu_014zJRFmYXsDkmGubVEM8Dt5": "Bash",
+      "toolu_015sekEjs9XDJQBVihgkQaed": "Bash",
+      "toolu_01RpoXFw4NXN7RKEXfDqXWFk": "Bash",
+      "toolu_01FiFV2PnJWCHsFg5D4W2ii4": "Bash",
+      "toolu_019LqLm76CdWeR85TpMwdQbt": "Bash",
+      "toolu_01AcEKggLvGTGbpUgSLtSqNA": "Bash",
+      "toolu_01P9fHmDNEGxjigqb8tM2HLF": "Bash",
+      "toolu_016vWUwYA5frR8ibkBmJi8mA": "Bash",
+      "toolu_01FuYCniCWDyAnZ4asXZHimW": "Bash",
+      "toolu_017T2yYNkaUQF1seqC8rUisa": "Bash",
+      "toolu_01Gzhz7pARpcLPN9H184AAFM": "Bash",
+      "toolu_01EFQG5DWdJd9QT1LKYu8Wpo": "Bash",
+      "toolu_01M7Z1YUMJw5LJR4Z5heshBs": "Bash",
+      "toolu_0142ydMwXXxCD55s7VVSF5D1": "Bash",
+      "toolu_01S962mTBWUXrsYH8qCL1aSk": "Bash",
+      "toolu_01Vanew8JiVtg9VgfFz7QopD": "Bash",
+      "toolu_017EihXDHbxGF2Jupv7AzS49": "Bash",
+      "toolu_0117ThXWtGYLBUPJrVKdPmKc": "Bash",
+      "toolu_01EAj6fc77d59S7hfZUribgj": "Bash",
+      "toolu_011btkgCpZyWnJk8ncfRCXHH": "Bash",
+      "toolu_01XkGYJ9Y5uioTCJJTgwWDKW": "Bash",
+      "toolu_017atGE7yjfpoPb9e1g2BrbP": "Bash",
+      "toolu_01KKueiNrYGNHdUCZaY18BVc": "Write",
+      "toolu_01P6wUsF2nmc8riXaqAbJQwu": "Bash",
+      "toolu_01GJzSxJgJ8gRGhNqu2PEwVx": "Write",
+      "toolu_0134KFKrTvMfd3bEDkT4H9NS": "Bash",
+      "toolu_01CsqsKxqjfpfXqSUQEDUYKY": "Bash",
+      "toolu_01PaKG38X5UxFp5SUd6xyJkq": "Edit",
+      "toolu_011PLZzR9ibcxiQLVxXVz6Cr": "Edit",
+      "toolu_015Tb3EXEtUbG9DawCJm37oL": "Edit",
+      "toolu_01WDSTVodPziLsduxxLxe6A1": "Edit",
+      "toolu_018UAgkH5VUJLbuUebcSLqoz": "Edit",
+      "toolu_01LXjQjw2SWGiT7s1N7H51dk": "Bash",
+      "toolu_01GfihxPY5jSDD529UE5rDpY": "Bash",
+      "toolu_01HWLLgfBs7uNR3KFJPogMmt": "Bash",
+      "toolu_01JFGBh3vGYUHdfwYQWxCGcr": "Bash",
+      "toolu_01U4BkzptnzAHiTEiBxYDzWF": "Bash",
+      "toolu_014W2M5X8vqdUzaZxb95kMjo": "Bash",
+      "toolu_01WobvQU2zyCbKpc8epU3GFx": "Bash",
+      "toolu_015UdiHNVTmRQFz4yMEh73g8": "Bash",
+      "toolu_01DjAxiv9KX7BZcqXp7SaQbV": "Bash",
+      "toolu_01AR8wJ4xLqszQzUQa86u6ij": "Bash",
+      "toolu_01PkLmjW3J8UW27k1J7PDSQ2": "Write",
+      "toolu_019zp8kANR9cF2dDp3LM4yqC": "Write",
+      "toolu_015rCwS8sXKjgJvEfCSZLDxh": "Bash",
+      "toolu_015B86WQVkUBeRbSatUz3fVj": "Bash",
+      "toolu_014tQBVDoRzFXTjjKZUKkCDm": "Bash",
+      "toolu_012AUA75JEa93D3UVyUoGpTo": "Edit",
+      "toolu_01C2Kq7rGEUVHSXPWKAgF9Kq": "Edit",
+      "toolu_01BPt4cHp8fZ7WG52HfdrKop": "Edit",
+      "toolu_01PLrPYncsLjevKgNPGDAzsJ": "Edit",
+      "toolu_01Cm7tYEH8droUDA3V8HDKJL": "Edit",
+      "toolu_018xrTn1W3jw24tHAqjv2mV9": "Edit",
+      "toolu_01317aqSY19cUfqkvfTeLTfw": "Edit",
+      "toolu_01J4safJyrRMnEw2QoL7uf3S": "Bash",
+      "toolu_01Nx7TmMYFcSykcB9H9eiscP": "Edit",
+      "toolu_015CVXiDncJAKezgf1xkYWBa": "Bash",
+      "toolu_01Mm8yCKWBNABDsiqRmSLpNi": "Bash",
+      "toolu_01VxsNfs8ymnbA3XGLr7tGAe": "Bash",
+      "toolu_01T6DGQ5hSYj6GEb8iEfZvgC": "Bash",
+      "toolu_019qjjsriraPzerWfB7tyDCK": "Bash",
+      "toolu_01K5X9njmzaduMEW7WbDdhbs": "Bash",
+      "toolu_01NFEzHyJ3TNXDs5cKapqPMC": "Bash",
+      "toolu_01BExtzLQsnGuoGkr4XiS84i": "Bash",
+      "toolu_016ZYGAVBGuBGrtq7vc517v3": "Bash",
+      "toolu_01SFtBnKRFqxVuK5yCeC71wy": "Bash",
+      "toolu_01HUEp9k3VNjdHwuWYkmr4wS": "Bash",
+      "toolu_01RYTFPCSweKxEWpkVwaiyN4": "Bash",
+      "toolu_01D8qa6fFMbBssWBgN6Ge9ce": "Bash",
+      "toolu_01B5LMJrto4mmjYphDyyzzcJ": "Bash",
+      "toolu_013wrdvuvmt78hMYKGexr5yQ": "Bash",
+      "toolu_01KUEmsqcyYgoK28XQRt9PXB": "Bash",
+      "toolu_01Mk1mN5wU4U7gSUnpfHWq4y": "Bash",
+      "toolu_01VCtuwVSrKVqQ3wHibddRuh": "Bash",
+      "toolu_01EfaLg9WLvzwT49M2zXpC3L": "Edit",
+      "toolu_01NfLeczvE7kauWaY3GGH4V5": "Edit",
+      "toolu_01EPZBUWtj4QqigtFtEi8j5h": "Edit",
+      "toolu_011TJYpT1rZGfVciT9vbrPv2": "Edit",
+      "toolu_01EXmSYJaz92hSGYi2qDBdVe": "Edit",
+      "toolu_01EwmxwVytxXkqAxRpDY2Luq": "Edit",
+      "toolu_01UXYAT8b1nRYE5ZNHsJNj8a": "Bash",
+      "toolu_01Wqy2bNXuovxhiRviep8Uxt": "Edit",
+      "toolu_0184z41jd17eEME5C5gyHPJA": "Edit",
+      "toolu_01TRpqAAyJNVRLf8QtovTuaG": "Edit",
+      "toolu_015p3GizUiy1M7iWXgYMfBFt": "Edit",
+      "toolu_01Lb3JyUXcHQ7kjqAopeoU2L": "Bash",
+      "toolu_013S1Zk1eWHXKA6bHCA2qRkd": "Bash",
+      "toolu_01XEyLN7aVXTo8QVsvh6CeFW": "Bash"
+    },
+    "reExpansions": 0
+  },
+  {
+    "file": "<claudish>/ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-claudish-compaction-n23.json",
+    "variant": "claudish-compaction",
+    "status": "fail",
+    "endReason": "script-complete",
+    "hiddenPass": false,
+    "hiddenScore": 0.99,
+    "hiddenPassed": 113,
+    "hiddenFailed": 1,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1136.7328445,
+    "costMainUsd": 1.3096419999999998,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 34,
+      "input": 68,
+      "cacheCreation": 71135,
+      "cacheRead": 2338464,
+      "output": 26161
+    },
+    "sub": {
+      "requests": 20,
+      "input": 40,
+      "cacheCreation": 116638,
+      "cacheRead": 479066,
+      "output": 18508
+    },
+    "promptAll": 3005411,
+    "outputAll": 44669,
+    "cacheReadAll": 2817530,
+    "cacheCreationAll": 187773,
+    "requestsAll": 54,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 54,
+        "input": 108,
+        "cacheCreation": 187773,
+        "cacheRead": 2817530,
+        "output": 44669
+      }
+    },
+    "evidence": "route=claudish\nclaudish_logs=1\nclaudish_proxy_lines=1\nvariant=claudish-compaction\nlaunch_dir=<tmp>/T/madbench-2846162120/home/.bench-out/claudish-compaction-launch-20261116T012019-60010\nlaunch: ANTHROPIC_API_KEY entries in the launcher environment: 0\nlaunch: 10 arguments, the first: --session-id\nlaunch: build <tmp>/T/madbench-2846162120/home/.bench-compaction/build sha256 04cbb471e9578072c0b9c8d601b9af64bfd851587b939cf64035a5aefb88d170\nlaunch: cwd <tmp>/T/madbench-2846162120/work\nlaunch: ./logs -> <tmp>/T/madbench-2846162120/home/.bench-out/claudish-compaction-launch-20261116T012019-60010/debug\nagent-env: pid 60193 AGENT_ENV_KEY_UNSET CLAUDISH_CONFIG_present=0\ndebug_logs=<tmp>/T/madbench-2846162120/home/.bench-out/claudish-compaction-launch-20261116T012019-60010/debug/claudish_2026-11-15_14-20-21_60010.log\ncompaction_store=<tmp>/T/madbench-2846162120/home/.bench-out/claudish-live-20261116T012019/compaction\nsession_folder=52f80be4-963f-400c-89fc-ea8be970e3bc\ncalls=1\ncalls_x_api_key=1\ncalls_by_purpose:\n   1   tool output\ncalls_by_model_auth:\n   1   model: claude-haiku-5-5, auth: x-api-key\nanswers_by_status:\n   1   HTTP 200\nhaiku_tokens=1 answers, 9356 in / 1942 out\nsent_by_form:\n   4 sent=compressed\nchild_auth:\ncompaction_warnings:\ncompaction_on:\n   1 [compaction] on: model claude-haiku-5-5 (from \"claude-haiku-5-5\"), key from config, store <tmp>/T/madbench-2846162120/home/.claudish/compaction\ntranscripts=5\ntool_results=143 large_tool_outputs=2 largest_chars=22011\nlarge_distinct=1 large_by_tool=Bash:1\nconfig_reads=0",
+    "sessionIds": [
+      "52f80be4-963f-400c-89fc-ea8be970e3bc"
+    ],
+    "breaks": [],
+    "threads": [
+      {
+        "thread": "main",
+        "requests": [
+          {
+            "seq": 108,
+            "broke": false
+          },
+          {
+            "seq": 181,
+            "broke": false
+          },
+          {
+            "seq": 186,
+            "broke": false
+          },
+          {
+            "seq": 191,
+            "broke": false
+          },
+          {
+            "seq": 194,
+            "broke": false
+          },
+          {
+            "seq": 201,
+            "broke": false
+          },
+          {
+            "seq": 204,
+            "broke": false
+          },
+          {
+            "seq": 207,
+            "broke": false
+          },
+          {
+            "seq": 210,
+            "broke": false
+          },
+          {
+            "seq": 214,
+            "broke": false
+          },
+          {
+            "seq": 233,
+            "broke": false
+          },
+          {
+            "seq": 236,
+            "broke": false
+          },
+          {
+            "seq": 239,
+            "broke": false
+          },
+          {
+            "seq": 258,
+            "broke": false
+          },
+          {
+            "seq": 262,
+            "broke": false
+          },
+          {
+            "seq": 277,
+            "broke": false
+          },
+          {
+            "seq": 280,
+            "broke": false
+          },
+          {
+            "seq": 291,
+            "broke": false
+          },
+          {
+            "seq": 297,
+            "broke": false
+          },
+          {
+            "seq": 301,
+            "broke": false
+          },
+          {
+            "seq": 304,
+            "broke": false
+          },
+          {
+            "seq": 318,
+            "broke": false
+          },
+          {
+            "seq": 321,
+            "broke": false
+          },
+          {
+            "seq": 328,
+            "broke": false
+          },
+          {
+            "seq": 338,
+            "broke": false
+          },
+          {
+            "seq": 343,
+            "broke": false
+          },
+          {
+            "seq": 346,
+            "broke": false
+          },
+          {
+            "seq": 352,
+            "broke": false
+          },
+          {
+            "seq": 356,
+            "broke": false
+          },
+          {
+            "seq": 395,
+            "broke": false
+          },
+          {
+            "seq": 403,
+            "broke": false
+          },
+          {
+            "seq": 406,
+            "broke": false
+          },
+          {
+            "seq": 409,
+            "broke": false
+          },
+          {
+            "seq": 412,
+            "broke": false
+          }
+        ]
+      },
+      {
+        "thread": "a9b390819130c7027",
+        "requests": [
+          {
+            "seq": 120,
+            "broke": false
+          },
+          {
+            "seq": 139,
+            "broke": false
+          },
+          {
+            "seq": 147,
+            "broke": false
+          },
+          {
+            "seq": 155,
+            "broke": false
+          },
+          {
+            "seq": 158,
+            "broke": false
+          },
+          {
+            "seq": 172,
+            "broke": false
+          }
+        ]
+      },
+      {
+        "thread": "af9dcaabdf120734a",
+        "requests": [
+          {
+            "seq": 135,
+            "broke": false
+          },
+          {
+            "seq": 144,
+            "broke": false
+          },
+          {
+            "seq": 150,
+            "broke": false
+          },
+          {
+            "seq": 161,
+            "broke": false
+          },
+          {
+            "seq": 166,
+            "broke": false
+          },
+          {
+            "seq": 169,
+            "broke": false
+          },
+          {
+            "seq": 176,
+            "broke": false
+          }
+        ]
+      },
+      {
+        "thread": "a47fd2e35725c5bc6",
+        "requests": [
+          {
+            "seq": 369,
+            "broke": false
+          },
+          {
+            "seq": 374,
+            "broke": false
+          },
+          {
+            "seq": 377,
+            "broke": false
+          },
+          {
+            "seq": 382,
+            "broke": false
+          },
+          {
+            "seq": 385,
+            "broke": false
+          },
+          {
+            "seq": 388,
+            "broke": false
+          },
+          {
+            "seq": 391,
+            "broke": false
+          }
+        ]
+      }
+    ],
+    "toolResults": {
+      "toolu_014uSaM1YV6LiK4Vz7Q499s5": {
+        "thread": "a9b390819130c7027",
+        "seq": 122
+      },
+      "toolu_01RJSzd2yR4o5CDjsSj5FUeG": {
+        "thread": "af9dcaabdf120734a",
+        "seq": 137
+      },
+      "toolu_01BsaeXc2YVfY9bQeL2f33sL": {
+        "thread": "a9b390819130c7027",
+        "seq": 141
+      },
+      "toolu_01G2nb7pwgfZJvC4hMUWuDUe": {
+        "thread": "a9b390819130c7027",
+        "seq": 143
+      },
+      "toolu_01YQYtuL5toeddHeYD93VNEx": {
+        "thread": "af9dcaabdf120734a",
+        "seq": 146
+      },
+      "toolu_01QGuyFX1qXzWgFAx5q9eZVa": {
+        "thread": "a9b390819130c7027",
+        "seq": 149
+      },
+      "toolu_01DosNNZDudUzVL32LswQWXP": {
+        "thread": "af9dcaabdf120734a",
+        "seq": 152
+      },
+      "toolu_01Cdz5uoMMw5JBaaRAAj34gw": {
+        "thread": "af9dcaabdf120734a",
+        "seq": 154
+      },
+      "toolu_016fpCs3oBmkyQALDaBKdCYU": {
+        "thread": "a9b390819130c7027",
+        "seq": 157
+      },
+      "toolu_018qSybBU3S5KyoLQBWoPC4v": {
+        "thread": "a9b390819130c7027",
+        "seq": 160
+      },
+      "toolu_01VVAuPjcj2be8aWV6nh81G3": {
+        "thread": "af9dcaabdf120734a",
+        "seq": 163
+      },
+      "toolu_01NagEptG2g3HRJeTCzcqHmV": {
+        "thread": "af9dcaabdf120734a",
+        "seq": 165
+      },
+      "toolu_01UfqR32QqYAc7QLEyhHhz8c": {
+        "thread": "af9dcaabdf120734a",
+        "seq": 168
+      },
+      "toolu_01AVZtsbQJGoR3pKBPBHkKAv": {
+        "thread": "af9dcaabdf120734a",
+        "seq": 171
+      },
+      "toolu_011x55CQfzQEkdzeeqcWTT6h": {
+        "thread": "main",
+        "seq": 183
+      },
+      "toolu_018DYdZfZqWGajkHKQyRZAa3": {
+        "thread": "main",
+        "seq": 185
+      },
+      "toolu_012kc2aXxaD83jd3U6YK8Pxb": {
+        "thread": "main",
+        "seq": 188
+      },
+      "toolu_013cnCTqwu7VtLssjbCskNGv": {
+        "thread": "main",
+        "seq": 190
+      },
+      "toolu_01NbCoVauPkHPyvLvg4H4ubL": {
+        "thread": "main",
+        "seq": 193
+      },
+      "toolu_014PPJcU6N6UPkVtZncaq9xA": {
+        "thread": "main",
+        "seq": 198
+      },
+      "toolu_01Gu3ZaWceGzb4yZU49kLq1r": {
+        "thread": "main",
+        "seq": 200
+      },
+      "toolu_01KBGzNTAfoBfqY8vCDXrM96": {
+        "thread": "main",
+        "seq": 203
+      },
+      "toolu_01NscR1uexWXkKAsCGGaDSTt": {
+        "thread": "main",
+        "seq": 206
+      },
+      "toolu_01SGzGf2uARxDETQxK1tjfmJ": {
+        "thread": "main",
+        "seq": 209
+      },
+      "toolu_01JEMT3pYBEpekTdyTSRhEUh": {
+        "thread": "main",
+        "seq": 213
+      },
+      "toolu_018rBekUSmCs9z6aTFqc4H3f": {
+        "thread": "main",
+        "seq": 217
+      },
+      "toolu_01ELwFoBKLciJcMiGaiHXtCC": {
+        "thread": "main",
+        "seq": 219
+      },
+      "toolu_013bhR2KbhdCLmQ8tt2tE5M7": {
+        "thread": "main",
+        "seq": 221
+      },
+      "toolu_01E628eh7a7AGXBKMZ6MFA7D": {
+        "thread": "main",
+        "seq": 223
+      },
+      "toolu_01ASm6tYVZV7b61e6vWTaQQh": {
+        "thread": "main",
+        "seq": 225
+      },
+      "toolu_01CXtTiwNK7DEPAWXrihpmQh": {
+        "thread": "main",
+        "seq": 228
+      },
+      "toolu_01Qu7TGqKz3zzJj1MTFNbMSC": {
+        "thread": "main",
+        "seq": 231
+      },
+      "toolu_01E8dG2EWr9BVNcSkdfUGUTm": {
+        "thread": "main",
+        "seq": 235
+      },
+      "toolu_015kkxWGX1wXWXcUpb4Z5PzJ": {
+        "thread": "main",
+        "seq": 238
+      },
+      "toolu_01WgujFjtkLn2obRHHWhg9ii": {
+        "thread": "main",
+        "seq": 242
+      },
+      "toolu_012gmjRjYA94WaM32DWmqw2h": {
+        "thread": "main",
+        "seq": 244
+      },
+      "toolu_017LTri54NbcZ2AgKagHQ86s": {
+        "thread": "main",
+        "seq": 246
+      },
+      "toolu_017bbJt6kQf1XQkVnX35Po6d": {
+        "thread": "main",
+        "seq": 248
+      },
+      "toolu_01VLGRRqbSeCLs9S8Xf2WsaM": {
+        "thread": "main",
+        "seq": 250
+      },
+      "toolu_018Y5GKSxpcH85Aip5D5Xkxz": {
+        "thread": "main",
+        "seq": 252
+      },
+      "toolu_01VLBpqQX2ZP5v1aAGqoWQRi": {
+        "thread": "main",
+        "seq": 254
+      },
+      "toolu_01FzWuZUTbTaryayjC7kUbsE": {
+        "thread": "main",
+        "seq": 256
+      },
+      "toolu_01ANWCXnd24j3cZPBsvXH2CR": {
+        "thread": "main",
+        "seq": 260
+      },
+      "toolu_01FQY5fhzPzrVFrtdvHKeMzQ": {
+        "thread": "main",
+        "seq": 266
+      },
+      "toolu_01RwJrYngEYuTbD39oV5c5zQ": {
+        "thread": "main",
+        "seq": 268
+      },
+      "toolu_015LabSHGospasbzFN73ZGTt": {
+        "thread": "main",
+        "seq": 270
+      },
+      "toolu_01Lrm4rnYArKNJ4N2Sj3qcKc": {
+        "thread": "main",
+        "seq": 273
+      },
+      "toolu_0122PRnyN18vHB5gLg3bEqBU": {
+        "thread": "main",
+        "seq": 275
+      },
+      "toolu_01XkEGfWYxXXPZAHoJayE8XN": {
+        "thread": "main",
+        "seq": 279
+      },
+      "toolu_01M18fcUg74tDpRk2bZ64Ymw": {
+        "thread": "main",
+        "seq": 282
+      },
+      "toolu_01YajGK19vouQsBsmm1cUfkw": {
+        "thread": "main",
+        "seq": 285
+      },
+      "toolu_01M4tvArqJa7juhcbw6cvqWG": {
+        "thread": "main",
+        "seq": 287
+      },
+      "toolu_01SypRYQLvNdwQEhjsvAKpEg": {
+        "thread": "main",
+        "seq": 289
+      },
+      "toolu_01QnRmRJaAxYusAiBEmaoa2t": {
+        "thread": "main",
+        "seq": 293
+      },
+      "toolu_01RHgHPeQHHyDpZNUFr6FPMh": {
+        "thread": "main",
+        "seq": 295
+      },
+      "toolu_01V9Ve5VzDUW6FkBhjxsWK71": {
+        "thread": "main",
+        "seq": 300
+      },
+      "toolu_01CZRcZwhxdU9Jw5dAVj9vv1": {
+        "thread": "main",
+        "seq": 303
+      },
+      "toolu_01VPyTM6oxco6EhNNZQNDdNU": {
+        "thread": "main",
+        "seq": 308
+      },
+      "toolu_017EfGZbVNTz7G9fkoAC1ME9": {
+        "thread": "main",
+        "seq": 311
+      },
+      "toolu_01NTf3duZghreRYcqX1jnSSb": {
+        "thread": "main",
+        "seq": 314
+      },
+      "toolu_015EHGUitJNBN9pd2rm89cM6": {
+        "thread": "main",
+        "seq": 316
+      },
+      "toolu_01MQFZ5MDJX8KgkHkhPmrDpZ": {
+        "thread": "main",
+        "seq": 320
+      },
+      "toolu_01XbU59LK1XiWSpEfgxSn89e": {
+        "thread": "main",
+        "seq": 324
+      },
+      "toolu_016DmYrsddLhDvtqTjm7Fxob": {
+        "thread": "main",
+        "seq": 326
+      },
+      "toolu_01TJEmhNDGLAkjn4gr3ahUUh": {
+        "thread": "main",
+        "seq": 331
+      },
+      "toolu_016GgdAwUnSMpQpUcVMXGXro": {
+        "thread": "main",
+        "seq": 334
+      },
+      "toolu_017wrKyaMgM8Bm6sVoJpWWCM": {
+        "thread": "main",
+        "seq": 336
+      },
+      "toolu_015v87cbHv8wXzG5N6pybjY6": {
+        "thread": "main",
+        "seq": 341
+      },
+      "toolu_014d2FygGba8ACenS4GvT4mM": {
+        "thread": "main",
+        "seq": 342
+      },
+      "toolu_01CncvvVQ2k2oe1sbLumKN99": {
+        "thread": "main",
+        "seq": 345
+      },
+      "toolu_01KGbdNJraJz4Ssn2MothJcs": {
+        "thread": "main",
+        "seq": 348
+      },
+      "toolu_01WmnxBwjmnjddZrwDoXM1e6": {
+        "thread": "main",
+        "seq": 350
+      },
+      "toolu_01VCXNdTP4j25exHo8qjYuD1": {
+        "thread": "main",
+        "seq": 354
+      },
+      "toolu_012v4Ze5ibY3B8BJxty3Q94Y": {
+        "thread": "a47fd2e35725c5bc6",
+        "seq": 371
+      },
+      "toolu_01Xfsdmv4xpkYJwbiMUEQWoX": {
+        "thread": "a47fd2e35725c5bc6",
+        "seq": 376
+      },
+      "toolu_01BKmVgChPwb8TwAKSftCAjS": {
+        "thread": "a47fd2e35725c5bc6",
+        "seq": 379
+      },
+      "toolu_012CsvuDUMNfu5vySaAVtEw4": {
+        "thread": "a47fd2e35725c5bc6",
+        "seq": 381
+      },
+      "toolu_019r2nCbEy4nbnNmT2oXgqH9": {
+        "thread": "a47fd2e35725c5bc6",
+        "seq": 384
+      },
+      "toolu_01PQwDTrrKrY8VZZ5cTyxsCt": {
+        "thread": "a47fd2e35725c5bc6",
+        "seq": 387
+      },
+      "toolu_018Ga6TwyCnyBtEC5mQvyXpL": {
+        "thread": "a47fd2e35725c5bc6",
+        "seq": 390
+      },
+      "toolu_01QBdaHxFqAuBbVTvJ1eR4be": {
+        "thread": "main",
+        "seq": 397
+      },
+      "toolu_01VhrcVNgsLACXoePgVTk425": {
+        "thread": "main",
+        "seq": 399
+      },
+      "toolu_01PeH7fY1J2ZEfrZfSGxu1CV": {
+        "thread": "main",
+        "seq": 401
+      },
+      "toolu_018Gg6wdig1JMidr7hUUq1WZ": {
+        "thread": "main",
+        "seq": 405
+      },
+      "toolu_01KKxwmE5N21zYtRERsj6zQr": {
+        "thread": "main",
+        "seq": 408
+      },
+      "toolu_018P2fsyyAMGAwgbJs7WVRE5": {
+        "thread": "main",
+        "seq": 411
+      }
+    },
+    "toolNames": {
+      "toolu_014uSaM1YV6LiK4Vz7Q499s5": "Bash",
+      "toolu_01RJSzd2yR4o5CDjsSj5FUeG": "Bash",
+      "toolu_01BsaeXc2YVfY9bQeL2f33sL": "Bash",
+      "toolu_01G2nb7pwgfZJvC4hMUWuDUe": "Bash",
+      "toolu_01YQYtuL5toeddHeYD93VNEx": "Bash",
+      "toolu_01QGuyFX1qXzWgFAx5q9eZVa": "Bash",
+      "toolu_01DosNNZDudUzVL32LswQWXP": "Bash",
+      "toolu_01Cdz5uoMMw5JBaaRAAj34gw": "Bash",
+      "toolu_016fpCs3oBmkyQALDaBKdCYU": "Bash",
+      "toolu_018qSybBU3S5KyoLQBWoPC4v": "Bash",
+      "toolu_01VVAuPjcj2be8aWV6nh81G3": "Bash",
+      "toolu_01NagEptG2g3HRJeTCzcqHmV": "Bash",
+      "toolu_01UfqR32QqYAc7QLEyhHhz8c": "Bash",
+      "toolu_01AVZtsbQJGoR3pKBPBHkKAv": "Bash",
+      "toolu_011x55CQfzQEkdzeeqcWTT6h": "Bash",
+      "toolu_018DYdZfZqWGajkHKQyRZAa3": "Bash",
+      "toolu_012kc2aXxaD83jd3U6YK8Pxb": "Bash",
+      "toolu_013cnCTqwu7VtLssjbCskNGv": "Bash",
+      "toolu_01NbCoVauPkHPyvLvg4H4ubL": "Bash",
+      "toolu_014PPJcU6N6UPkVtZncaq9xA": "Write",
+      "toolu_01Gu3ZaWceGzb4yZU49kLq1r": "Bash",
+      "toolu_01KBGzNTAfoBfqY8vCDXrM96": "Bash",
+      "toolu_01NscR1uexWXkKAsCGGaDSTt": "Bash",
+      "toolu_01SGzGf2uARxDETQxK1tjfmJ": "Bash",
+      "toolu_01JEMT3pYBEpekTdyTSRhEUh": "Bash",
+      "toolu_018rBekUSmCs9z6aTFqc4H3f": "Edit",
+      "toolu_01ELwFoBKLciJcMiGaiHXtCC": "Edit",
+      "toolu_013bhR2KbhdCLmQ8tt2tE5M7": "Edit",
+      "toolu_01E628eh7a7AGXBKMZ6MFA7D": "Edit",
+      "toolu_01ASm6tYVZV7b61e6vWTaQQh": "Edit",
+      "toolu_01CXtTiwNK7DEPAWXrihpmQh": "Edit",
+      "toolu_01Qu7TGqKz3zzJj1MTFNbMSC": "Edit",
+      "toolu_01E8dG2EWr9BVNcSkdfUGUTm": "Bash",
+      "toolu_015kkxWGX1wXWXcUpb4Z5PzJ": "Bash",
+      "toolu_01WgujFjtkLn2obRHHWhg9ii": "Edit",
+      "toolu_012gmjRjYA94WaM32DWmqw2h": "Edit",
+      "toolu_017LTri54NbcZ2AgKagHQ86s": "Edit",
+      "toolu_017bbJt6kQf1XQkVnX35Po6d": "Edit",
+      "toolu_01VLGRRqbSeCLs9S8Xf2WsaM": "Edit",
+      "toolu_018Y5GKSxpcH85Aip5D5Xkxz": "Edit",
+      "toolu_01VLBpqQX2ZP5v1aAGqoWQRi": "Edit",
+      "toolu_01FzWuZUTbTaryayjC7kUbsE": "Edit",
+      "toolu_01ANWCXnd24j3cZPBsvXH2CR": "Bash",
+      "toolu_01FQY5fhzPzrVFrtdvHKeMzQ": "Edit",
+      "toolu_01RwJrYngEYuTbD39oV5c5zQ": "Edit",
+      "toolu_015LabSHGospasbzFN73ZGTt": "Edit",
+      "toolu_01Lrm4rnYArKNJ4N2Sj3qcKc": "Edit",
+      "toolu_0122PRnyN18vHB5gLg3bEqBU": "Bash",
+      "toolu_01XkEGfWYxXXPZAHoJayE8XN": "Bash",
+      "toolu_01M18fcUg74tDpRk2bZ64Ymw": "Edit",
+      "toolu_01YajGK19vouQsBsmm1cUfkw": "Edit",
+      "toolu_01M4tvArqJa7juhcbw6cvqWG": "Edit",
+      "toolu_01SypRYQLvNdwQEhjsvAKpEg": "Bash",
+      "toolu_01QnRmRJaAxYusAiBEmaoa2t": "Edit",
+      "toolu_01RHgHPeQHHyDpZNUFr6FPMh": "Bash",
+      "toolu_01V9Ve5VzDUW6FkBhjxsWK71": "Bash",
+      "toolu_01CZRcZwhxdU9Jw5dAVj9vv1": "Bash",
+      "toolu_01VPyTM6oxco6EhNNZQNDdNU": "Edit",
+      "toolu_017EfGZbVNTz7G9fkoAC1ME9": "Write",
+      "toolu_01NTf3duZghreRYcqX1jnSSb": "Write",
+      "toolu_015EHGUitJNBN9pd2rm89cM6": "Bash",
+      "toolu_01MQFZ5MDJX8KgkHkhPmrDpZ": "Bash",
+      "toolu_01XbU59LK1XiWSpEfgxSn89e": "Edit",
+      "toolu_016DmYrsddLhDvtqTjm7Fxob": "Bash",
+      "toolu_01TJEmhNDGLAkjn4gr3ahUUh": "Edit",
+      "toolu_016GgdAwUnSMpQpUcVMXGXro": "Edit",
+      "toolu_017wrKyaMgM8Bm6sVoJpWWCM": "Bash",
+      "toolu_015v87cbHv8wXzG5N6pybjY6": "Bash",
+      "toolu_014d2FygGba8ACenS4GvT4mM": "Bash",
+      "toolu_01CncvvVQ2k2oe1sbLumKN99": "Bash",
+      "toolu_01KGbdNJraJz4Ssn2MothJcs": "Bash",
+      "toolu_01WmnxBwjmnjddZrwDoXM1e6": "Edit",
+      "toolu_01VCXNdTP4j25exHo8qjYuD1": "Bash",
+      "toolu_012v4Ze5ibY3B8BJxty3Q94Y": "Bash",
+      "toolu_01Xfsdmv4xpkYJwbiMUEQWoX": "Bash",
+      "toolu_01BKmVgChPwb8TwAKSftCAjS": "Bash",
+      "toolu_012CsvuDUMNfu5vySaAVtEw4": "Bash",
+      "toolu_019r2nCbEy4nbnNmT2oXgqH9": "Bash",
+      "toolu_01PQwDTrrKrY8VZZ5cTyxsCt": "Bash",
+      "toolu_018Ga6TwyCnyBtEC5mQvyXpL": "Bash",
+      "toolu_01QBdaHxFqAuBbVTvJ1eR4be": "Edit",
+      "toolu_01VhrcVNgsLACXoePgVTk425": "Edit",
+      "toolu_01PeH7fY1J2ZEfrZfSGxu1CV": "Bash",
+      "toolu_018Gg6wdig1JMidr7hUUq1WZ": "Bash",
+      "toolu_01KKxwmE5N21zYtRERsj6zQr": "Bash",
+      "toolu_018P2fsyyAMGAwgbJs7WVRE5": "Bash"
+    },
+    "reExpansions": 0
+  },
+  {
+    "file": "<claudish>/ai-docs/sessions/context-reduction-bench-20261114-101500-a7c3/full-claudish-compaction-n23.json",
+    "variant": "claudish-compaction",
+    "status": "pass",
+    "endReason": "script-complete",
+    "hiddenPass": true,
+    "hiddenScore": 1,
+    "hiddenPassed": 114,
+    "hiddenFailed": 0,
+    "delegated": true,
+    "inBounds": true,
+    "durationS": 1524.860703625,
+    "costMainUsd": 1.2975686,
+    "turns": 1,
+    "subagents": 3,
+    "subagentNames": {
+      "Explore": 2,
+      "general-purpose": 1
+    },
+    "compactions": 0,
+    "main": {
+      "requests": 37,
+      "input": 74,
+      "cacheCreation": 76175,
+      "cacheRead": 2693839,
+      "output": 27571
+    },
+    "sub": {
+      "requests": 17,
+      "input": 34,
+      "cacheCreation": 101160,
+      "cacheRead": 353907,
+      "output": 15442
+    },
+    "promptAll": 3225189,
+    "outputAll": 43013,
+    "cacheReadAll": 3047746,
+    "cacheCreationAll": 177335,
+    "requestsAll": 54,
+    "unanswered": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "byModel": {
+      "claude-sonnet-5-5": {
+        "requests": 54,
+        "input": 108,
+        "cacheCreation": 177335,
+        "cacheRead": 3047746,
+        "output": 43013
+      }
+    },
+    "evidence": "route=claudish\nclaudish_logs=1\nclaudish_proxy_lines=1\nvariant=claudish-compaction\nlaunch_dir=<tmp>/T/madbench-2292242218/home/.bench-out/claudish-compaction-launch-20261116T013919-60010\nlaunch: ANTHROPIC_API_KEY entries in the launcher environment: 0\nlaunch: 10 arguments, the first: --session-id\nlaunch: build <tmp>/T/madbench-2292242218/home/.bench-compaction/build sha256 04cbb471e9578072c0b9c8d601b9af64bfd851587b939cf64035a5aefb88d170\nlaunch: cwd <tmp>/T/madbench-2292242218/work\nlaunch: ./logs -> <tmp>/T/madbench-2292242218/home/.bench-out/claudish-compaction-launch-20261116T013919-60010/debug\nagent-env: pid 60143 AGENT_ENV_KEY_UNSET CLAUDISH_CONFIG_present=0\ndebug_logs=<tmp>/T/madbench-2292242218/home/.bench-out/claudish-compaction-launch-20261116T013919-60010/debug/claudish_2026-11-15_14-39-20_60010.log\ncompaction_store=<tmp>/T/madbench-2292242218/home/.bench-out/claudish-live-20261116T013919/compaction\nsession_folder=3aa16dee-0587-4992-a74c-d974389764f5\ncalls=1\ncalls_x_api_key=1\ncalls_by_purpose:\n   1   tool output\ncalls_by_model_auth:\n   1   model: claude-haiku-5-5, auth: x-api-key\nanswers_by_status:\n   1   HTTP 200\nhaiku_tokens=1 answers, 7844 in / 727 out\nsent_by_form:\n   3 sent=compressed\nchild_auth:\ncompaction_warnings:\ncompaction_on:\n   1 [compaction] on: model claude-haiku-5-5 (from \"claude-haiku-5-5\"), key from config, store <tmp>/T/madbench-2292242218/home/.claudish/compaction\nhistory_started=0\nhistory_ready=0\nhistory_failed=0\nhistory_swaps=0\nhistory_skipped=0\ntranscripts=6\ntool_results=133 large_tool_outputs=2 largest_chars=18049\nlarge_distinct=1 large_by_tool=Bash:1\nconfig_reads=0",
+    "sessionIds": [
+      "3aa16dee-0587-4992-a74c-d974389764f5"
+    ],
+    "breaks": [],
+    "threads": [
+      {
+        "thread": "main",
+        "requests": [
+          {
+            "seq": 104,
+            "broke": false
+          },
+          {
+            "seq": 171,
+            "broke": false
+          },
+          {
+            "seq": 176,
+            "broke": false
+          },
+          {
+            "seq": 181,
+            "broke": false
+          },
+          {
+            "seq": 184,
+            "broke": false
+          },
+          {
+            "seq": 188,
+            "broke": false
+          },
+          {
+            "seq": 193,
+            "broke": false
+          },
+          {
+            "seq": 197,
+            "broke": false
+          },
+          {
+            "seq": 201,
+            "broke": false
+          },
+          {
+            "seq": 220,
+            "broke": false
+          },
+          {
+            "seq": 223,
+            "broke": false
+          },
+          {
+            "seq": 226,
+            "broke": false
+          },
+          {
+            "seq": 229,
+            "broke": false
+          },
+          {
+            "seq": 247,
+            "broke": false
+          },
+          {
+            "seq": 261,
+            "broke": false
+          },
+          {
+            "seq": 264,
+            "broke": false
+          },
+          {
+            "seq": 272,
+            "broke": false
+          },
+          {
+            "seq": 275,
+            "broke": false
+          },
+          {
+            "seq": 279,
+            "broke": false
+          },
+          {
+            "seq": 282,
+            "broke": false
+          },
+          {
+            "seq": 285,
+            "broke": false
+          },
+          {
+            "seq": 288,
+            "broke": false
+          },
+          {
+            "seq": 309,
+            "broke": false
+          },
+          {
+            "seq": 313,
+            "broke": false
+          },
+          {
+            "seq": 320,
+            "broke": false
+          },
+          {
+            "seq": 323,
+            "broke": false
+          },
+          {
+            "seq": 326,
+            "broke": false
+          },
+          {
+            "seq": 329,
+            "broke": false
+          },
+          {
+            "seq": 333,
+            "broke": false
+          },
+          {
+            "seq": 371,
+            "broke": false
+          },
+          {
+            "seq": 375,
+            "broke": false
+          },
+          {
+            "seq": 378,
+            "broke": false
+          },
+          {
+            "seq": 388,
+            "broke": false
+          },
+          {
+            "seq": 391,
+            "broke": false
+          },
+          {
+            "seq": 394,
+            "broke": false
+          },
+          {
+            "seq": 399,
+            "broke": false
+          },
+          {
+            "seq": 402,
+            "broke": false
+          }
+        ]
+      },
+      {
+        "thread": "a8de0f8bd64613eb2",
+        "requests": [
+          {
+            "seq": 116,
+            "broke": false
+          },
+          {
+            "seq": 131,
+            "broke": false
+          },
+          {
+            "seq": 142,
+            "broke": false
+          },
+          {
+            "seq": 148,
+            "broke": false
+          },
+          {
+            "seq": 151,
+            "broke": false
+          },
+          {
+            "seq": 162,
+            "broke": false
+          }
+        ]
+      },
+      {
+        "thread": "aec25e768a14ea17b",
+        "requests": [
+          {
+            "seq": 134,
+            "broke": false
+          },
+          {
+            "seq": 140,
+            "broke": false
+          },
+          {
+            "seq": 154,
+            "broke": false
+          },
+          {
+            "seq": 159,
+            "broke": false
+          },
+          {
+            "seq": 167,
+            "broke": false
+          }
+        ]
+      },
+      {
+        "thread": "ae5e8ca62e37ffe9a",
+        "requests": [
+          {
+            "seq": 346,
+            "broke": false
+          },
+          {
+            "seq": 351,
+            "broke": false
+          },
+          {
+            "seq": 354,
+            "broke": false
+          },
+          {
+            "seq": 359,
+            "broke": false
+          },
+          {
+            "seq": 362,
+            "broke": false
+          },
+          {
+            "seq": 367,
+            "broke": false
+          }
+        ]
+      }
+    ],
+    "toolResults": {
+      "toolu_01HP2SbVk8gp1Ho5UYu4Yr6p": {
+        "thread": "a8de0f8bd64613eb2",
+        "seq": 129
+      },
+      "toolu_01H1BFQraNWfcKqSHbQFUnWr": {
+        "thread": "a8de0f8bd64613eb2",
+        "seq": 133
+      },
+      "toolu_01EndPkxJzcEfR2mZk61DF2M": {
+        "thread": "a8de0f8bd64613eb2",
+        "seq": 137
+      },
+      "toolu_01GTYhjZKQ9miLyzF3DM51YF": {
+        "thread": "aec25e768a14ea17b",
+        "seq": 138
+      },
+      "toolu_01RRcJYeSUn1LQMvvHzZ7Y9s": {
+        "thread": "a8de0f8bd64613eb2",
+        "seq": 144
+      },
+      "toolu_017ZYunt5U8CShK3YEjWjVSL": {
+        "thread": "aec25e768a14ea17b",
+        "seq": 145
+      },
+      "toolu_01DLAEQFN7aV54o7DUv4w94e": {
+        "thread": "aec25e768a14ea17b",
+        "seq": 147
+      },
+      "toolu_01EMHL6hhTNyLqK89hdL23nf": {
+        "thread": "a8de0f8bd64613eb2",
+        "seq": 150
+      },
+      "toolu_01VJg4jng9bHKQw6VZq2xGEi": {
+        "thread": "a8de0f8bd64613eb2",
+        "seq": 153
+      },
+      "toolu_01FSVJDQnW3DS2cy9Qp9QAiW": {
+        "thread": "aec25e768a14ea17b",
+        "seq": 156
+      },
+      "toolu_01RUxgtyLbhjJ1HKWENNJ1g1": {
+        "thread": "aec25e768a14ea17b",
+        "seq": 158
+      },
+      "toolu_01NsrgNb6QFyJyA1RvXM5hMB": {
+        "thread": "aec25e768a14ea17b",
+        "seq": 161
+      },
+      "toolu_01Bka9PFokrzsfBgZ81HyZZU": {
+        "thread": "main",
+        "seq": 173
+      },
+      "toolu_018uMVHwhnAEGRm2NNs1QheD": {
+        "thread": "main",
+        "seq": 175
+      },
+      "toolu_01Q4gwXti9NeTUavn159Ki8j": {
+        "thread": "main",
+        "seq": 178
+      },
+      "toolu_01Fx9bwfEGv78TJVxQb6NHyp": {
+        "thread": "main",
+        "seq": 180
+      },
+      "toolu_01AsE2c5AD2yc1CsnhXsFKbK": {
+        "thread": "main",
+        "seq": 183
+      },
+      "toolu_01VcdLTe3CeWWbxSHx76yd4f": {
+        "thread": "main",
+        "seq": 186
+      },
+      "toolu_01UN64YvjEtFhnHhyGrjAHjh": {
+        "thread": "main",
+        "seq": 192
+      },
+      "toolu_01CdiGyGPATNHrTirhCwzzeG": {
+        "thread": "main",
+        "seq": 196
+      },
+      "toolu_011qD44KdZdpQkDMCmv9wPv3": {
+        "thread": "main",
+        "seq": 200
+      },
+      "toolu_01LEfJm23HUaCfkVWw5CBJJv": {
+        "thread": "main",
+        "seq": 204
+      },
+      "toolu_01E4CM9Y3abmza4KEnaE1pLP": {
+        "thread": "main",
+        "seq": 206
+      },
+      "toolu_01Q85Rv7w6QAEfCkSxkmxkgZ": {
+        "thread": "main",
+        "seq": 208
+      },
+      "toolu_01UYME66DpBZHQuyqTi2t6P3": {
+        "thread": "main",
+        "seq": 210
+      },
+      "toolu_011nX3qhaMvHRusZdv8KFwfE": {
+        "thread": "main",
+        "seq": 212
+      },
+      "toolu_01MZEGyyUwkup2ANGbQXy2Tb": {
+        "thread": "main",
+        "seq": 215
+      },
+      "toolu_015MEDGk93BFz3FE1Tajkdap": {
+        "thread": "main",
+        "seq": 218
+      },
+      "toolu_01RiWAXjKAebGA2bNDpMWkue": {
+        "thread": "main",
+        "seq": 222
+      },
+      "toolu_01V2Bp8HvFbttqYzNFN6UqvK": {
+        "thread": "main",
+        "seq": 225
+      },
+      "toolu_01JDB5c8xJV7oTstLP8LVAt8": {
+        "thread": "main",
+        "seq": 228
+      },
+      "toolu_01Rjp6SgXkxmz8z2Kq2NZRbv": {
+        "thread": "main",
+        "seq": 233
+      },
+      "toolu_01F9NwBi2sM3NMNpWrRdBGx4": {
+        "thread": "main",
+        "seq": 235
+      },
+      "toolu_01HTEwsgG7S6UX2Q6i73EcSK": {
+        "thread": "main",
+        "seq": 237
+      },
+      "toolu_01E67rvfGEa7DpYBMAcW2Dcq": {
+        "thread": "main",
+        "seq": 239
+      },
+      "toolu_01CQBhfk79KfbU8HuxYpRhBT": {
+        "thread": "main",
+        "seq": 241
+      },
+      "toolu_01KXuGMpp6mwBWixkeEUv6rZ": {
+        "thread": "main",
+        "seq": 243
+      },
+      "toolu_01T2Yr7Huu1NZYae4YU4krxu": {
+        "thread": "main",
+        "seq": 245
+      },
+      "toolu_01DbeHKiLKTWi4epNkR3YrcC": {
+        "thread": "main",
+        "seq": 250
+      },
+      "toolu_0179frm3tnSxkRAQCAjbjXhB": {
+        "thread": "main",
+        "seq": 252
+      },
+      "toolu_01P547XcbFb1Jde5SYpoRohc": {
+        "thread": "main",
+        "seq": 254
+      },
+      "toolu_015dX1jnFo5yPoxCwquyRbtP": {
+        "thread": "main",
+        "seq": 257
+      },
+      "toolu_01Y9c7MU7Raupm1EiLLattdx": {
+        "thread": "main",
+        "seq": 259
+      },
+      "toolu_01ABUJzQsrGfPnE6VxuTjuCa": {
+        "thread": "main",
+        "seq": 263
+      },
+      "toolu_013LQWKKYi6pRygFEQhAukss": {
+        "thread": "main",
+        "seq": 268
+      },
+      "toolu_01YDoTEz3ta9VJf9xvbuRQXo": {
+        "thread": "main",
+        "seq": 270
+      },
+      "toolu_01GmTCsEQhp9DPHujUVB2bfL": {
+        "thread": "main",
+        "seq": 274
+      },
+      "toolu_01DyYcXdxb5qmU9YJjsM59PJ": {
+        "thread": "main",
+        "seq": 278
+      },
+      "toolu_01CtGWPNbHhSnHsXV9BEfW9R": {
+        "thread": "main",
+        "seq": 281
+      },
+      "toolu_0179rBBMH9Pd9EKmF1iraACG": {
+        "thread": "main",
+        "seq": 284
+      },
+      "toolu_01PzvD3hHjErUbjfwsABmk1Q": {
+        "thread": "main",
+        "seq": 287
+      },
+      "toolu_018cK8my3EjYtGNohRvzzDGz": {
+        "thread": "main",
+        "seq": 291
+      },
+      "toolu_01Hi32VewFrjiJWifm4m8ayR": {
+        "thread": "main",
+        "seq": 293
+      },
+      "toolu_015fKbdd2cu1nXSXvoz1ki5u": {
+        "thread": "main",
+        "seq": 296
+      },
+      "toolu_01AfQ8TBzUrDfDK53R2bRBkF": {
+        "thread": "main",
+        "seq": 299
+      },
+      "toolu_01QXV5RyrFDPm28S4uqNgz99": {
+        "thread": "main",
+        "seq": 302
+      },
+      "toolu_01HAhzEUFamUQyQ89ron4KxB": {
+        "thread": "main",
+        "seq": 305
+      },
+      "toolu_01SE6hGJRPV1qXTXPNNwVB96": {
+        "thread": "main",
+        "seq": 307
+      },
+      "toolu_01T9Jyc6f9Mtrnej5JSNXR43": {
+        "thread": "main",
+        "seq": 312
+      },
+      "toolu_01HF8ipvokD9MZqtUvBURhWy": {
+        "thread": "main",
+        "seq": 316
+      },
+      "toolu_013KLcnKxA1qR1eFF1rkQH4d": {
+        "thread": "main",
+        "seq": 318
+      },
+      "toolu_01Q3ETkhVWDur3TuoQdpCM5R": {
+        "thread": "main",
+        "seq": 322
+      },
+      "toolu_01TbbgMzCc9cbB1i5TnbcDbj": {
+        "thread": "main",
+        "seq": 325
+      },
+      "toolu_01VzmirHR4mtNHqZWMBVh73m": {
+        "thread": "main",
+        "seq": 328
+      },
+      "toolu_01Cp7mcY47n56aahdf4Lu9k9": {
+        "thread": "main",
+        "seq": 332
+      },
+      "toolu_01XZjDWnQmHQAcpsue3vricD": {
+        "thread": "ae5e8ca62e37ffe9a",
+        "seq": 348
+      },
+      "toolu_01Syxe8ChVZyHYNzyYqCAy6P": {
+        "thread": "ae5e8ca62e37ffe9a",
+        "seq": 353
+      },
+      "toolu_01L7Fu1eaRdC6yuzqbL4wxVx": {
+        "thread": "ae5e8ca62e37ffe9a",
+        "seq": 356
+      },
+      "toolu_015VUBbJ2XgB4oQ1H9cJLfb7": {
+        "thread": "ae5e8ca62e37ffe9a",
+        "seq": 358
+      },
+      "toolu_01U7y79yDvU1GHjtEzofGDEd": {
+        "thread": "ae5e8ca62e37ffe9a",
+        "seq": 361
+      },
+      "toolu_01RbL9dTnAZUZ6YY5PWxrhvn": {
+        "thread": "ae5e8ca62e37ffe9a",
+        "seq": 365
+      },
+      "toolu_01FbqjmgtSWaYwUkU34jiLuZ": {
+        "thread": "ae5e8ca62e37ffe9a",
+        "seq": 366
+      },
+      "toolu_01Prbf52MjYizkdfAZ37cwh9": {
+        "thread": "main",
+        "seq": 374
+      },
+      "toolu_01Au2j67AqbXjAzEPCzAY1Ay": {
+        "thread": "main",
+        "seq": 377
+      },
+      "toolu_01BJMPKRxE1RcQ6MxHoVmJXL": {
+        "thread": "main",
+        "seq": 380
+      },
+      "toolu_013WUvjF4U1jgZzz32v5fRTH": {
+        "thread": "main",
+        "seq": 382
+      },
+      "toolu_01W6hR3YfBuYpc3kSPmkdME8": {
+        "thread": "main",
+        "seq": 384
+      },
+      "toolu_018YGpGzkPpu6cKvGLvgKYex": {
+        "thread": "main",
+        "seq": 386
+      },
+      "toolu_01Vr5eQyU6F7KCyVFvbUDRE5": {
+        "thread": "main",
+        "seq": 390
+      },
+      "toolu_018wxzUj7csi3xACM6owN5aX": {
+        "thread": "main",
+        "seq": 393
+      },
+      "toolu_01SKhiVghfRL1LrECf2uBsLX": {
+        "thread": "main",
+        "seq": 397
+      },
+      "toolu_01THpwuCfkfBMZV7csWFtySS": {
+        "thread": "main",
+        "seq": 401
+      }
+    },
+    "toolNames": {
+      "toolu_01HP2SbVk8gp1Ho5UYu4Yr6p": "Bash",
+      "toolu_01H1BFQraNWfcKqSHbQFUnWr": "Bash",
+      "toolu_01GTYhjZKQ9miLyzF3DM51YF": "Bash",
+      "toolu_01EndPkxJzcEfR2mZk61DF2M": "Bash",
+      "toolu_017ZYunt5U8CShK3YEjWjVSL": "Bash",
+      "toolu_01RRcJYeSUn1LQMvvHzZ7Y9s": "Bash",
+      "toolu_01DLAEQFN7aV54o7DUv4w94e": "Bash",
+      "toolu_01EMHL6hhTNyLqK89hdL23nf": "Bash",
+      "toolu_01VJg4jng9bHKQw6VZq2xGEi": "Bash",
+      "toolu_01FSVJDQnW3DS2cy9Qp9QAiW": "Read",
+      "toolu_01RUxgtyLbhjJ1HKWENNJ1g1": "Bash",
+      "toolu_01NsrgNb6QFyJyA1RvXM5hMB": "Bash",
+      "toolu_01Bka9PFokrzsfBgZ81HyZZU": "Bash",
+      "toolu_018uMVHwhnAEGRm2NNs1QheD": "Bash",
+      "toolu_01Q4gwXti9NeTUavn159Ki8j": "Bash",
+      "toolu_01Fx9bwfEGv78TJVxQb6NHyp": "Bash",
+      "toolu_01AsE2c5AD2yc1CsnhXsFKbK": "Bash",
+      "toolu_01VcdLTe3CeWWbxSHx76yd4f": "Bash",
+      "toolu_01UN64YvjEtFhnHhyGrjAHjh": "Write",
+      "toolu_01CdiGyGPATNHrTirhCwzzeG": "Bash",
+      "toolu_011qD44KdZdpQkDMCmv9wPv3": "Bash",
+      "toolu_01LEfJm23HUaCfkVWw5CBJJv": "Edit",
+      "toolu_01E4CM9Y3abmza4KEnaE1pLP": "Edit",
+      "toolu_01Q85Rv7w6QAEfCkSxkmxkgZ": "Edit",
+      "toolu_01UYME66DpBZHQuyqTi2t6P3": "Edit",
+      "toolu_011nX3qhaMvHRusZdv8KFwfE": "Edit",
+      "toolu_01MZEGyyUwkup2ANGbQXy2Tb": "Edit",
+      "toolu_015MEDGk93BFz3FE1Tajkdap": "Edit",
+      "toolu_01RiWAXjKAebGA2bNDpMWkue": "Bash",
+      "toolu_01V2Bp8HvFbttqYzNFN6UqvK": "Bash",
+      "toolu_01JDB5c8xJV7oTstLP8LVAt8": "Bash",
+      "toolu_01Rjp6SgXkxmz8z2Kq2NZRbv": "Edit",
+      "toolu_01F9NwBi2sM3NMNpWrRdBGx4": "Edit",
+      "toolu_01HTEwsgG7S6UX2Q6i73EcSK": "Edit",
+      "toolu_01E67rvfGEa7DpYBMAcW2Dcq": "Edit",
+      "toolu_01CQBhfk79KfbU8HuxYpRhBT": "Edit",
+      "toolu_01KXuGMpp6mwBWixkeEUv6rZ": "Edit",
+      "toolu_01T2Yr7Huu1NZYae4YU4krxu": "Edit",
+      "toolu_01DbeHKiLKTWi4epNkR3YrcC": "Edit",
+      "toolu_0179frm3tnSxkRAQCAjbjXhB": "Edit",
+      "toolu_01P547XcbFb1Jde5SYpoRohc": "Edit",
+      "toolu_015dX1jnFo5yPoxCwquyRbtP": "Edit",
+      "toolu_01Y9c7MU7Raupm1EiLLattdx": "Bash",
+      "toolu_01ABUJzQsrGfPnE6VxuTjuCa": "Bash",
+      "toolu_013LQWKKYi6pRygFEQhAukss": "Edit",
+      "toolu_01YDoTEz3ta9VJf9xvbuRQXo": "Bash",
+      "toolu_01GmTCsEQhp9DPHujUVB2bfL": "Bash",
+      "toolu_01DyYcXdxb5qmU9YJjsM59PJ": "Bash",
+      "toolu_01CtGWPNbHhSnHsXV9BEfW9R": "Bash",
+      "toolu_0179rBBMH9Pd9EKmF1iraACG": "Bash",
+      "toolu_01PzvD3hHjErUbjfwsABmk1Q": "Bash",
+      "toolu_018cK8my3EjYtGNohRvzzDGz": "Edit",
+      "toolu_01Hi32VewFrjiJWifm4m8ayR": "Edit",
+      "toolu_015fKbdd2cu1nXSXvoz1ki5u": "Edit",
+      "toolu_01AfQ8TBzUrDfDK53R2bRBkF": "Edit",
+      "toolu_01QXV5RyrFDPm28S4uqNgz99": "Write",
+      "toolu_01HAhzEUFamUQyQ89ron4KxB": "Write",
+      "toolu_01SE6hGJRPV1qXTXPNNwVB96": "Bash",
+      "toolu_01T9Jyc6f9Mtrnej5JSNXR43": "Bash",
+      "toolu_01HF8ipvokD9MZqtUvBURhWy": "Edit",
+      "toolu_013KLcnKxA1qR1eFF1rkQH4d": "Bash",
+      "toolu_01Q3ETkhVWDur3TuoQdpCM5R": "Bash",
+      "toolu_01TbbgMzCc9cbB1i5TnbcDbj": "Bash",
+      "toolu_01VzmirHR4mtNHqZWMBVh73m": "Bash",
+      "toolu_01Cp7mcY47n56aahdf4Lu9k9": "Bash",
+      "toolu_01XZjDWnQmHQAcpsue3vricD": "Bash",
+      "toolu_01Syxe8ChVZyHYNzyYqCAy6P": "Bash",
+      "toolu_01L7Fu1eaRdC6yuzqbL4wxVx": "Bash",
+      "toolu_015VUBbJ2XgB4oQ1H9cJLfb7": "Bash",
+      "toolu_01U7y79yDvU1GHjtEzofGDEd": "Bash",
+      "toolu_01RbL9dTnAZUZ6YY5PWxrhvn": "Bash",
+      "toolu_01FbqjmgtSWaYwUkU34jiLuZ": "Bash",
+      "toolu_01Prbf52MjYizkdfAZ37cwh9": "Bash",
+      "toolu_01Au2j67AqbXjAzEPCzAY1Ay": "Bash",
+      "toolu_01BJMPKRxE1RcQ6MxHoVmJXL": "Edit",
+      "toolu_013WUvjF4U1jgZzz32v5fRTH": "Edit",
+      "toolu_01W6hR3YfBuYpc3kSPmkdME8": "Edit",
+      "toolu_018YGpGzkPpu6cKvGLvgKYex": "Bash",
+      "toolu_01Vr5eQyU6F7KCyVFvbUDRE5": "Bash",
+      "toolu_018wxzUj7csi3xACM6owN5aX": "Bash",
+      "toolu_01SKhiVghfRL1LrECf2uBsLX": "Bash",
+      "toolu_01THpwuCfkfBMZV7csWFtySS": "Bash"
+    },
+    "reExpansions": 0
+  }
+]
